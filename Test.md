@@ -1,6 +1,6 @@
 ## [link here](https://github.com/hmrc/gform-frontend/wiki/Form-Components#list-of-form-components)
 
-```
+```json
         {
           "type": "info",
           "id": "businessBankDetailsInfo",
