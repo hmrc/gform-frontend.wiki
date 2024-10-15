@@ -1,5 +1,11 @@
 ## Address
 ### UK address
+~~~ json
+{
+  "id": "address",
+  "type": "address"
+}
+~~~
 ### Overseas address
 ### Postcode Lookup
 
