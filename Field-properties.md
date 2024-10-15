@@ -11,7 +11,7 @@ The following properties are available for the address component
 | Syntax | Description |
 | ----------- | ----------- |
 | Header | Title |
-| Paragraph | Text |
+| Paragraph | Text |\
 ### Overseas address
 ### Postcode Lookup
 
