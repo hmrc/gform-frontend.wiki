@@ -1,0 +1,1 @@
+The following properties can be used on a section or page in a form.
