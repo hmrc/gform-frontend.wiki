@@ -14,7 +14,9 @@ The following field can be used to add an address field with all properties.
   "type": "address"
   "label": "Business address",
   "shortName": "Address",
-  "helpText": "Enter the address that is on companies house"
+  "helpText": "Enter the address that is on companies house",
+  "errorShortName": "registered business address",
+  "errorShortNameStart": "Registered business address"
 }
 ~~~
 The following properties are available for the address component
