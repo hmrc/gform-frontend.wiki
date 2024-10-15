@@ -10,7 +10,8 @@ The following field can be used to add an address field
 The following properties are available for the address component
 | Syntax | Description |
 | ----------- | ----------- |
-| Paragraph | Text |
+| Paragraph | ~~~ json {  "id": "address",   "type": "address" }
+~~~|
 ### Overseas address
 ### Postcode Lookup
 
