@@ -1,6 +1,6 @@
 ## [Components](https://github.com/hmrc/gform-frontend/wiki/Components)
-## Patterns
-## Form properties
-## Page properties
-## Field properties
-## Expressions
+## [Patterns](https://github.com/hmrc/gform-frontend/wiki/Patterns)
+## [Form properties](https://github.com/hmrc/gform-frontend/wiki/Form-properties)
+## [Page properties](https://github.com/hmrc/gform-frontend/wiki/Form-properties)
+## [Field properties](https://github.com/hmrc/gform-frontend/wiki/Field-properties)
+## [Expressions](https://github.com/hmrc/gform-frontend/wiki/Expressions)
