@@ -26,6 +26,9 @@ The following properties are available for the address component
 | helpText| Text or expression or mixture of both | n/a | Add help text for the user |
 | errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
+
+[View documentation on what expressions can be used with addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions#address-expressions)
+
 ### Overseas address
 ### Postcode Lookup
 
