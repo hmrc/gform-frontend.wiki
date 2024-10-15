@@ -8,7 +8,7 @@ The following field can be used to add an address field
 }
 ~~~
 The following properties are available for the address component
-| Syntax | Values | Default | Description |
+| Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
 | countyDisplayed | true or false| false | Set to true if you want to display the county field for an address |
 ### Overseas address
