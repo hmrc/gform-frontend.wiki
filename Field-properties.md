@@ -6,6 +6,7 @@ The following field can be used to add an address field with only the mandatory 
   "id": "address",
   "type": "address"
 }
+~~~
 The following field can be used to add an address field with all properties.
 ~~~ json
 {
