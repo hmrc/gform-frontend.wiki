@@ -8,9 +8,9 @@ The following field can be used to add an address field
 }
 ~~~
 The following properties are available for the address component
-| Syntax | Description |
+| Syntax | Values | Default | Description |
 | ----------- | ----------- |
-| Paragraph | ~~~ json {  "id": "address",   "type": "address" }~~~|
+| countyDisplayed | true or false| false | Set to true if you want to display the county field for an address |
 ### Overseas address
 ### Postcode Lookup
 
