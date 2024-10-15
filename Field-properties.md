@@ -6,16 +6,12 @@ The following field can be used to add an address field
   "id": "address",
   "type": "address"
 }
+~~~
 The following properties are available for the address component
 | Syntax | Description |
 | ----------- | ----------- |
 | Header | Title |
 | Paragraph | Text |
-
-</body>
-</html>
-
-~~~
 ### Overseas address
 ### Postcode Lookup
 
