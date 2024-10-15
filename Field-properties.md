@@ -1,9 +1,9 @@
 ## Address
-### UK address - address
-### Overseas address - overseasAddress
-### Postcode Lookup - postcodeLookup
+### UK address
+### Overseas address
+### Postcode Lookup
 
 ## Dates
-### Date - date
-### Calendar date - calendarDate
-### Tax period date - taxPeriodDate
+### Date
+### Calendar date
+### Tax period date
