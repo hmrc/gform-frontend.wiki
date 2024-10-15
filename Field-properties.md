@@ -1,16 +1,28 @@
 ## Address
 ### UK address
-The following field can be used to add an address field
+The following field can be used to add an address field with only the mandatory properties.
 ~~~ json
 {
   "id": "address",
   "type": "address"
 }
+The following field can be used to add an address field with all properties.
+~~~ json
+{
+  "id": "address",
+  "type": "address"
+  "label": "Business address",
+  "shortName": "Address",
+  "helpText": "Enter the address that is on companies house"
+}
 ~~~
 The following properties are available for the address component
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
-| countyDisplayed | true or false| false | Set to true if you want to display the county field for an address |
+| countyDisplayed | true or false| false | Set to true to display the county field for an address |
+| label | Text or expression or mixture of both | n/a | Set a label if the address needs a different label to the page title |
+| shortName | Text or expression or mixture of both | n/a | Set a shortName if the address needs a different label to display on the summary (CYA) page |
+| helpText| Text or expression or mixture of both | n/a | Add help text for the user |
 ### Overseas address
 ### Postcode Lookup
 
