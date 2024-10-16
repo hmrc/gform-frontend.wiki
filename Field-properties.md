@@ -57,6 +57,31 @@ The following properties are available for the address component
 ### Reference number
 ### Self Assessment UTR
 ### Telephone number
-### Text
+## Text
+### Text entry including special characters
+The following field can be used to add a text field with only the mandatory properties.
+~~~ json
+{
+  "id": "textEntry",
+  "type": "text",
+  "format": "text"
+}
+### Text entry restricted to alphanumerics, ampersands, hyphens, spaces and apostrophes
+The following field can be used to add a restricted text field with only the mandatory properties.
+~~~ json
+{
+  "id": "textEntry",
+  "type": "text",
+  "format": "shortText"
+}
+### Textarea
+The following field can be used to add a textarea field with only the mandatory properties.
+~~~ json
+{
+  "id": "textEntry",
+  "type": "text",
+  "format": "text",
+  "multiline": true
+}
 ### Type ahead
 ### VAT registration number
