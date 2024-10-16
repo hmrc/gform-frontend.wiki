@@ -58,7 +58,7 @@ The following properties are available for the address component
 ### Self Assessment UTR
 ### Telephone number
 ## Text
-### Text entry including special characters
+### Text entry
 The following field can be used to add a text field with only the mandatory properties.
 ~~~ json
 {
@@ -67,8 +67,7 @@ The following field can be used to add a text field with only the mandatory prop
   "format": "text"
 }
 ~~~
-### Text entry restricted to alphanumerics, ampersands, hyphens, spaces and apostrophes
-The following field can be used to add a restricted text field with only the mandatory properties.
+The format can be set to shortText to restrict text entry to alphanumerics, ampersands, hyphens, spaces and apostrophes
 ~~~ json
 {
   "id": "textEntry",
@@ -76,6 +75,15 @@ The following field can be used to add a restricted text field with only the man
   "format": "shortText"
 }
 ~~~
+The following properties are available for the text component
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| format| Text or expression or mixture of both | n/a | Number of characters a user can enter can be controlled by adding (min,max) after the format, e.g shortName(3,15) for between 3 and 15 characters |
+| label | Text or expression or mixture of both | n/a | Set a label if the address needs a different label to the page title |
+| shortName | Text or expression or mixture of both | n/a | Set a shortName if the address needs a different label to display on the summary (CYA) page |
+| helpText| Text or expression or mixture of both | n/a | Add help text for the user |
+| errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
+| errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 ### Textarea
 The following field can be used to add a textarea field with only the mandatory properties.
 ~~~ json
