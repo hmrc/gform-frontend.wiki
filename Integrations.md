@@ -1,0 +1,19 @@
+## Data that can be retrieved from other systems
+### These are the APIs that gForms can currently call via EIS
+* [Retrieve Individual’s Designatory Details](https://admin.tax.service.gov.uk/integration-hub/apis/details/eacc1b91-b14c-4a94-bce7-3924a9b3b697)
+* [API#1371 - Retrieve Employment Summary](https://admin.tax.service.gov.uk/integration-hub/apis/details/aa3543cc-7c76-4d1d-a5b2-6ee2b3f6c349)
+* API 4 - Registration - ROSM check (ETMP)
+* [API#1170 - Get Agent Record](https://admin.tax.service.gov.uk/integration-hub/apis/details/35ba945a-a636-4cd6-8681-967f2212a569)
+* [Companies House Public Data API reference](https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference)
+* Retrieve EEITT open liability periods (EMTP)
+* [API#1480 - Return Submission](https://admin.tax.service.gov.uk/integration-hub/apis/details/e1b7bebd-d2ea-4234-a4c2-6e3547b214c4)
+* [API#1479 - Customer Subscription](https://admin.tax.service.gov.uk/integration-hub/apis/details/33077d7f-be6a-4b7e-94f5-bcce5f8be7c6)
+* Create tax enrolment (ETMP)
+
+### These are the APIs in the Customer Insights Platform that gForms can currently call
+[Address Verification API (address-lookup)](https://confluence.tools.tax.service.gov.uk/display/SDC/Customer+Insight+Platform+%28CIP%29+-+Attribute+Validation+APIs)
+[Bank Account Verification API (bank-account-reputation)](https://confluence.tools.tax.service.gov.uk/display/SDC/Customer+Insight+Platform+%28CIP%29+-+Attribute+Validation+APIs)
+[Bank Account Insights API (bank-account-insights)](https://confluence.tools.tax.service.gov.uk/display/SDC/Customer+Insight+Platform+%28CIP%29+-+Attribute+Validation+APIs)
+[NINO API (nino-gateway)](https://confluence.tools.tax.service.gov.uk/display/SDC/Customer+Insight+Platform+%28CIP%29+-+Attribute+Validation+APIs)
+
+## Other systems where data can be sent to
