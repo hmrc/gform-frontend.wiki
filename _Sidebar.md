@@ -6,4 +6,5 @@
 ### [Field properties](https://github.com/hmrc/gform-frontend/wiki/Field-properties)
 ### [Expressions](https://github.com/hmrc/gform-frontend/wiki/Expressions)
 
-## Platform features
+## [Platform features](https://github.com/hmrc/gform-frontend/wiki/Platform-features)
+## [Integrations](https://github.com/hmrc/gform-frontend/wiki/Integrations)
