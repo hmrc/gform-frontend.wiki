@@ -1,4 +1,4 @@
-## Data that can be retrieved from other systems
+## Data that can be retrieved in a form from other systems
 ### These are the APIs that gForms can currently call via EIS
 * [Retrieve Individual’s Designatory Details](https://admin.tax.service.gov.uk/integration-hub/apis/details/eacc1b91-b14c-4a94-bce7-3924a9b3b697)
 * [API#1371 - Retrieve Employment Summary](https://admin.tax.service.gov.uk/integration-hub/apis/details/aa3543cc-7c76-4d1d-a5b2-6ee2b3f6c349)
@@ -15,7 +15,7 @@
 * [Bank Account Insights API (bank-account-insights)](https://confluence.tools.tax.service.gov.uk/display/SDC/Customer+Insight+Platform+%28CIP%29+-+Attribute+Validation+APIs)
 * [NINO API (nino-gateway)](https://confluence.tools.tax.service.gov.uk/display/SDC/Customer+Insight+Platform+%28CIP%29+-+Attribute+Validation+APIs)
 
-## Systems where data can be sent to
+## Systems where data can be sent to from a form
 * Digital Mail Service (DMS) - Either as a pdf for operator or using robotics
 * ETMP for EEITT Tax regimes
 * EACD - Create tax enrolment (ETMP)
