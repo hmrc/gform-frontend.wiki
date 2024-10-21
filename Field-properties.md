@@ -15,6 +15,7 @@ The following field can be used to add an address field with all properties.
   "label": "Business address",
   "shortName": "Address",
   "helpText": "Enter the address that is on companies house",
+  "notPII": true,
   "errorShortName": "registered business address",
   "errorShortNameStart": "Registered business address"
 }
@@ -26,6 +27,7 @@ The following properties are available for the address component
 | label | Text or expression or mixture of both | n/a | Set a label if the address needs a different label to the page title |
 | shortName | Text or expression or mixture of both | n/a | Set a shortName if the address needs a different label to display on the summary (CYA) page |
 | helpText| Text or expression or mixture of both | n/a | Add help text for the user |
+| notPII| true or false| false | Set to true to allow fields that are not PII to be used in smart strings within page titles and error messages |
 | errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 
