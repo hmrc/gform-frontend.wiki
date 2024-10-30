@@ -6,4 +6,4 @@
 ## Overseas address expressions
 | Expression | Details | Example |
 | ----------- | ----------- | ----------- |
-| .country | Check the country that was selected, for example check if United Kingdom was entered as country for an overseas address | address.country != 'United Kingdom' |
+| .country | Check the country that was selected, for example validate United Kingdom was not entered as country for an overseas address | address.country != 'United Kingdom' |
