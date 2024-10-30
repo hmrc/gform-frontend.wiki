@@ -122,7 +122,7 @@ The following properties are available for the address component
 | errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing, only used when entering an address manually |
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing, only used when entering an address manually |
 
-[View documentation on what expressions can be used with addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions#address-expressions)
+[View documentation on what expressions can be used with postcode lookup](https://github.com/hmrc/gform-frontend/wiki/Expressions#postcode-lookup-expressions)
 
 
 
