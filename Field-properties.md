@@ -90,6 +90,41 @@ The following properties are available for the address component
 [View documentation on what expressions can be used with overseas addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions#overseas-address-expressions)
 
 ### Postcode Lookup
+The following field can be used to add postcode lookup fields with only the mandatory properties.
+~~~ json
+{
+  "id": "address",
+  "type": "postcodeLookup"
+}
+~~~
+The following field can be used to add an address field with all properties.
+~~~ json
+{
+  "id": "address",
+  "type": "postcodeLookup",
+  "label": "Business address",
+  "shortName": "Address",
+  "chooseAddressLabel": "Choose the registered address",
+  "confirmAddressLabel": "Confirm the registered address",
+  "notPII": true,
+  "errorShortName": "registered business address",
+  "errorShortNameStart": "Registered business address"
+}
+~~~
+The following properties are available for the address component
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| label | Text or expression or mixture of both | n/a | Only used to display on summary (CYA) page |
+| shortName | Text or expression or mixture of both | n/a | Set a shortName if the address needs a different label to display on the summary (CYA) page |
+| chooseAddressLabel | Text or expression or mixture of both | n/a | Set an alternate to standard label 'Choose address' when selecting address from a list |
+| confirmAddressLabel | Text or expression or mixture of both | n/a | Set an alternate to standard label 'Review and confirm the address' when confirming the address |
+| notPII| true or false| false | Set to true to allow fields that are not PII to be used in smart strings within page titles and error messages |
+| errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing, only used when entering an address manually |
+| errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing, only used when entering an address manually |
+
+[View documentation on what expressions can be used with addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions#address-expressions)
+
+
 
 ## Dates
 ### Date
