@@ -14,6 +14,7 @@ The following field can be used to add an address field with all properties.
   "type": "address"
   "label": "Business address",
   "shortName": "Address",
+  "countyDisplayed": true,
   "helpText": "Enter the address that is on companies house",
   "notPII": true,
   "errorShortName": "registered business address",
@@ -34,6 +35,60 @@ The following properties are available for the address component
 [View documentation on what expressions can be used with addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions#address-expressions)
 
 ### Overseas address
+The following field can be used to add an overseaAddress field with only the mandatory properties.
+~~~ json
+{
+  "id": "address",
+  "type": "overseasAddress"
+}
+~~~
+The following field can be used to add an address field with all properties.
+~~~ json
+{
+  "id": "address",
+  "type": "overseasAddress"
+  "label": "Business address",
+  "shortName": "Address",
+  "line2Mandatory": false,
+  "cityMandatory": true,
+  "postcodeMandatory": false,
+  "countryDisplayed": true,
+  "countryLookup": true,
+  "helpText": "Enter the address that is on companies house",
+  "notPII": true,
+  "errorShortName": "registered business address",
+  "errorShortNameStart": "Registered business address",
+  "selectionCriteria": [
+    {
+      "column": "Region",
+      "value": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  ]
+}
+~~~
+The following properties are available for the address component
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| line2Mandatory | true or false | false | Set to true to make line2 mandatory for the address |
+| cityMandatory | true or false | true | Set to false to make city optional for the address |
+| postcodeMandatory | true or false | false | Set to true to make postcode mandatory for the address |
+| countryDisplayed | true or false | true | Set to false to hide country field for the address |
+| countryLookup | true or false | true | Set to false to turn off the country type ahead for the address |
+| label | Text or expression or mixture of both | n/a | Set a label if the address needs a different label to the page title |
+| shortName | Text or expression or mixture of both | n/a | Set a shortName if the address needs a different label to display on the summary (CYA) page |
+| helpText| Text or expression or mixture of both | n/a | Add help text for the user |
+| notPII| true or false| false | Set to true to allow fields that are not PII to be used in smart strings within page titles and error messages |
+| errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
+| errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
+| selectionCriteria | List of values to determine which countries are in the type ahead | n/a | Use to only list specific countries (e.g EU or non EU countries, include UK or hide UK) |
+
+[View documentation on what expressions can be used with overseas addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions#address-expressions)
+
 ### Postcode Lookup
 
 ## Dates
