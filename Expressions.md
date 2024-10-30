@@ -2,3 +2,8 @@
 | Expression | Details | Example |
 | ----------- | ----------- | ----------- |
 | substring | Check the content of a postcode, for example check if a postcode in Northern Ireland | substring(addressNI.postcode,0,2) = 'BT' |
+
+## Overseas address expressions
+| Expression | Details | Example |
+| ----------- | ----------- | ----------- |
+| .country | Check the country that was selected, for example check if United Kingdom was entered as country for an overseas address | address.country != 'United Kingdom' |
