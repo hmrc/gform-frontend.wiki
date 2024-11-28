@@ -159,11 +159,16 @@ The following properties are available for the text component
 | ----------- | ----------- | ----------- | ----------- |
 | format| Text or expression or mixture of both | n/a | Number of characters a user can enter can be controlled by adding (min,max) after the format, e.g shortName(3,15) for between 3 and 15 characters |
 | label | Text or expression or mixture of both | n/a | Set a label if the address needs a different label to the page title |
+| labelSize | xs, s, m, l or xl | xs | Set a different label size for a field label |
+| displayWidth | xs, s, m, l, xl or xxl | dynamic - depends on format | Set a different display width for the field  |
 | shortName | Text or expression or mixture of both | n/a | Set a shortName if the address needs a different label to display on the summary (CYA) page |
 | helpText| Text or expression or mixture of both | n/a | Add help text for the user |
 | errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | extraLetterSpacing | true or false | false | Set to true to style the input's text to visually separate each character  |
+| mandatory | true or false | true | Set to false to make a field optional |
+| prefix | Text | n/a | Set a prefix when there’s a commonly understood symbol or abbreviation for the type of information you’re asking for |
+| suffix | Text  | n/a | Set a suffix when there’s a commonly understood symbol or abbreviation for the type of information you’re asking for |
 
 ### Textarea
 The following field can be used to add a textarea field with only the mandatory properties.
