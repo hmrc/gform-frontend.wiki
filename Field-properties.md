@@ -176,7 +176,7 @@ The following properties are available for the text component
 | helpText| Text or expression or mixture of both | n/a | Add help text for the user |
 | errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
-| extraLetterSpacing | true or false | false | Set to true to display the county field for an address |
+| extraLetterSpacing | true or false | false | Set to true to style the input's text to visually separate each character  |
 
 
 <!--EndFragment-->
