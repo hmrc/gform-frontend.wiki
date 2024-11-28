@@ -166,6 +166,7 @@ The following properties are available for the text component
 | mandatory | true or false | true | Set to false to make a field optional |
 | prefix | Text | n/a | Set a prefix when there’s a commonly understood symbol or abbreviation for the type of information you’re asking for |
 | suffix | Text  | n/a | Set a suffix when there’s a commonly understood symbol or abbreviation for the type of information you’re asking for |
+| notPII | true or false | false | Set to true to allow fields that are not PII to be used in smart strings within page titles and error messages |
 | errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | errorMessage | Text or expression or mixture of both | n/a | Add if the standard error messages don't work and only 1 error required |
