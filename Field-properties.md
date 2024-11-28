@@ -137,19 +137,6 @@ The following properties are available for the address component
 ### Warning text
 
 ## Text input
-### Amount
-### Bank account number
-### Bank sort code
-### Corporation Tax UTR
-### Economic Operators Registration and Identification (EORI)
-### Email
-### National Insurance number (NINO)
-### Number
-### PAYE Reference
-### Reference number
-### Self Assessment UTR
-### Telephone number
-## Text
 ### Text entry
 The following field can be used to add a text field with only the mandatory properties.
 ~~~ json
@@ -178,10 +165,6 @@ The following properties are available for the text component
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | extraLetterSpacing | true or false | false | Set to true to style the input's text to visually separate each character  |
 
-
-<!--EndFragment-->
-</body>
-</html>
 ### Textarea
 The following field can be used to add a textarea field with only the mandatory properties.
 ~~~ json
@@ -192,5 +175,17 @@ The following field can be used to add a textarea field with only the mandatory 
   "multiline": true
 }
 ~~~
+### Amount
+### Bank account number
+### Bank sort code
+### Corporation Tax UTR
+### Economic Operators Registration and Identification (EORI)
+### Email
+### National Insurance number (NINO)
+### Number
+### PAYE Reference
+### Reference number
+### Self Assessment UTR
+### Telephone number
 ### Type ahead
 ### VAT registration number
