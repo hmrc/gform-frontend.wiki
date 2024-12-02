@@ -174,6 +174,7 @@ The following properties are available for the text component
 | errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | errorMessage | Text or expression or mixture of both | n/a | Add if the standard error messages don't work and only 1 error required |
+| multiline | true or false | false | Set to true to make a text field a textarea with multiple lines |
 
 ### Textarea
 The following field can be used to add a textarea field with only the mandatory properties.
@@ -185,6 +186,12 @@ The following field can be used to add a textarea field with only the mandatory 
   "multiline": true
 }
 ~~~
+In addition to the properties for a text component, the following properties are available for the textarea (text component defined as multiline)
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| rows | Number of rows to display | 5 | Number of rows to display for the textarea if the default of 5 is too few lines or too many lines |
+| displayCharCount | true or false | true | Set to false if the character count should not be displayed to the user e.g for an address entry |
+| dataThreshold | 0-100 | 0 | Set a percentage when the character count should be displayed to the user e.g 25 will display character count when user has typed 250 characters in a textarea that allows 1000 characters |
 ### Amount
 ### Bank account number
 ### Bank sort code
