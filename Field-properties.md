@@ -168,6 +168,7 @@ The following properties are available for the text component
 | helpText| Text or expression or mixture of both | n/a | Add help text for the user |
 | extraLetterSpacing | true or false | false | Set to true to style the input's text to visually separate each character  |
 | mandatory | true or false | true | Set to false to make a field optional |
+| toUpperCase | true or false | false | Set to true to convert the text entered by user to uppercase |
 | prefix | Text | n/a | Set a prefix when there’s a commonly understood symbol or abbreviation for the type of information you’re asking for |
 | suffix | Text  | n/a | Set a suffix when there’s a commonly understood symbol or abbreviation for the type of information you’re asking for |
 | notPII | true or false | false | Set to true to allow fields that are not PII to be used in smart strings within page titles and error messages |
