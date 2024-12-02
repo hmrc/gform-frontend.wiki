@@ -193,6 +193,32 @@ In addition to the properties for a text component, the following properties are
 | displayCharCount | true or false | true | Set to false if the character count should not be displayed to the user e.g for an address entry |
 | dataThreshold | 0-100 | 0 | Set a percentage when the character count should be displayed to the user e.g 25 will display character count when user has typed 250 characters in a textarea that allows 1000 characters |
 ### Amount
+The sterling format can be used to capture amounts with a £ prefix in the field.
+
+The following format can be added to a text input to capture a sterling amount.
+~~~ json
+{
+  "id": "amount",
+  "type": "text",
+  "format": "sterling"
+}
+~~~
+The following format can be added to a text input to capture a positive sterling amount i.e.£0 or more and no negative amounts.
+~~~ json
+{
+  "id": "amount",
+  "type": "text",
+  "format": "positiveSterling"
+}
+~~~
+The following format can be added to a text input to capture a whole positive sterling amount i.e. £0 or more and no pence.
+~~~ json
+{
+  "id": "amount",
+  "type": "text",
+  "format": "positiveWholeSterling"
+}
+~~~
 ### Bank account number
 ### Bank sort code
 ### Corporation Tax UTR
