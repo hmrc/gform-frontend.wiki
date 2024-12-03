@@ -253,7 +253,7 @@ The ctUtr format can be used to capture a Corporation Tax UTR.
   "format": "ctUtr"
 }
 ~~~ 
-> **This format will display the following help text by default**
+**This format will display the following help text by default**
 > This is 10 numbers, for example 1234567890. It will be on tax returns and other letters about Corporation Tax. It may be called 'reference', 'UTR' or 'official use'.
 ### Economic Operators Registration and Identification (EORI)
 ### Email
@@ -306,7 +306,7 @@ The saUtr format can be used to capture a Self Assessment UTR.
   "format": "saUtr"
 }
 ~~~ 
-> **This format will display the following help text by default**
+**This format will display the following help text by default**
 > This is 10 numbers, for example 1234567890. It will be on tax returns and other letters about Self Assessment. It may be called 'reference', 'UTR' or 'official use'.
 ### Telephone number
 ### Type ahead
