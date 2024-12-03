@@ -227,6 +227,41 @@ The following format can be added to a text input to capture a whole positive st
 ### Email
 ### National Insurance number (NINO)
 ### Number
+The number format can be used to capture numbers in a field. By default numbers have 2 decimal places
+
+The following format can be added to a text input to capture a number.
+~~~ json
+{
+  "id": "number",
+  "type": "text",
+  "format": "number"
+}
+~~~
+
+The format can include the amount of numbers and decimals to display like below.
+> ~~~ json
+> {
+>   "id": "number",
+>   "type": "text",
+>   "format": "number(3,4)"
+> }
+> ~~~
+
+The following format can be added to a text input to capture a positive number i.e. 0 or more and no negative amounts.
+~~~ json
+{
+  "id": "number",
+  "type": "text",
+  "format": "positiveNumber"
+}
+~~~
+The following format can be added to a text input to capture a whole positive number i.e. 0 or more and no decimals.
+~~~ json
+{
+  "id": "amount",
+  "type": "text",
+  "format": "positiveWholeNumber"
+}
 ### PAYE Reference
 ### Reference number
 ### Self Assessment UTR
