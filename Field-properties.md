@@ -234,6 +234,7 @@ The ukBankAccountNumber format can be used to capture a bank account number.
   "type": "text",
   "format": "ukBankAccountNumber"
 }
+~~~ 
 ### Bank sort code
 The ukSortCode format can be used to capture a bank sort code.
 ~~~ json
@@ -242,6 +243,7 @@ The ukSortCode format can be used to capture a bank sort code.
   "type": "text",
   "format": "ukSortCode"
 }
+~~~ 
 ### Corporation Tax Unique Taxpayer Reference (UTR)
 The ctUtr format can be used to capture a Corporation Tax UTR.
 ~~~ json
@@ -250,6 +252,7 @@ The ctUtr format can be used to capture a Corporation Tax UTR.
   "type": "text",
   "format": "ctUtr"
 }
+~~~ 
 > **This format will display the following help text by default**
 > This is 10 numbers, for example 1234567890. It will be on tax returns and other letters about Corporation Tax. It may be called 'reference', 'UTR' or 'official use'.
 ### Economic Operators Registration and Identification (EORI)
@@ -302,6 +305,7 @@ The saUtr format can be used to capture a Self Assessment UTR.
   "type": "text",
   "format": "saUtr"
 }
+~~~ 
 > **This format will display the following help text by default**
 > This is 10 numbers, for example 1234567890. It will be on tax returns and other letters about Self Assessment. It may be called 'reference', 'UTR' or 'official use'.
 ### Telephone number
