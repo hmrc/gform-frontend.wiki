@@ -165,7 +165,7 @@ The following properties are available for the text component
 | labelSize | xs, s, m, l or xl | xs | Set a different label size for a field label |
 | displayWidth | xs, s, m, l, xl or xxl | dynamic - depends on format | Set a different display width for the field  |
 | shortName | Text or expression or mixture of both | n/a | Set a shortName if the address needs a different label to display on the summary (CYA) page |
-| helpText| Text or expression or mixture of both | n/a | Add help text for the user |
+| helpText| Text or expression or mixture of both | n/a | Add help text for the user. For a lot of formats (e.g UTRs and NINOs) there is standard help text and this property does not need to be provided unless you want to override the standard help text. |
 | extraLetterSpacing | true or false | false | Set to true to style the input's text to visually separate each character  |
 | mandatory | true or false | true | Set to false to make a field optional |
 | toUpperCase | true or false | false | Set to true to convert the text entered by user to uppercase |
