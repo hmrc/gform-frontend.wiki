@@ -349,6 +349,16 @@ The payeReference format can be used to capture a PAYE reference (tax district a
 **This format will display the following help text by default**
 > This is a 3 digit tax office number, a forward slash, and a tax office employer reference, like 123/AB456. It may be called 'Employer PAYE reference' or 'PAYE reference'. It will be on letters from HMRC about PAYE.
 ### Reference number
+The referenceNumber format can be used to capture reference numbers. It avoids reference numbers being rendered with commas as if they were actual numbers.
+
+The minimum and maximum numbers must be defined
+~~~ json
+{
+  "id": "reference",
+  "type": "text",
+  "format": "referenceNumber(5,10)"
+}
+~~~
 ### Self Assessment Unique Taxpayer Reference (UTR)
 The saUtr format can be used to capture a Self Assessment UTR.
 ~~~ json
