@@ -269,7 +269,7 @@ The lookup(country) format can be added to a text input to select a country.
 }
 ~~~
 | Lookup type | Description |
-| agentComplaintCategories | Use lookup(agentComplaintCategories) to add type ahead for category of complaint for 'Complain about HMRC as an agent' form |
+| agentComplaintCategories | Use lookup(agentComplaintCategories) to add type ahead for category of complaint for 'Complain about HMRC as an agent' |
 | country | Use lookup(country) to add type ahead for country |
 | currency | Use lookup(currency) to add type ahead for currency |
 | localAuthority | Use lookup(localAuthority) to add type ahead for local authorites |
