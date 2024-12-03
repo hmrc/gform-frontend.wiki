@@ -136,10 +136,14 @@ The following properties are available for the address component
 ### Calendar date
 ### Tax period date
 
+***
+
 ## Information
 ### Details
 ### Inset text
 ### Warning text
+
+***
 
 ## Text input
 ### Text entry
@@ -246,7 +250,7 @@ The ctUtr format can be used to capture a Corporation Tax UTR.
   "type": "text",
   "format": "ctUtr"
 }
-> This format will display the following help text by default
+> **This format will display the following help text by default**
 > This is 10 numbers, for example 1234567890. It will be on tax returns and other letters about Corporation Tax. It may be called 'reference', 'UTR' or 'official use'.
 ### Economic Operators Registration and Identification (EORI)
 ### Email
@@ -290,7 +294,16 @@ The following format can be added to a text input to capture a whole positive nu
 ~~~
 ### PAYE Reference
 ### Reference number
-### Self Assessment UTR
+### Self Assessment Unique Taxpayer Reference (UTR)
+The saUtr format can be used to capture a Self Assessment UTR.
+~~~ json
+{
+  "id": "utr",
+  "type": "text",
+  "format": "saUtr"
+}
+> **This format will display the following help text by default**
+> This is 10 numbers, for example 1234567890. It will be on tax returns and other letters about Self Assessment. It may be called 'reference', 'UTR' or 'official use'.
 ### Telephone number
 ### Type ahead
 ### VAT registration number
