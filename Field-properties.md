@@ -221,8 +221,31 @@ The following format can be added to a text input to capture a whole positive st
 }
 ~~~
 ### Bank account number
+The ukBankAccountNumber format can be used to capture a bank account number.
+~~~ json
+{
+  "id": "accountNumber",
+  "type": "text",
+  "format": "ukBankAccountNumber"
+}
 ### Bank sort code
-### Corporation Tax UTR
+The ukSortCode format can be used to capture a bank sort code.
+~~~ json
+{
+  "id": "sortCode",
+  "type": "text",
+  "format": "ukSortCode"
+}
+### Corporation Tax Unique Taxpayer Reference (UTR)
+The ctUtr format can be used to capture a Corporation Tax UTR.
+~~~ json
+{
+  "id": "utr",
+  "type": "text",
+  "format": "ctUtr"
+}
+> This format will display the following help text by default
+> This is 10 numbers, for example 1234567890. It will be on tax returns and other letters about Corporation Tax. It may be called 'reference', 'UTR' or 'official use'.
 ### Economic Operators Registration and Identification (EORI)
 ### Email
 ### National Insurance number (NINO)
@@ -262,6 +285,7 @@ The following format can be added to a text input to capture a whole positive nu
   "type": "text",
   "format": "positiveWholeNumber"
 }
+~~~
 ### PAYE Reference
 ### Reference number
 ### Self Assessment UTR
