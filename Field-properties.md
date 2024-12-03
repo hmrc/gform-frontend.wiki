@@ -290,6 +290,16 @@ The lookup(country) format can be added to a text input to select a country.
 > ]
 > ~~~
 ### National Insurance number (NINO)
+The nino format can be used to capture a NINO.
+~~~ json
+{
+  "id": "nino",
+  "type": "text",
+  "format": "nino"
+}
+~~~ 
+**This format will display the following help text by default**
+> It’s on your National Insurance card, benefit letter, payslip or P60. For example, 'QQ 12 34 56 C'.
 ### Number
 The number format can be used to capture numbers in a field. By default numbers have 2 decimal places
 
@@ -328,6 +338,16 @@ The following format can be added to a text input to capture a whole positive nu
 }
 ~~~
 ### PAYE Reference
+The payeReference format can be used to capture a PAYE reference (tax district and PAYE number).
+~~~ json
+{
+  "id": "payeRef",
+  "type": "text",
+  "format": "payeReference"
+}
+~~~ 
+**This format will display the following help text by default**
+> This is a 3 digit tax office number, a forward slash, and a tax office employer reference, like 123/AB456. It may be called 'Employer PAYE reference' or 'PAYE reference'. It will be on letters from HMRC about PAYE.
 ### Reference number
 ### Self Assessment Unique Taxpayer Reference (UTR)
 The saUtr format can be used to capture a Self Assessment UTR.
