@@ -257,6 +257,37 @@ The ctUtr format can be used to capture a Corporation Tax UTR.
 > This is 10 numbers, for example 1234567890. It will be on tax returns and other letters about Corporation Tax. It may be called 'reference', 'UTR' or 'official use'.
 ### Economic Operators Registration and Identification (EORI)
 ### Email
+### Lookup / Type ahead
+The lookup format can be used to allow a user to select a value from a long list
+
+The lookup(country) format can be added to a text input to select a country.
+~~~ json
+{
+  "id": "country",
+  "type": "text",
+  "format": "lookup(country)"
+}
+~~~
+| Lookup type | Description |
+| agentComplaintCategories | Use lookup(agentComplaintCategories) to add type ahead for category of complaint for 'Complain about HMRC as an agent' form |
+| country | Use lookup(country) to add type ahead for country |
+| currency | Use lookup(currency) to add type ahead for currency |
+| localAuthority | Use lookup(localAuthority) to add type ahead for local authorites |
+| port | Use lookup(port) to add type ahead for ports |
+| sicCode | Use lookup(sicCode) to add type ahead for SIC codes |
+| sdltReliefType | Use lookup(sdltReliefType) to add type ahead for relief codes in 'Apply for a refund of Stamp Duty Land Tax' form |
+
+> **The rows to display in a lookup / type ahead can be filtered like in the following example where only countries in Region 3 (European Union) are available**
+> ~~~ json
+> "selectionCriteria": [
+>   {
+>     "column": "Region",
+>     "value": [
+>       "3"
+>     ]
+>   }
+> ]
+> ~~~
 ### National Insurance number (NINO)
 ### Number
 The number format can be used to capture numbers in a field. By default numbers have 2 decimal places
@@ -319,7 +350,6 @@ The telephoneNumber format can be used to capture a telephone number.
 ~~~ 
 **This format will display the following help text by default**
 > For international numbers include the country code.
-### Type ahead
 ### VAT registration number
 The ukVrn format can be used to capture a UK VAT Registration Number (VRN).
 ~~~ json
