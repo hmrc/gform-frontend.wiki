@@ -309,5 +309,25 @@ The saUtr format can be used to capture a Self Assessment UTR.
 **This format will display the following help text by default**
 > This is 10 numbers, for example 1234567890. It will be on tax returns and other letters about Self Assessment. It may be called 'reference', 'UTR' or 'official use'.
 ### Telephone number
+The telephoneNumber format can be used to capture a telephone number.
+~~~ json
+{
+  "id": "phone",
+  "type": "text",
+  "format": "telephoneNumber"
+}
+~~~ 
+**This format will display the following help text by default**
+> For international numbers include the country code.
 ### Type ahead
 ### VAT registration number
+The ukVrn format can be used to capture a UK VAT Registration Number (VRN).
+~~~ json
+{
+  "id": "vatNumber",
+  "type": "text",
+  "format": "ukVrn"
+}
+~~~ 
+**This format will display the following help text by default**
+> This is 9 numbers, sometimes with 'GB' at the start, for example 123456789 or GB123456789. It's on the VAT registration certificate.
