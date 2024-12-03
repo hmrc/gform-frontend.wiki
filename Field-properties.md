@@ -238,7 +238,7 @@ The following format can be added to a text input to capture a number.
 }
 ~~~
 
-The format can include the amount of numbers and decimals to display like below.
+> The format can include the amount of numbers and decimals to display like below.
 > ~~~ json
 > {
 >   "id": "number",
