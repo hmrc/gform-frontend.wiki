@@ -124,6 +124,8 @@ The following properties are available for the address component
 
 [View documentation on what expressions can be used with overseas addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions#overseas-address-expressions)
 
+***
+
 ## Choices
 ### Radios
 ### Checkboxes
