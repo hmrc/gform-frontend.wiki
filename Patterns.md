@@ -28,6 +28,7 @@ The following component can be added as a field in a form to render an add to a 
     }
   ]
 }
+~~~
 The following properties are available for the address component
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
