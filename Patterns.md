@@ -48,8 +48,14 @@ The following properties are also available for the address component
 | pageIdToDisplayAfterRemove | page id defined on page before add to list | n/a | This can be used to navigate a user to a page before add to list if they remove the only item in add to list. For example if a user has answered a question to add files, and then removes the only file they added it may be useful to direct the user back to the question so they can change it if required. |
 | repeatsUntil | Expression | n/a | Add an expression that when true will stop the user from being able to add more items, the add another item will not display and clicking continue will take the user to the next page in the form. For example ${addAnotherItem.count = 10} will stop the user from adding more than 10 items |
 | repeatsWhile | Expression | n/a | Add an expression that when true will loop the user to to add another item, the add another item will not display and clicking continue will take the user to first page in add to list. For example ${addAnotherItem.count <= 3} will force the user to add at least 3 items |
-| defaultPage | Page object| tbd | tbd |
-| cyaPage | Page object | tbd | tbd |
+| defaultPage | Page object| No default page by default | An interstitial page that displays before the first page on the first item in add to list. See below for details. |
+| cyaPage | Page object | No CYA page by default | A summary / CYA page that is displayed after all pages have been completed for an item. See below for details |
+
+### defaultPage
+
+
+### cyaPage
+
 
 ## Task list
 ## Address
