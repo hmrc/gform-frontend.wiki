@@ -1,4 +1,34 @@
 ## Add to a list
+
+~~~ json
+{
+  "type": "addToList",
+  "title": "Items added",
+  "shortName": "Item $n",
+  "summaryName": "Items",
+  "description": "${itemName}",
+  "summaryDescription": "Item $n",
+  "addAnotherQuestion": {
+    "id": "addAnotherItem",
+    "type": "choice",
+    "label": "Do you want to add another item?",
+    "format": "yesno",
+    "errorMessage": "Select yes if you want to add another item"
+  },
+  "pages": [
+    {
+      "title": "What is the name of the item?",
+      "fields": [
+        {
+          "id": "itemName",
+          "type": "text",
+          "format": "text"
+        }
+      ]
+    }
+  ]
+}
+~~~
 ## Task list
 ## Address
 The patterns for address can be found on the following links
