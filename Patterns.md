@@ -51,8 +51,6 @@ The following properties are also available for the address component
 | defaultPage | tbd | tbd | tbd |
 | cyaPage | tbd | tbd | tbd |
 
-
-~~~
 ## Task list
 ## Address
 The patterns for address can be found on the following links
