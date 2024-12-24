@@ -5,7 +5,7 @@ Find details of gForm features, properties and expressions to use when designing
 [Form properties](https://github.com/hmrc/gform-frontend/wiki/Form-properties)\
 [Page properties](https://github.com/hmrc/gform-frontend/wiki/Page-properties)\
 [Field properties](https://github.com/hmrc/gform-frontend/wiki/Field-properties)\
-[Expressions](https://github.com/hmrc/gform-frontend/wiki/Expressions)
+[Expressions and functions](https://github.com/hmrc/gform-frontend/wiki/Expressions-and-functions)
 
 ## Platform features and integrations
 Find details of gForm platform features and integrations with other systems.\
