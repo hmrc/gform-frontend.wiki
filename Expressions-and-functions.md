@@ -21,15 +21,30 @@
 
 ***
 
+### Date expressions
+
+***
+
+### Form expressions
+| Expression| Details | Example |
+| ----------- | ----------- | ----------- |
+| form.id | | |
+| form.lang | | |
+| form.phase.is.instructionPDF | | |
+| form.submissionReference | | |
+| link.download | | |
+| link.newSession | | |
+| link.{pageId} | | |
+| link.printAcknowledgementPdf | | |
+| link.printSummaryPdf | | |
+| link.signOut | | |
+***
+
 ### Numerical expressions
 
 ***
 
 ### Text expressions
-
-***
-
-### Date expressions
 
 ***
 
@@ -48,6 +63,31 @@
 
 ### Logic expressions
 
+***
+
+### User expressions
+| Expression| Details | Example |
+| ----------- | ----------- | ----------- |
+| auth.ctutr | | |
+| auth.email | | |
+| auth.emailLogin | | |
+| auth.ggLogin | | |
+| auth.itmpAddress | | |
+| auth.itmpAddress.country | | |
+| auth.itmpDateOfBirth | | |
+| auth.itmpName | | |
+| auth.itmpName.givenName | | |
+| auth.itmpName.middleName | | |
+| auth.itmpName.familyName | | |
+| auth.payeNino | | |
+| auth.sautr | | |
+| auth.vrn | | |
+| user.affinityGroup | | |
+| user.credentialRole | | |
+| user.enrolments.{service}.{identifier} | | |
+| n | | $n or .1 |
+| size | | |
+| sum| | |
 ***
 
 ## Functions
