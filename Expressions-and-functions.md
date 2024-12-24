@@ -38,6 +38,7 @@
 | link.printAcknowledgementPdf | | |
 | link.printSummaryPdf | | |
 | link.signOut | | |
+| link.'{url}' | | |
 ***
 
 ### Numerical expressions
@@ -80,6 +81,7 @@
 | auth.itmpName.middleName | | |
 | auth.itmpName.familyName | | |
 | auth.payeNino | | |
+| auth.payeref | | |
 | auth.sautr | | |
 | auth.vrn | | |
 | user.affinityGroup | | |
