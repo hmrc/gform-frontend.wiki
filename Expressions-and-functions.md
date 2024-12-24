@@ -34,7 +34,12 @@
 ***
 
 ### Add to list expressions
-
+| Expression| Details | Example |
+| ----------- | ----------- | ----------- |
+| count | | |
+| n | | $n or .1 |
+| size | | |
+| sum| | |
 ***
 
 ### Task list expressions
@@ -46,11 +51,26 @@
 ***
 
 ## Functions
-| Expression | Details | Example |
+| Fucation | Details | Example |
 | ----------- | ----------- | ----------- |
-| day | | |
-| month | | |
-| year | | |
+| capitalize | | |
+| capitalizeAll | | |
+| choice | | |
+| choicesSelected | | |
+| concat | | |
+| count | | |
+| day| | |
+| duplicateExists | | |
+| duplicateNotExists | | |
 | getCountry | Gets the country name for a country code, useful to get the country for a nationality selected in a lookup. Returns nothing if there is no country for the country code, for example when the user selects 'Stateless' in the nationality lookup. | ${getCountry(nationality.column.CountryCode)} |
 | getSicDescription | Gets the SIC description for a SIC code, useful to get the SIC description for display when only the SIC code has been returned from Companies House dataRetrieve | ${getSicDescription(dataRetrieve.company.sicCode1)} |
+| hideZeroDecimals | | |
+| lowercase | | |
+| month | | |
+| period | | days, months, years, totalMonths, sum |
+| removeSpaces | | |
+| substring | | |
+| year | | |
+| yearToDate | | |
+
 ***
