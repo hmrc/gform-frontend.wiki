@@ -29,7 +29,7 @@ The following component can be added as a field in a form to render an add to a 
   ]
 }
 ~~~
-The following properties are available for the address component
+The following properties are available for the add to list component
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
 | title | Text or expression or mixture of both | n/a | Title to be displayed on the add to list repeater page |
