@@ -42,18 +42,18 @@
 ***
 
 ### Numerical expressions
-| Expression| Details | Example |
-| ----------- | ----------- | ----------- |
-| + | | |
-| - | | |
-| * | | |
-| / | | |
-| = | | |
-| != | | |
-| > | | |
-| < | | |
-| >= | | |
-| <= | | |
+| Operator | Returns |Details | Example |
+| ----------- | ----------- | ----------- | ----------- |
+| + | Number | | |
+| - | Number | | |
+| * | Number | | |
+| / | Number | | |
+| = | Boolean | | |
+| != | Boolean | | |
+| > | Boolean | | |
+| < | Boolean | | |
+| >= | Boolean | | |
+| <= | Boolean | | |
 
 ***
 
