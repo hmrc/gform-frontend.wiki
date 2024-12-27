@@ -22,11 +22,10 @@
 ***
 
 ### Date expressions
-| Expression| Details | Example |
-| ----------- | ----------- | ----------- |
-| after | | |
-| before | | |
-| = | | |
+| Expression | Returns | Details | Example |
+| ----------- | ----------- | ----------- | ----------- |
+| after | Boolean | Used to check if a date is after another date, or a fixed date. d, m and y delta can be applied to the expression | ${endDate after startDate}<br/><br>${endDate after startDate +1y} |
+| before | Boolean | Used to check if a date is before another date, or a fixed date. d, m and y delta can be applied to the expression | ${startDate before '31122024'}<br/><br>${startDate before endDate - 1m} |
 ***
 
 ### Form expressions
