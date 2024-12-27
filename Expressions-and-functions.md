@@ -83,6 +83,7 @@
 | contains | | |
 | && | | |
 | \|\| | | |
+| ! | | |
 ***
 
 ### User expressions
@@ -103,12 +104,10 @@
 | auth.payeref | | |
 | auth.sautr | | |
 | auth.vrn | | |
+| param | |  |
 | user.affinityGroup | | |
 | user.credentialRole | | |
 | user.enrolments.{service}.{identifier} | | |
-| n | | $n or .1 |
-| size | | |
-| sum| | |
 ***
 
 ## Functions
