@@ -3,14 +3,14 @@
 ### Address expressions
 | Expression | Details | Example |
 | ----------- | ----------- | ----------- |
-| = | Check the text content of the address, for example check if a postcode in Northern Ireland | substring(addressNI.postcode,0,2)='BT' |
+| = | Check the text content of the address, for example check if a postcode in Northern Ireland | substring(addressNI.postcode,0,2)&nbsp;=&nbsp;'BT' |
 
 ***
 
 ### Overseas address expressions
 | Expression | Details | Example |
 | ----------- | ----------- | ----------- |
-| = | Check the text content of the address, for example validate United Kingdom was not entered as country for an overseas address | address.country!='United&nbsp;Kingdom' |
+| = | Check the text content of the address, for example validate United Kingdom was not entered as country for an overseas address | address.country&nbsp;!=&nbsp;'United&nbsp;Kingdom' |
 
 ***
 
