@@ -136,7 +136,7 @@
 | lowercase | | |
 | month | | |
 | orderedList | | |
-| period | | days, months, years, totalMonths, sum |
+| period | | ${period(startDate,endDate).days}\n\n${period(startDate,endDate).months}\n\n${period(startDate,endDate).years}\n\n${period(startDate,endDate).totalMonths}\n\n${period(startDate,endDate).sum} |
 | removeSpaces | | |
 | substring | | |
 | year | | |
