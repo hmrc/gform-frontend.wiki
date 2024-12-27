@@ -42,6 +42,18 @@
 ***
 
 ### Numerical expressions
+| Expression| Details | Example |
+| ----------- | ----------- | ----------- |
+| + | | |
+| - | | |
+| * | | |
+| / | | |
+| = | | |
+| != | | |
+| > | | |
+| < | | |
+| >= | | |
+| <= | | |
 
 ***
 
@@ -53,6 +65,7 @@
 | Expression| Details | Example |
 | ----------- | ----------- | ----------- |
 | count | | |
+| first | | |
 | n | | $n or .1 |
 | size | | |
 | sum| | |
@@ -63,7 +76,13 @@
 ***
 
 ### Logic expressions
-
+| Expression| Details | Example |
+| ----------- | ----------- | ----------- |
+| if {a} then {b} else {c} | | |
+| {a} orElse {b} | | |
+| contains | | |
+| && | | |
+| \|\| | | |
 ***
 
 ### User expressions
