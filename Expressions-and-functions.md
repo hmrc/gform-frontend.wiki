@@ -17,15 +17,15 @@
 ### Postcode lookup expressions
 | Expression | Details | Example |
 | ----------- | ----------- | ----------- |
-| = | Check the text content of the address, for example check if a postcode in Northern Ireland | substring(addressNI.postcode,0,2)='BT' |
+| = | Check the text content of the address, for example check if a postcode in Northern Ireland | substring(addressNI.postcode,0,2)&nbsp;=&nbsp;'BT' |
 
 ***
 
 ### Date expressions
 | Expression | Returns | Details | Example |
 | ----------- | ----------- | ----------- | ----------- |
-| after | Boolean | Used to check if a date is after another date, or a fixed date. d, m and y delta can be applied to the expression | ${endDate&nbsp;after&nbsp;startDate}<br/><br>${endDate&nbsp;after&nbsp;startDate&nbsp;+1y} |
-| before | Boolean | Used to check if a date is before another date, or a fixed date. d, m and y delta can be applied to the expression | ${startDate before '31122024'}<br/><br>${startDate before endDate - 1m} |
+| after | Boolean | Used to check if a date is after another date, or a fixed date. The +/- d, m and y delta can be applied to the expression | ${endDate&nbsp;after&nbsp;startDate}<br/><br>${endDate&nbsp;after&nbsp;startDate&nbsp;+1y} |
+| before | Boolean | Used to check if a date is before another date, or a fixed date. The +/- d, m and y delta can be applied to the expression | ${startDate&nbsp;before&nbsp;'31122024'}<br/><br>${startDate&nbsp;before&nbsp;endDate&nbsp;-&nbsp;1m} |
 ***
 
 ### Form expressions
