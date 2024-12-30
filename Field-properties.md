@@ -32,7 +32,7 @@ The following properties are available for the address component
 | errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing, only used when entering an address manually |
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing, only used when entering an address manually |
 
-[View documentation on what expressions can be used with postcode lookup](https://github.com/hmrc/gform-frontend/wiki/Expressions#postcode-lookup-expressions)
+[View documentation on what expressions can be used with postcode lookup](https://github.com/hmrc/gform-frontend/wiki/Expressions-and-functions#postcode-lookup-expressions)
 
 ### UK address
 The following field can be used to add an address field with only the mandatory properties.
@@ -67,7 +67,7 @@ The following properties are available for the address component
 | errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 
-[View documentation on what expressions can be used with addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions#address-expressions)
+[View documentation on what expressions can be used with addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions-and-functions#address-expressions)
 
 ### Overseas address
 The following field can be used to add an overseaAddress field with only the mandatory properties.
@@ -122,7 +122,7 @@ The following properties are available for the address component
 | errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
 | selectionCriteria | List of values to determine which countries are in the type ahead | n/a | Use to only list specific countries (e.g EU or non EU countries, include UK or hide UK) |
 
-[View documentation on what expressions can be used with overseas addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions#overseas-address-expressions)
+[View documentation on what expressions can be used with overseas addresses](https://github.com/hmrc/gform-frontend/wiki/Expressions-and-functions#overseas-address-expressions)
 
 ***
 
