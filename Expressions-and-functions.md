@@ -43,7 +43,7 @@
 | link.printAcknowledgementPdf | Allows for a link to open the PDF of a user's answers in the form after it has been submitted. Should only be used on acknowledgement page. | \[Print or save a PDF copy of your form](${link.printAcknowledgementPdf}) |
 | link.printSummaryPdf | Allows for a link to open the PDF of a user's answers in the form prior to submitting the form. Should only be used on CYA/summary page. | \[Print or save a PDF copy of your form](${link.printSummaryPdf }) |
 | link.signOut | Allows for a link to be created for a user to be signed out of the form. Useful where a user may not be eligible for the form and to give an option for them to sign out. | [SIgn out](${link.signOut }) |
-| link.'{url}' | Allows for a user to be redirected to a different URL. Useful if a user accesses a form that must be accessed from a digital service | You must access this form from the \[Economic Crime Levy service](${link.'\https://www.gov.uk/guidance/manage-economic-crime-levy'}) |
+| link.'{url}' | Allows for a user to be redirected to a different URL. Useful if a user accesses a form that must be accessed from a digital service | You must access this form from the \[Economic Crime Levy service](${link.'https://www<area>.gov.uk/guidance/manage-economic-crime-levy'}) |
 ***
 
 ### Numerical expressions
