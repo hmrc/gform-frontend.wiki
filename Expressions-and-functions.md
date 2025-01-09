@@ -37,13 +37,13 @@
 | form.lang | Returns the language the user is completing the form in and could be used to ask specific questions to Welsh users | "includeIf": "${form.lang = 'CY'}" |
 | form.phase.is.instructionPDF | This is a special expression used on sections/pages to have a hidden page (from user completing form) that will be used to generate a bespoke section in an instruction pdf that will only be seen by operators | "includeIf": "${form.phase.is.instructionPDF}" |
 | form.submissionReference | Allows for replaying of the submission reference to the user in places other than the green banner on the acknowledgement page | Payment reference - ${form.submissionReference} |
-| link.download | Allows for a link to download a template that is being hosted by gForms. The template must be added by engineering team for this to work | [download an Excel (XLSX) spreadsheet template](${link.download.CIS304-partnership-template.xlsx}) |
+| link.download | Allows for a link to download a template that is being hosted by gForms. The template must be added by engineering team for this to work | \[download an Excel (XLSX) spreadsheet template](${link.download.CIS304-partnership-template.xlsx}) |
 | link.newSession | Allows for a link to be created for a user to be taken to the start of a form and sign in again. Useful where a user may be signed into the incorrect account. | "redirectUrl": "${link.newSession}" |
 | link.{pageId} | Allows for a link or choice to redirect the user to a page earlier in the form. The property **id** must be added to the section or page where the link is going to direct the user to | ${link.bankDetails} |
 | link.printAcknowledgementPdf | Allows for a link to open the PDF of a user's answers in the form after it has been submitted. Should only be used on acknowledgement page. | \[Print or save a PDF copy of your form](${link.printAcknowledgementPdf}) |
 | link.printSummaryPdf | Allows for a link to open the PDF of a user's answers in the form prior to submitting the form. Should only be used on CYA/summary page. | \[Print or save a PDF copy of your form](${link.printSummaryPdf }) |
 | link.signOut | Allows for a link to be created for a user to be signed out of the form. Useful where a user may not be eligible for the form and to give an option for them to sign out. | [SIgn out](${link.signOut }) |
-| link.'{url}' | Allows for a user to be redirected to a different URL. Useful if a user accesses a form that must be accessed from a digital service | You must access this form from the \[Economic Crime Levy service](${link.'https://www<area>.gov.uk/guidance/manage-economic-crime-levy'}) |
+| link.'{url}' | Allows for a user to be redirected to a different URL. Useful if a user accesses a form that must be accessed from a digital service | You must access this form from the \[Economic Crime Levy service](${link.'https://<area>www.gov.uk/guidance/manage-economic-crime-levy'}) |
 ***
 
 ### Numerical expressions
