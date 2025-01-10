@@ -108,7 +108,7 @@
 | auth.payeref | This can be used to play back the Employer PAYE reference for a user that is enrolled for Employer PAYE in the account that they are signed into. The reference contains both the tax office and tax office reference number e.g. 123/AB456. | ${auth.payeref} |
 | auth.sautr | This can be used to play back the Self Assessment UTR for a user that is enrolled for Self Assessment in the account that they are signed into | ${auth.sautr} |
 | auth.vrn | This can be used to play back the VAT registration number for a user that is enrolled for MTD VAT in the account that they are signed into | ${auth.vrn} |
-| param | This can be used to retrieve a parameter that was passed to the form on the URL like https://<area>www.tax.service.gov.uk/submissions/new-form/form-id**?amount=123.45**. <br><br>We should never allow a parameter to be passed that contains PII. | ${param.amount}  |
+| param | This can be used to retrieve a parameter that was passed to the form on the URL like https://<area>www.tax.service.gov.uk/submissions/new-form/form-id<strong>?amount=123.45</strong>. <br><br>We should never allow a parameter to be passed that contains PII. | ${param.amount}  |
 | user.affinityGroup | | |
 | user.credentialRole | | |
 | user.enrolments.{service}.{identifier} | | |
