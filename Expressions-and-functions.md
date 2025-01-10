@@ -73,7 +73,7 @@
 | ----------- | ----------- | ----------- |
 | count | Use to count the number of times a field appears in an Add to list. Useful to count how many items there are in an Add to list, or how many times a user answered a conditional question. | ${addAnotherItem.count}<br/><br>${additionalAmount.count} |
 | first | Use to determine if the item being added is the first item in Add to list, and if required have a slightly different journey. Consideration needs to be given to the fact that removing the first item in an Add to list will make the second item become the first item. | "includeIf": "${addAnotherItem.first}"<br/><br>"includeIf": "${!addAnotherItem.first} |
-| index | Use this to alter content for the first n items added. Should not be used to control user journeys as removing an item in Add to list would then be confusing to the user when the index changes | "${if directorName.1 then 'Name of first director' else ''" |
+| index n | Use this to alter content for the first n items added. Should not be used to control user journeys as removing an item in Add to list would then be confusing to the user when the index changes | "${if directorName.1 then 'Name of first director' else ''" |
 | n | Use this to replay the instance in Add to list | "caption": "Director $n" |
 | size | Use this to determine how many times a choice (radio or checkbox) has been selected by a user within Add to list. Uses the index of the choice or the value of the choice if the choice has been assigned a value in the form | ${typeOfVehicle.1.size}<br/><br>${typeOfVehicle.CAR.size} |
 | sum| Use to sum a numeric field in an Add to list | ${costOfProduct.sum} |
