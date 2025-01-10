@@ -93,11 +93,11 @@
 ### User expressions
 | Expression| Details | Example |
 | ----------- | ----------- | ----------- |
-| auth.ctutr | | |
-| auth.email | | |
-| auth.emailLogin | | |
-| auth.ggLogin | | |
-| auth.itmpAddress | | |
+| auth.ctutr | This can be used to play back the Corporation Tax UTR for a user that is enrolled for Corporation Tax in the account that they are signed into | ${auth.ctutr} |
+| auth.email | This can be used to play back the email address in the account that they are signed into, or the email address they used for a form accessed using email verification | ${auth.email} |
+| auth.emailLogin | Use this to determine if a user signed in using email verification | "includeIf": "${auth.emailLogin}" |
+| auth.ggLogin | Use this to determine if a user signed in using Government Gateway | "includeIf": "${auth.ggLogin}" |
+| auth.itmpAddress | This can be used to play back the ITMP address in the account that they are signed into. This will only work for users with a NINO in their account with a confidence level of 200 or above | ${auth.itmpAddress}<br/><br>"value": "${auth.itmpAddress}" |
 | auth.itmpAddress.country | | |
 | auth.itmpDateOfBirth | | |
 | auth.itmpName | | |
@@ -133,6 +133,7 @@
 | list | | |
 | lowercase | | |
 | month | | |
+| noMoreChoices |  |  |
 | orderedList | | |
 | period | This function can be used to determine the number of years, months and days between 2 dates. These all work together so January 1st 2024 to February 15 2024 will return 1 year, 1 month and 14 days. The total months can be returned using totalMonths<br/><br><strong>NOTE - </strong>When the function is used outside of add to list on dates inside add to list it will sum the difference between all the dates entered in the fields| ${period(startDate,endDate).years}<br/><br>${period(startDate,endDate).months}<br/><br>${period(startDate,endDate).days}<br/><br>${period(startDate,endDate).totalMonths} |
 | removeSpaces | | |
