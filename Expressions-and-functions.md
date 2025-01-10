@@ -86,7 +86,7 @@
 | {a} orElse {b} | Use this to have conditional content on a page based on fields. The expression will return the first field that exists in the form | "label": "${agentName orElse applicantName} details" |
 | contains | Use on choice components (radio and checkbox) to determine what answers the user selected. A choice that allows multiple choices (checkboxes) will never work with = so contains determines whether the checkboxes selected contain a given answer. It is better to always use contains on choice components to avoid confusion when = is also an arithmetic expression  | "includeIf": "${rightSelect contains 3}" |
 | && | Use to add **and** between 2 conditions in an expression | ${radioSelected contains 1 && user.affinityGroup = 'agent'} |
-| \|\| Use to add **or** between 2 conditions in an expression | ${radioSelected contains 1 \|\| user.affinityGroup = 'agent'} |
+| \|\ | Use to add **or** between 2 conditions in an expression | ${radioSelected contains 1 \|\| user.affinityGroup = 'agent'} |
 | ! | Use to negate an expression | ${!radioSelected contains 0}|
 ***
 
