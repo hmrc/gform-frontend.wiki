@@ -24,8 +24,8 @@
 ### Date expressions
 | Expression | Returns | Details | Example |
 | ----------- | ----------- | ----------- | ----------- |
-| after | Boolean | Used to check if a date is after another date, or a fixed date. The +/- d, m and y delta can be applied to the expression | ${endDate&nbsp;after&nbsp;startDate}<br/><br>${endDate&nbsp;after&nbsp;startDate&nbsp;+1y} |
-| before | Boolean | Used to check if a date is before another date, or a fixed date. The +/- d, m and y delta can be applied to the expression | ${startDate&nbsp;before&nbsp;'31122024'}<br/><br>${startDate&nbsp;before&nbsp;endDate&nbsp;-1m} |
+| after | Boolean | Used to check if a date is after another date, or a fixed date. The +/- d, m and y delta can be applied to the expression | ${endDate&nbsp;after&nbsp;startDate}<br><br>${endDate&nbsp;after&nbsp;startDate&nbsp;+1y} |
+| before | Boolean | Used to check if a date is before another date, or a fixed date. The +/- d, m and y delta can be applied to the expression | ${startDate&nbsp;before&nbsp;'31122024'}<br><br>${startDate&nbsp;before&nbsp;endDate&nbsp;-1m} |
 
 
 ***
@@ -65,17 +65,17 @@
 ### Text expressions
 | Operator | Returns |Details | Example |
 | ----------- | ----------- | ----------- | ----------- |
-| = | Boolean | Use to check whether 2 text values are equal | "includeIf": "${user.affinityGroup = 'agent'}"<br/><br>substring(addressNI.postcode,0,2)&nbsp;=&nbsp;'BT' |
+| = | Boolean | Use to check whether 2 text values are equal | "includeIf": "${user.affinityGroup = 'agent'}"<br><br>substring(addressNI.postcode,0,2)&nbsp;=&nbsp;'BT' |
 ***
 
 ### Add to list expressions
 | Expression| Details | Example |
 | ----------- | ----------- | ----------- |
-| count | Use to count the number of times a field appears in an Add to list. Useful to count how many items there are in an Add to list, or how many times a user answered a conditional question. | ${addAnotherItem.count}<br/><br>${additionalAmount.count} |
-| first | Use to determine if the item being added is the first item in Add to list, and if required have a slightly different journey. Consideration needs to be given to the fact that removing the first item in an Add to list will make the second item become the first item. | "includeIf": "${addAnotherItem.first}"<br/><br>"includeIf": "${!addAnotherItem.first} |
+| count | Use to count the number of times a field appears in an Add to list. Useful to count how many items there are in an Add to list, or how many times a user answered a conditional question. | ${addAnotherItem.count}<br><br>${additionalAmount.count} |
+| first | Use to determine if the item being added is the first item in Add to list, and if required have a slightly different journey. Consideration needs to be given to the fact that removing the first item in an Add to list will make the second item become the first item. | "includeIf": "${addAnotherItem.first}"<br><br>"includeIf": "${!addAnotherItem.first} |
 | index n | Use this to alter content for the first n items added. Should not be used to control user journeys as removing an item in Add to list would then be confusing to the user when the index changes | "${if directorName.1 then 'Name of first director' else ''" |
 | n | Use this to replay the instance in Add to list | "caption": "Director $n" |
-| size | Use this to determine how many times a choice (radio or checkbox) has been selected by a user within Add to list. Uses the index of the choice or the value of the choice if the choice has been assigned a value in the form | ${typeOfVehicle.1.size}<br/><br>${typeOfVehicle.CAR.size} |
+| size | Use this to determine how many times a choice (radio or checkbox) has been selected by a user within Add to list. Uses the index of the choice or the value of the choice if the choice has been assigned a value in the form | ${typeOfVehicle.1.size}<br><br>${typeOfVehicle.CAR.size} |
 | sum| Use to sum a numeric field in an Add to list | ${costOfProduct.sum} |
 ***
 
@@ -97,9 +97,9 @@
 | auth.email | This can be used to play back the email address in the account that they are signed into, or the email address they used for a form accessed using email verification | ${auth.email} |
 | auth.emailLogin | Use this to determine if a user signed in using email verification | "includeIf": "${auth.emailLogin}" |
 | auth.ggLogin | Use this to determine if a user signed in using Government Gateway | "includeIf": "${auth.ggLogin}" |
-| auth.itmpAddress | This can be used to play back the ITMP address in the account that they are signed into. This will only work for users with a NINO in their account with a confidence level of 200 or above | ${auth.itmpAddress}<br/><br>"value": "${auth.itmpAddress}" |
-| auth.itmpAddress.country | This can be used to play back or check the ITMP address country in the account that they are signed into. Will be empty for UK addresses. This will only work for users with a NINO in their account with a confidence level of 200 or above| ${auth.itmpAddress.country}<br/><br>"includeIf": "${auth.itmpAddress.country != ''}" |
-| auth.itmpDateOfBirth | This can be used to play back the ITMP date of birth in the account that they are signed into. This will only work for users with a NINO in their account with a confidence level of 200 or above | ${auth.itmpDateOfBirth}<br/><br>"validIf": "${auth.itmpDateOfBirth before TODAY - 18y}" |
+| auth.itmpAddress | This can be used to play back the ITMP address in the account that they are signed into. This will only work for users with a NINO in their account with a confidence level of 200 or above | ${auth.itmpAddress}<br><br>"value": "${auth.itmpAddress}" |
+| auth.itmpAddress.country | This can be used to play back or check the ITMP address country in the account that they are signed into. Will be empty for UK addresses. This will only work for users with a NINO in their account with a confidence level of 200 or above| ${auth.itmpAddress.country}<br><br>"includeIf": "${auth.itmpAddress.country != ''}" |
+| auth.itmpDateOfBirth | This can be used to play back the ITMP date of birth in the account that they are signed into. This will only work for users with a NINO in their account with a confidence level of 200 or above | ${auth.itmpDateOfBirth}<br><br>"validIf": "${auth.itmpDateOfBirth before TODAY - 18y}" |
 | auth.itmpName | This can be used to play back the ITMP name in the account that they are signed into. This will only work for users with a NINO in their account with a confidence level of 200 or above | ${auth.itmpName} |
 | auth.itmpName.givenName | This can be used to play back the given name part of the ITMP name | ${auth.itmpName.givenName} |
 | auth.itmpName.middleName | This can be used to play back the middle name part of the ITMP name | ${auth.itmpName.middleName } |
@@ -108,7 +108,7 @@
 | auth.payeref | This can be used to play back the Employer PAYE reference for a user that is enrolled for Employer PAYE in the account that they are signed into. The reference contains both the tax office and tax office reference number e.g. 123/AB456. | ${auth.payeref} |
 | auth.sautr | This can be used to play back the Self Assessment UTR for a user that is enrolled for Self Assessment in the account that they are signed into | ${auth.sautr} |
 | auth.vrn | This can be used to play back the VAT registration number for a user that is enrolled for MTD VAT in the account that they are signed into | ${auth.vrn} |
-| param | This can be used to retrieve a parameter that was passed to the form on the URL like https://<area>www.tax.service.gov.uk/submissions/new-form/form-id?amount=123.45. <br><br>We should never allow a parameter to be passed that contains PII. | ${param.amount}  |
+| param | This can be used to retrieve a parameter that was passed to the form on the URL like https://<area>www.tax.service.gov.uk/submissions/new-form/form-id**?amount=123.45**. <br><br>We should never allow a parameter to be passed that contains PII. | ${param.amount}  |
 | user.affinityGroup | | |
 | user.credentialRole | | |
 | user.enrolments.{service}.{identifier} | | |
@@ -127,7 +127,7 @@
 | day| | |
 | duplicateExists | | |
 | duplicateNotExists | | |
-| getCountry | Gets the country name for a country code, useful to get the country for a nationality selected in a lookup. <br/><br><strong>Note -</strong>Returns nothing if there is no country for the country code, for example when the user selects 'Stateless' in the nationality lookup. | ${getCountry(nationality.column.CountryCode)} |
+| getCountry | Gets the country name for a country code, useful to get the country for a nationality selected in a lookup. <br><br><strong>Note -</strong>Returns nothing if there is no country for the country code, for example when the user selects 'Stateless' in the nationality lookup. | ${getCountry(nationality.column.CountryCode)} |
 | getSicDescription | Gets the SIC description for a SIC code, useful to get the SIC description for display when only the SIC code has been returned from Companies House dataRetrieve | ${getSicDescription(dataRetrieve.company.sicCode1)} |
 | hideZeroDecimals | | |
 | list | | |
@@ -135,7 +135,7 @@
 | month | | |
 | noMoreChoices |  |  |
 | orderedList | | |
-| period | This function can be used to determine the number of years, months and days between 2 dates. These all work together so January 1st 2024 to February 15 2024 will return 1 year, 1 month and 14 days. The total months can be returned using totalMonths<br/><br><strong>NOTE - </strong>When the function is used outside of add to list on dates inside add to list it will sum the difference between all the dates entered in the fields| ${period(startDate,endDate).years}<br/><br>${period(startDate,endDate).months}<br/><br>${period(startDate,endDate).days}<br/><br>${period(startDate,endDate).totalMonths} |
+| period | This function can be used to determine the number of years, months and days between 2 dates. These all work together so January 1st 2024 to February 15 2024 will return 1 year, 1 month and 14 days. The total months can be returned using totalMonths<br><br><strong>NOTE - </strong>When the function is used outside of add to list on dates inside add to list it will sum the difference between all the dates entered in the fields| ${period(startDate,endDate).years}<br><br>${period(startDate,endDate).months}<br><br>${period(startDate,endDate).days}<br><br>${period(startDate,endDate).totalMonths} |
 | removeSpaces | | |
 | substring | | |
 | taskStatus | | |
