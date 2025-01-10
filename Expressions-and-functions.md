@@ -49,33 +49,34 @@
 ### Numerical expressions
 | Operator | Returns |Details | Example |
 | ----------- | ----------- | ----------- | ----------- |
-| + | Number | | |
-| - | Number | | |
-| * | Number | | |
-| / | Number | | |
-| = | Boolean | | |
-| != | Boolean | | |
-| > | Boolean | | |
-| < | Boolean | | |
-| >= | Boolean | | |
-| <= | Boolean | | |
+| + | Number | Use to add 2 numbers together | ${tax20Percent + tax40Percent} |
+| - | Number | Use to subtract 1 number from another number | "profit": "revenue - costs" |
+| * | Number | Use to multiply 2 numbers | ${netAmount * 1.2} |
+| / | Number | Use to divide 1 number by another. Care must be taken to never divide by zero as this will return an error | "costPerEmployee": "totalCost / numberEmployees" |
+| = | Boolean | Use to check if the value of a number is equal to another number or a constant | "includeIf": "${valueEntered = 1000} |
+| != | Boolean | Use to check if the value of a number is not equal to another number or a constant | "includeIf": "${totalCost != amountEntered.sum} |
+| > | Boolean | Use to check if the value of a number is greater than another number or a constant | "includeIf": "${valueEntered > 1000} |
+| < | Boolean | Use to check if the value of a number is less than another number or a constant | "includeIf": "${amountEntered.sum < totalCost} |
+| >= | Boolean | Use to check if the value of a number is greater than or equal to another number or a constant | "includeIf": "${valueEntered >= 1000} |
+| <= | Boolean | Use to check if the value of a number is less than or equal to another number or a constant | "includeIf": "${amountEntered.sum <= totalCost} |
 
 ***
 
 ### Text expressions
-| Expression| Details | Example |
-| ----------- | ----------- | ----------- |
-| = | | |
+| Operator | Returns |Details | Example |
+| ----------- | ----------- | ----------- | ----------- |
+| = | Boolean | Use to check whether 2 text values are equal | "includeIf": "${user.affinityGroup = 'agent'}"<br/><br>substring(addressNI.postcode,0,2)&nbsp;=&nbsp;'BT' |
 ***
 
 ### Add to list expressions
 | Expression| Details | Example |
 | ----------- | ----------- | ----------- |
-| count | | |
-| first | | |
-| n | | $n or .1 |
-| size | | |
-| sum| | |
+| count | Use to count the number of times a field appears in an Add to list. Useful to count how many items there are in an Add to list, or how many times a user answered a conditional question. | ${addAnotherItem.count}<br/><br>${additionalAmount.count} |
+| first | Use to determine if the item being added is the first item in Add to list, and if required have a slightly different journey. Consideration needs to be given to the fact that removing the first item in an Add to list will make the second item become the first item. | "includeIf": "${addAnotherItem.first}"<br/><br>"includeIf": "${!addAnotherItem.first} |
+| index | Use this to alter content for the first n items added. Should not be used to control user journeys as removing an item in Add to list would then be confusing to the user when the index changes | "${if directorName.1 then 'Name of first director' else ''" |
+| n | Use this to replay the instance in Add to list | "caption": "Director $n" |
+| size | Use this to determine how many times a choice (radio or checkbox) has been selected by a user within Add to list. Uses the index of the choice or the value of the choice if the choice has been assigned a value in the form | ${typeOfVehicle.1.size}<br/><br>${typeOfVehicle.CAR.size} |
+| sum| Use to sum a numeric field in an Add to list | ${costOfProduct.sum} |
 ***
 
 ### Task list expressions
