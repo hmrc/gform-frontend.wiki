@@ -98,17 +98,17 @@
 | auth.emailLogin | Use this to determine if a user signed in using email verification | "includeIf": "${auth.emailLogin}" |
 | auth.ggLogin | Use this to determine if a user signed in using Government Gateway | "includeIf": "${auth.ggLogin}" |
 | auth.itmpAddress | This can be used to play back the ITMP address in the account that they are signed into. This will only work for users with a NINO in their account with a confidence level of 200 or above | ${auth.itmpAddress}<br/><br>"value": "${auth.itmpAddress}" |
-| auth.itmpAddress.country | | |
-| auth.itmpDateOfBirth | | |
-| auth.itmpName | | |
-| auth.itmpName.givenName | | |
-| auth.itmpName.middleName | | |
-| auth.itmpName.familyName | | |
-| auth.payeNino | | |
-| auth.payeref | | |
-| auth.sautr | | |
-| auth.vrn | | |
-| param | |  |
+| auth.itmpAddress.country | This can be used to play back or check the ITMP address country in the account that they are signed into. Will be empty for UK addresses. This will only work for users with a NINO in their account with a confidence level of 200 or above| ${auth.itmpAddress.country}<br/><br>"includeIf": "${auth.itmpAddress.country != ''}" |
+| auth.itmpDateOfBirth | This can be used to play back the ITMP date of birth in the account that they are signed into. This will only work for users with a NINO in their account with a confidence level of 200 or above | ${auth.itmpDateOfBirth}<br/><br>"validIf": "${auth.itmpDateOfBirth before TODAY - 18y}" |
+| auth.itmpName | This can be used to play back the ITMP name in the account that they are signed into. This will only work for users with a NINO in their account with a confidence level of 200 or above | ${auth.itmpName} |
+| auth.itmpName.givenName | This can be used to play back the given name part of the ITMP name | ${auth.itmpName.givenName} |
+| auth.itmpName.middleName | This can be used to play back the middle name part of the ITMP name | ${auth.itmpName.middleName } |
+| auth.itmpName.familyName | This can be used to play back the family name part of the ITMP name | ${auth.itmpName.familyName } |
+| auth.payeNino | This can be used to play back the National Insurance number in the account that they are signed into. | ${auth.payeNino} |
+| auth.payeref | This can be used to play back the Employer PAYE reference for a user that is enrolled for Employer PAYE in the account that they are signed into. The reference contains both the tax office and tax office reference number e.g. 123/AB456. | ${auth.payeref} |
+| auth.sautr | This can be used to play back the Self Assessment UTR for a user that is enrolled for Self Assessment in the account that they are signed into | ${auth.sautr} |
+| auth.vrn | This can be used to play back the VAT registration number for a user that is enrolled for MTD VAT in the account that they are signed into | ${auth.vrn} |
+| param | This can be used to retrieve a parameter that was passed to the form on the URL like https://<area>www.tax.service.gov.uk/submissions/new-form/form-id?amount=123.45. <br/>We should never allow a parameter to be passed that contains PII. | ${param.amount}  |
 | user.affinityGroup | | |
 | user.credentialRole | | |
 | user.enrolments.{service}.{identifier} | | |
