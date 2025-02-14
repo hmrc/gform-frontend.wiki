@@ -34,7 +34,7 @@
 | Expression| Details | Example |
 | ----------- | ----------- | ----------- |
 | form.id | This is a legacy expression and should not be used in forms. It can be used as part of a url to generate a link | /submissions/sign-out/${form.id}. The expression ${link.signOut} should be used in new forms |
-| form.lang | Returns the language the user is completing the form in and could be used to ask specific questions to Welsh users | "includeIf": "${form.lang = 'CY'}" |
+| form.lang | Returns the language the user is completing the form in and could be used to ask specific questions to Welsh users | "includeIf": "${form.lang = 'cy'}" |
 | form.phase.is.instructionPDF | This is a special expression used on sections/pages to have a hidden page (from user completing form) that will be used to generate a bespoke section in an instruction pdf that will only be seen by operators | "includeIf": "${form.phase.is.instructionPDF}" |
 | form.submissionReference | Allows for replaying of the submission reference to the user in places other than the green banner on the acknowledgement page | Payment reference - ${form.submissionReference} |
 | link.download | Allows for a link to download a template that is being hosted by gForms. The template must be added by engineering team for this to work | \[download an Excel (XLSX) spreadsheet template](${link.download.CIS304-partnership-template.xlsx}) |
