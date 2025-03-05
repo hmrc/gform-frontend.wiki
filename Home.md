@@ -13,5 +13,5 @@ Find details of gForm platform features and integrations with other systems.\
 [Integrations](https://github.com/hmrc/gform-frontend/wiki/Integrations)
 
 ## Testing help
-Help on how to test features of gForms
+Help on how to test features of gForms\
 [Agent delegated authority](https://github.com/hmrc/gform-frontend/wiki/Test-agent)
