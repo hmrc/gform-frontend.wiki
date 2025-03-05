@@ -5,5 +5,5 @@ When testing a form the following can be used for test data
 | National insurance number | nino | 2 characters followed by 6 numbers and 1 character | ZX999999A<br><br>XZ123456A |
 | Self Assessment UTR | saUtr | 10 numbers, the last number is a check digit | 11111 11111<br><br>12345 67895 |
 | Corporation Tax UTR | ctUtr | Text or expression or mixture of both | 11111 11111<br><br>12345 67895 |
-| PAYE Reference | payeReference | 3 numbers followed by / and then 1 to 10 alphanumerics | 123&nbsp;/ ZZ345678<br><br>951 / AA1 |
+| PAYE Reference | payeReference | 3 numbers followed by / and then 1 to 10 alphanumerics | 123&nbsp;/&nbsp;ZZ345678<br><br>951 / AA1 |
 | VAT Registration Number | ukVrn | 9 numbers, the last 2 numbers are check digits | 666 6666 26<br><br>127 1786 06 |
