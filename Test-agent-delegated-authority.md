@@ -2,7 +2,6 @@
 
 * Open your browser and navigate to the Agents External Stubs page:https://test-www.tax.service.gov.uk/agents-external-stubs/
 * On the landing page, create a new agent login by selecting the "Sign in" option(user ID=test123 and planet=“HMRC”.
-    
 * Set the Principal Enrolment to:
 * Enrolment Type: HMRC-AS-AGENT
 * Ensure Credential Strength is set to Strong.
