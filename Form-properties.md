@@ -1,4 +1,25 @@
 ## Acknowledgement page
+The following can be used as the acknowledgement section for a form. Further info fields can be added as required.
+~~~ json
+  "acknowledgementSection": {
+    "fields": [
+      {
+        "id": "nextSteps",
+        "type": "info",
+        "label": "",
+        "infoText": "We have sent you a confirmation email.\n\n[Print or save a PDF copy of your form](${link.printAcknowledgementPdf})",
+        "infoType": "noformat"
+      }
+    ]
+  }
+~~~
+The following properties are available on the acknowledgement section
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| title | Text | Will display based on formCateogry | Can be defined to override the default text on the form submitted green banner |
+| showReference | Boolean | True | Set to False to stop the submission reference being displayed on the form submitted green banner  |
+| pdf | Object | n/a | Use this to define a header and footer to appear in the PDF that the user can download and is sent to DMS |
+
 ## Authority configuration
 ## Declaration page
 ## Destination section
