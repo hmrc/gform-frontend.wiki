@@ -21,14 +21,15 @@ The following properties are available on the acknowledgement section
 | pdf | Object | n/a | Use this to define a header and footer to appear in the PDF that the user can download and is sent to DMS |
 
 ## Authority configuration
-###Access form with Government Gateway
+authConfig is used to control access to a form.
+### Access form with Government Gateway
 The following is the standard authConfig for a gForm and only allows access with a Government Gateway login.
 ~~~ json
   "authConfig": {
     "authModule": "hmrc",
   }
 ~~~
-###Access form with Government Gateway with Identity Verification
+### Access form with Government Gateway with Identity Verification
 The following authConfig can be used where an individual needs to have a certain level of IV. Where the individual doesn't have the sufficient level they are redirected to the Identity Verification journey prior to being allowed into the form.
 ~~~ json
   "authConfig": {
@@ -45,7 +46,7 @@ The following properties are available on the authority configuration section fo
 | allowOrganisations | Boolean | Organisations not allowed by default | This can be set to true to allow organisations to access the form where a check can be made on an enrolment, for example a Corporation Tax UTR |
 | allowSAIndividuals | Boolean | Individuals with Self Assessment enrolment are not allowed in by default | This can be set to true to allow individuals to access the form where they have an enrolment to Self Assessment service |
 
-###Access form with Government Gateway or email
+### Access form with Government Gateway or email
 The following authConfig can be used where we want to allow users also be allowed to access the form with a verified email address. This should only be used if there is a strong reason that the users may not be able to sign up for a Government Gateway account. For example, where users are individuals based overseas and may not have a national insurance number or other documents required to set up a Government Gateway account. Government Gateway should always be an option to sign in as there will always be users that can access a form in this way.
 ~~~ json
   "authConfig": {
@@ -62,14 +63,14 @@ The following authConfig can be used where we want to allow users also be allowe
   }
 ~~~
 
-###Access form with no sign in required
+### Access form with no sign in required
 The following can be used for testing to avoid having to sign in to a form. This form should never be used in a live form unless access to the form is restricted to users coming from another form where they have already signed in.
 ~~~ json
   "authConfig": {
     "authModule": "anonymous"
   }
 ~~~
-###Properties that can be used in authConfig
+### Properties that can be used in authConfig
 The following properties are available on the authority configuration section.
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
