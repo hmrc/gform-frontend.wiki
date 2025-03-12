@@ -37,8 +37,6 @@ The following properties can be added to the form
 | dataRetrieve | |  |
 | exitPages | |  |
 | displayWidth | |  |
-| | |  |
-| | |  |
 
 
 
