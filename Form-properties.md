@@ -20,8 +20,8 @@ The following properties are required for each form.
 The following properties can be added to the form
 | Property | Values | Description |
 | ----------- | ----------- | ----------- |
-| languages| |  |
-| userResearchUrl | |  |
+| languages| Array | This details the languages that are supported in the form. Currently english and Welsh.  |
+| userResearchUrl | Text |  |
 | emailTemplateId | |  |
 | emailParameters | |  |
 | downloadPreviousSubmissionPdf | |  |
