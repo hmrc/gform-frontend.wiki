@@ -23,7 +23,7 @@ For ex. look in the section Services and check for the "HMRC-MTD-VAT (038254769)
 * Identifier: VRN
 * Value: <the_vrn_number> (paste the VRN copied from the test user)
 * Click Submit to save the changes.
-* 📌 Note: When adding the VRN to the agent, it should automatically be added to the group as well. Verify that the VRN appears in both the agent and the group.
+* 📌 Note: When adding the VRN to the agent, it should automatically be added to the group as well. Verify that the VRN appears in both the agent and the group. You will find the information in "View Group details" section and "Principal enrolments assigned to this user"
 
 
 **Step 4: Authenticate as the Agent in Auth Login Stub**
