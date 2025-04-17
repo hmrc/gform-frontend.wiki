@@ -10,9 +10,9 @@
 **Step 2: Find a Test User with a VRN**
 
 * On the Agents External Stubs page, locate and click on the "Test Users" section.
-* Browse through the list of test users and identify one that has a VRN (VAT Registration Number).
-* Copy the VRN for later use.
-
+* Browse through the list of test users and identify one that has a VRN (VAT Registration Number). 
+For ex. look in the section Services and check for the "HMRC-MTD-VAT (038254769)"
+* Copy the VRN (038254769) for later use.
 
 **Step 3: Assign Delegated Enrolment to Agent**
 
