@@ -18,6 +18,7 @@ For ex. look in the section Services and check for the "HMRC-MTD-VAT (038254769)
 
 * Switch back to your agent user by clicking on “Show Current User” at the top of the page.
 * Add Delegated Enrolment for the VRN:
+* Click "EDIT" and navigate to the section "Delegated enrolments assigned to this user"
 * Enrolment Type: HMRC-MTD-VAT
 * Identifier: VRN
 * Value: <the_vrn_number> (paste the VRN copied from the test user)
