@@ -36,6 +36,7 @@ For ex. look in the section Services and check for the "HMRC-MTD-VAT (038254769)
 * Agent Code: (This can be found in the Group details)
 * Session ID: (Retrieve from the agent session)
 * Click Submit to complete the authentication.
+* 📌 Note: Do not continue with the form and complete the STEP 5 first. 
 
 
 **Step 5: Refresh and Re-add Delegated Enrolment**
