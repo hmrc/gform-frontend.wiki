@@ -22,7 +22,7 @@ In gForms details information is defined using the [information component](In gF
 ***
 
 ## Error message
-In gForms an error message can be added to any entry [field](https://github.com/hmrc/gform-frontend/wiki/Field-properties). 
+In gForms an error message can be added to any entry [field](https://github.com/hmrc/gform-frontend/wiki/Field-properties) with the **errorMessage** property. 
 * The error added to a field will show for any type of an error so really should only be added to a choice component as there is only 1 error that can occur for a choice (choice has not been selected)
 * For other fields the error message should not be defined and standard gForm error messages will be output. The **errorShortName** and **errorShortNameStart** can be used to tailor these standard error messages with the context of what the error relates to 
 
