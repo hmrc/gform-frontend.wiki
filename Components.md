@@ -64,11 +64,11 @@ In gForms radios are defined using the [choice component](https://github.com/hmr
 ***
 
 ## Text input
-
+In gForms text input is defined using the [text type](https://github.com/hmrc/gform-frontend/wiki/Field-properties#text-entry)
 ***
 
-## Text area
-
+## Textarea
+In gForms a [textarea](https://github.com/hmrc/gform-frontend/wiki/Field-properties#textarea) can be added as a text field
 ***
 
 ## Warning text
