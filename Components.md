@@ -22,7 +22,29 @@ In gForms details information is defined using the [information component](In gF
 ***
 
 ## Error message
+In gForms an error message can be added to any entry [field](https://github.com/hmrc/gform-frontend/wiki/Field-properties). 
+* The error added to a field will show for any type of an error so really should only be added to a choice component as there is only 1 error that can occur for a choice (choice has not been selected)
+* For other fields the error message should not be defined and standard gForm error messages will be output. The errorShortName and errorShortNameStart can be used to tailor these standard error messages with the context of what the error relates to 
 
+If bespoke error messages are required then the validators property can be added to any field along with error messages to get a bespoke set of errors.
+~~~ json
+{
+  "id": "weeksClaiming",
+  "label": "How many weeks are you claiming for?",
+  "type": "text",
+  "format": "positiveWholeNumber",
+  "validators": [
+    {
+      "validIf": "${weeksClaimingSNCPFor < 13}",
+      "errorMessage": "You cannot claim for more than 12 weeks"
+    },
+    {
+      "validIf": "${weeksClaimingSNCPFor > 0}",
+      "errorMessage": "You cannot claim for less than 1 week"
+    }
+  ]
+}
+~~~ 
 ***
 
 ## Fieldset
