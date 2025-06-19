@@ -138,6 +138,12 @@ The following properties are available for the address component
 
 ***
 
+## File
+### Single file
+### Multiple file
+
+***
+
 ## Information
 ### Details
 ### Inset text
