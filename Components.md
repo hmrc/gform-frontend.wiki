@@ -4,12 +4,12 @@ In gForms the character count can be applied to a [textarea](https://github.com/
 ***
 
 ## Checkboxes
-In gForms checkboxes are defined using the [choice component](https://github.com/hmrc/gform-frontend/wiki/Field-properties#checkboxes)
+In gForms checkboxes are defined using the [choice field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#checkboxes)
 
 ***
 
 ## Date input
-In gForms dates are defined using the [date component](https://github.com/hmrc/gform-frontend/wiki/Field-properties#date)
+In gForms dates are defined using the [date field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#date)
 There is also the ability to define the following
 * [Calendar date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#calendar-date) - A date without a year e.g 6 April
 * [Tax period date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#tax-period-date) - A date without a day e.g April 2024
@@ -48,15 +48,16 @@ If bespoke error messages are required then the validators property can be added
 ***
 
 ## Fieldset
-
+In gForms fieldset is used for the [address field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#address)
 ***
 
 ## File upload
+In gForms a single file or multiple file upload component can be added using the [file field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#file)
 
 ***
 
 ## Inset text
-In gForms inset text is defined using the [information component](https://github.com/hmrc/gform-frontend/wiki/Field-properties#inset-text)
+In gForms inset text is defined using the [information field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#inset-text)
 
 ***
 
@@ -65,7 +66,7 @@ In gForms inset text is defined using the [information component](https://github
 ***
 
 ## Radios
-In gForms radios are defined using the [choice component](https://github.com/hmrc/gform-frontend/wiki/Field-properties#radios)
+In gForms radios are defined using the [choice field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#radios)
 
 ***
 
