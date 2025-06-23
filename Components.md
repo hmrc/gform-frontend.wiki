@@ -10,6 +10,7 @@ In gForms checkboxes are defined using the [choice field](https://github.com/hmr
 
 ## Date input
 In gForms dates are defined using the [date field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#date)
+
 There is also the ability to define the following
 * [Calendar date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#calendar-date) - A date without a year e.g 6 April
 * [Tax period date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#tax-period-date) - A date without a day e.g April 2024
