@@ -98,6 +98,7 @@ The following properties can be added to the form
 | ----------- | ----------- | ----------- |
 | languages| Array | This details the languages that are supported in the form. Currently english and Welsh.  |
 | userResearchUrl | Text |  |
+| developmentPhase | Text |  |
 | emailTemplateId | |  |
 | emailParameters | |  |
 | downloadPreviousSubmissionPdf | |  |
