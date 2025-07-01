@@ -56,6 +56,7 @@ The following properties are also available for the address component
 
 ### cyaPage
 
+***
 
 ## Address
 The patterns for address can be found on the following links
@@ -69,7 +70,21 @@ There are patterns for capturing bank details for the following
 * [Paid bank check for personal account (BARS level 3)](https://github.com/hmrc/gform-templates/blob/main/patterns/personal-bank-details-with-building-society-BARS-level-3.json)
 * [Paid bank check for personal account - with building society accounts (BARS level 3)](https://github.com/hmrc/gform-templates/blob/main/patterns/personal-bank-details-without-building-society-BARS-level-3.json)
 * [Overseas bank details - IBAN/SWIFT](https://github.com/hmrc/gform-templates/blob/main/patterns/overseas-bank-details.json)
+
+***
+
 ## Dates
+
+***
+
 ## Email addresses
+
+***
+
 ## National Insurance numbers
+
+***
+
 ## Phone numbers
+
+***
