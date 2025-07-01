@@ -99,8 +99,7 @@ In gForms a [table](https://design-system.service.gov.uk/components/table/) can 
 ## Task list
 In gForms a [task list](https://design-system.service.gov.uk/components/task-list/) can be used to define a form rather than it being a linear user journey. A form defined as a [task list form](https://github.com/hmrc/gform-frontend/wiki/Form-properties#task-list) has a task list landing page from where the user can complete all of the required tasks in the form.
 
-<img src="https://github.com/image.png" width="48">
-
+![image](https://github.com/user-attachments/assets/3b39d542-7270-4fa5-8590-757ec3a66ac4)
 
 ***
 
