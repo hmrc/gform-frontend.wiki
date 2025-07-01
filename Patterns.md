@@ -55,8 +55,22 @@ The following properties are also available for the add to list component
 
 
 ### cyaPage
+The following property can be added to an add to list component to render a check your answers summary page after each item is added.
+~~~ json
+"cyaPage": {
+  "title": "Check your answers",
+  "updateTitle": "Change your answers"
+}
+~~~
 
-
+The following properties are also available for the cyaPage in an add to list component
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| noPIITitle | Text | n/a | Add text as an alternate to the **title** when the **title** contains PII |
+| noPIIUpdateTitle | Text | n/a | Add text as an alternate to the **updateTitle** when the **updateTitle** contains PII |
+| footer | Text or expression or mixture of both | n/a | Add text below the check your answers summary rows |
+| continueLabel | Text or expression or mixture of both | Save and continue | Alter the text that is displayed on the green continue button |
+| removeItemIf | expression | n/a | Add an expression that when the user clicks continue if the expression is true the add to list item is removed from the form |
 
 ***
 
