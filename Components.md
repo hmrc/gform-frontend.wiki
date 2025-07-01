@@ -73,7 +73,7 @@ In gForms a [panel](https://design-system.service.gov.uk/components/panel/) is d
 ***
 
 ## Radios
-In gForms radios are defined using the [choice field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#radios)
+In gForms [radios](https://design-system.service.gov.uk/components/radios/) are defined using the [choice field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#radios)
 
 ***
 
@@ -83,12 +83,16 @@ In gForms a [select](https://design-system.service.gov.uk/components/select/) ca
 ***
 
 ## Summary list
-
+In gForms [summary lists](https://design-system.service.gov.uk/components/summary-list/) are used in several ways as detailed below.
+* To display a user's answers on a form Check Your Answers page prior to submitting the form. This can be configured on the form [summary page](https://github.com/hmrc/gform-frontend/wiki/Form-properties#summary-page-cya).
+* To display a user's answers on a task Check Your Answers page prior to completing the task. This can be configured on the task [summary page](https://github.com/hmrc/gform-frontend/wiki/Components#task-list).
+* To display a user's answers on a Check Your Answers page after adding an item in an add to list. This can be configured on the add to list [CYA page](https://github.com/hmrc/gform-frontend/wiki/Patterns#cyapage).
+* To display a user's answers on a page in the form for the user to confirm/change the answers are correct. This can be added using a [Mini summary list](https://github.com/hmrc/gform-frontend/wiki/Field-properties#mini-summary-list) field.
 
 ***
 
 ## Table
-
+In gForms a [table](https://design-system.service.gov.uk/components/table/) can be added using the [table](https://github.com/hmrc/gform-frontend/wiki/Field-properties#table) field.
 
 ***
 
@@ -98,16 +102,16 @@ In gForms a [select](https://design-system.service.gov.uk/components/select/) ca
 ***
 
 ## Text input
-In gForms text input is defined using the [text type](https://github.com/hmrc/gform-frontend/wiki/Field-properties#text-entry)
+In gForms [text input](https://design-system.service.gov.uk/components/text-input/) is defined using the [text type](https://github.com/hmrc/gform-frontend/wiki/Field-properties#text-entry)
 
 ***
 
 ## Textarea
-In gForms a [textarea](https://github.com/hmrc/gform-frontend/wiki/Field-properties#textarea) can be added as a text field
+In gForms a [textarea](https://design-system.service.gov.uk/components/text-input/) can be added to a [text input](https://github.com/hmrc/gform-frontend/wiki/Field-properties#textarea) with a format of text.
 
 ***
 
 ## Warning text
-In gForms warning text is defined using the [information component](https://github.com/hmrc/gform-frontend/wiki/Field-properties#warning-text)
+In gForms [warning text](https://design-system.service.gov.uk/components/warning-text/) is defined using the [information component](https://github.com/hmrc/gform-frontend/wiki/Field-properties#warning-text)
 
 ***
