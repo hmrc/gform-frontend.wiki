@@ -4,12 +4,12 @@ In gForms the [character count](https://design-system.service.gov.uk/components/
 ***
 
 ## Checkboxes
-In gForms checkboxes are defined using the [choice field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#checkboxes)
+In gForms [checkboxes](https://design-system.service.gov.uk/components/checkboxes/) are defined using the [choice field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#checkboxes)
 
 ***
 
 ## Date input
-In gForms dates are defined using the [date field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#date)
+In gForms a [date input](https://design-system.service.gov.uk/components/date-input/) is defined using the [date field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#date)
 
 There is also the ability to define the following
 * [Calendar date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#calendar-date) - A date without a year e.g 6 April
@@ -18,12 +18,12 @@ There is also the ability to define the following
 ***
 
 ## Details
-In gForms details information is defined using the [information component](In gForms dates are defined using the [information component](https://github.com/hmrc/gform-frontend/wiki/Field-properties#details)
+In gForms [details](https://design-system.service.gov.uk/components/details/) information is defined using the [information component](In gForms dates are defined using the [information component](https://github.com/hmrc/gform-frontend/wiki/Field-properties#details)
 
 ***
 
 ## Error message
-In gForms an error message can be added to any entry [field](https://github.com/hmrc/gform-frontend/wiki/Field-properties) with the **errorMessage** property. 
+In gForms an [error message](https://design-system.service.gov.uk/components/error-message/) can be added to any entry [field](https://github.com/hmrc/gform-frontend/wiki/Field-properties) with the **errorMessage** property. 
 * The error added to a field will show for any type of an error so really should only be added to a choice component as there is only 1 error that can occur for a choice (choice has not been selected)
 * For other fields the error message should not be defined and standard gForm error messages will be output. The **errorShortName** and **errorShortNameStart** can be used to tailor these standard error messages with the context of what the error relates to 
 
@@ -49,16 +49,16 @@ If bespoke error messages are required then the validators property can be added
 ***
 
 ## Fieldset
-In gForms fieldset is used for the [address field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#address)
+In gForms a [fieldset](https://design-system.service.gov.uk/components/fieldset/) is used for the [address field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#address)
 ***
 
 ## File upload
-In gForms a single file or multiple file upload component can be added using the [file field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#file)
+In gForms a [file upload](https://design-system.service.gov.uk/components/file-upload/) for a single file or multiple file upload can be added using the [file field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#file)
 
 ***
 
 ## Inset text
-In gForms inset text is defined using the [information field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#inset-text)
+In gForms [inset text](https://design-system.service.gov.uk/components/inset-text/) is defined using the [information field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#inset-text)
 
 ***
 
