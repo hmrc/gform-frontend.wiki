@@ -29,7 +29,7 @@ The following component can be added as a field in a form to render an add to a 
   ]
 }
 ~~~
-The following properties are available for the add to list component
+The following properties are required for the add to list component
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
 | title | Text or expression or mixture of both | n/a | Title to be displayed on the add to list repeater page |
@@ -40,7 +40,7 @@ The following properties are available for the add to list component
 | addAnotherQuestion | Choice field object | n/a | Supports a choice field with horizontal Yes No or with choices defined as Yes No to be displayed vertically |
 | pages | Page object | n/a | Add pages that are to be displayed in the add to list sequence of pages |
 
-The following properties are also available for the address component
+The following properties are also available for the add to list component
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
 | includeIf | Expression | n/a | Add an expression that will display the add to list component when true (e.g. ${1=1}) and not display it when false (e.g. ${1=2}) |
@@ -55,6 +55,8 @@ The following properties are also available for the address component
 
 
 ### cyaPage
+
+
 
 ***
 
