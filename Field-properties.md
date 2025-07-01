@@ -151,6 +151,14 @@ The following properties are available for the address component
 
 ***
 
+## Mini summary list
+
+***
+
+## Table
+
+***
+
 ## Text input
 ### Text entry
 The following field can be used to add a text field with only the mandatory properties.
