@@ -62,7 +62,13 @@ In gForms [inset text](https://design-system.service.gov.uk/components/inset-tex
 
 ***
 
+## Phase banner
+In gForms a [phase banner](https://design-system.service.gov.uk/components/phase-banner/) is displayed at the top of each page and by default this is <strong>beta</strong>. The panel can be configured in the [form definition](https://github.com/hmrc/gform-frontend/wiki/Form-properties#form-definition) using the <strong>developmentPhase</strong> property.
+
+***
+
 ## Panel
+In gForms a [panel](https://design-system.service.gov.uk/components/panel/) is displayed when a form has been submitted. The panel can be configured in the [acknowledgment page](https://github.com/hmrc/gform-frontend/wiki/Form-properties#acknowledgement-page)
 
 ***
 
@@ -72,27 +78,33 @@ In gForms radios are defined using the [choice field](https://github.com/hmrc/gf
 ***
 
 ## Select
+In gForms a [select](https://design-system.service.gov.uk/components/select/) can be added using a text input field with a format of [lookup / type ahead](https://github.com/hmrc/gform-frontend/wiki/Form-properties#acknowledgement-page).
 
 ***
 
 ## Summary list
 
+
 ***
 
 ## Table
+
 
 ***
 
 ## Task list
 
+
 ***
 
 ## Text input
 In gForms text input is defined using the [text type](https://github.com/hmrc/gform-frontend/wiki/Field-properties#text-entry)
+
 ***
 
 ## Textarea
 In gForms a [textarea](https://github.com/hmrc/gform-frontend/wiki/Field-properties#textarea) can be added as a text field
+
 ***
 
 ## Warning text
