@@ -1,5 +1,5 @@
 ## Character count
-In gForms the character count can be applied to a [textarea](https://github.com/hmrc/gform-frontend/wiki/Field-properties#textarea)
+In gForms the [character count](https://design-system.service.gov.uk/components/character-count/) can be applied to a [textarea](https://github.com/hmrc/gform-frontend/wiki/Field-properties#textarea)
 
 ***
 
