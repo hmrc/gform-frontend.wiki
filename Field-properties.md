@@ -131,6 +131,8 @@ The following properties are available for the address component
 ### Checkboxes
 ### Revealing choice
 
+***
+
 ## Dates
 ### Date
 ### Calendar date
@@ -406,3 +408,5 @@ The ukVrn format can be used to capture a UK VAT Registration Number (VRN).
 ~~~ 
 **This format will display the following help text by default**
 > This is 9 numbers, sometimes with 'GB' at the start, for example 123456789 or GB123456789. It's on the VAT registration certificate.
+
+***
