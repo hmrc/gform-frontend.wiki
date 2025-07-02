@@ -90,17 +90,25 @@ There are patterns for capturing bank details for the following
 ***
 
 ## Dates
+In gForms [dates](https://design-system.service.gov.uk/patterns/dates/) are defined using the [date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#date) field
+
+There is also the ability to define the following
+* [Calendar date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#calendar-date) - A date without a year e.g 6 April
+* [Tax period date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#tax-period-date) - A date without a day e.g April 2024
 
 ***
 
 ## Email addresses
+In gForms [email addresses](https://design-system.service.gov.uk/patterns/email-addresses/) can be defined using atext field with format [email](https://github.com/hmrc/gform-frontend/wiki/Field-properties#email)
 
 ***
 
 ## National Insurance numbers
+In gForms [National Insurance numbers](https://design-system.service.gov.uk/patterns/national-insurance-numbers/) can be defined using a text field with format [NINO](https://github.com/hmrc/gform-frontend/wiki/Field-properties#national-insurance-number-nino)
 
 ***
 
 ## Phone numbers
+In gForms [Phone numbers](https://design-system.service.gov.uk/patterns/phone-numbers/) can be defined using a text field with format [telephone number](https://github.com/hmrc/gform-frontend/wiki/Field-properties#telephone-number)
 
 ***
