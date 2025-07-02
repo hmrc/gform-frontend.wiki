@@ -137,3 +137,11 @@ In gForms [Phone numbers](https://design-system.service.gov.uk/patterns/phone-nu
 ***
 
 # gForm patterns
+
+## Agent delegated authority for client
+
+### VAT authority with VAT registration number
+
+### PAYE authority with PAYE Reference
+
+***
