@@ -9,7 +9,7 @@ In gForms [checkboxes](https://design-system.service.gov.uk/components/checkboxe
 ***
 
 ## Date input
-In gForms a [date input](https://design-system.service.gov.uk/components/date-input/) is defined using the [date field](https://github.com/hmrc/gform-frontend/wiki/Field-properties#date)
+In gForms a [date input](https://design-system.service.gov.uk/components/date-input/) is defined using the [date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#date) field
 
 There is also the ability to define the following
 * [Calendar date](https://github.com/hmrc/gform-frontend/wiki/Field-properties#calendar-date) - A date without a year e.g 6 April
