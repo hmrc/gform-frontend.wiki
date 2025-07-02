@@ -52,7 +52,28 @@ The following properties are also available for the add to list component
 | cyaPage | Page object | No CYA page by default | A summary / CYA page that is displayed after all pages have been completed for an item. See below for details |
 
 ### defaultPage
+The following property can be added to an add to list component to render a page that is shown when a user first starts to add items in an add to list. It is only shown once before the first item is added, but will be shown again if the last item in add to list is removed.
+~~~ json
+"defaultPage": {
+  "title": "Add all the items for your request.",
+  "fields": [
+    {
+      "id": "addAnticipatedTurnoverEvidence",
+      "type": "info",
+      "label": "",
+      "infoText": "Add each item on the following pages one by one.",
+      "infoType": "noformat"
+    }
+  ]
+},
+~~~
 
+The following properties are also available for the cyaPage in an add to list component
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| caption | Text or expression or mixture of both | n/a | Add a caption to display on the page |
+| includeIf | Expression | n/a | Add an expression that will display the page when true (e.g. ${1=1}) and not display it when false (e.g. ${1=2}) |
+| continueLabel | Text or expression or mixture of both | Save and continue | Alter the text that is displayed on the green continue button |
 
 ### cyaPage
 The following property can be added to an add to list component to render a check your answers summary page after each item is added.
