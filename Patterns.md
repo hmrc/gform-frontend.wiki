@@ -142,7 +142,7 @@ In gForms [Phone numbers](https://design-system.service.gov.uk/patterns/phone-nu
 # gForm patterns
 
 ## Agent delegated authority for client
-In gForms we can check an agent has 
+In gForms we can check an agent has the following authorities for their client
 * [PAYE authority with PAYE Reference](https://github.com/hmrc/gform-templates/blob/main/patterns/agent-delegated-paye-auth.json)
 * VAT authority with VAT registration number
 
