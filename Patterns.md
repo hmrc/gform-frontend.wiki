@@ -94,6 +94,7 @@ The following properties are also available for the cyaPage in an add to list co
 | footer | Text or expression or mixture of both | n/a | Add text below the check your answers summary rows |
 | continueLabel | Text or expression or mixture of both | Save and continue | Alter the text that is displayed on the green continue button |
 | removeItemIf | expression | n/a | Add an expression that when the user clicks continue if the expression is true the add to list item is removed from the form |
+| presentationHint | invisiblePageTitle | Page titles are displayed in the add to list CYA page by default | Set this to hide the page titles in the add to list CYA page |
 
 ***
 
