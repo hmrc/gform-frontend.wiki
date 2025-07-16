@@ -76,7 +76,7 @@ The following properties are available on the authority configuration section.
 | ----------- | ----------- | ----------- | ----------- |
 | agentAccess | Text | All agents will be allowed by default | Can be defined to control how agents access the form<br>- denyAnyAgentAffinityUser will block all agents<br>- requireMTDAgentEnrolment will allow agents with an Agent Services Account and redirect agents without one to set up an Agent Services Account |
 | emailUseInfo | Text or expression or mixture of both | n/a | For email auth information on how the email address will be used by HMRC can be added here. |
-| emailConfirmation | Text or expression or mixture of both | n/a | A message can be added so that the user sees an interstitial page with the title 'Email address confirmed' once they have successfully verified their email address |
+| emailConfirmation | Text or expression or mixture of both | n/a | For email auth a message can be added so that the user sees an interstitial page with the title 'Email address confirmed' once they have successfully verified their email address |
 
 ## Declaration page
 ## Destination section
