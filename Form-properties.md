@@ -1,17 +1,17 @@
 ## Acknowledgement page
 The following can be used as the acknowledgement section for a form. Further info fields can be added as required.
 ~~~ json
-  "acknowledgementSection": {
-    "fields": [
-      {
-        "id": "nextSteps",
-        "type": "info",
-        "label": "",
-        "infoText": "We have sent you a confirmation email.\n\n[Print or save a PDF copy of your form](${link.printAcknowledgementPdf})",
-        "infoType": "noformat"
-      }
-    ]
-  }
+"acknowledgementSection": {
+  "fields": [
+    {
+      "id": "nextSteps",
+      "type": "info",
+      "label": "",
+      "infoText": "We have sent you a confirmation email.\n\n[Print or save a PDF copy of your form](${link.printAcknowledgementPdf})",
+      "infoType": "noformat"
+    }
+  ]
+}
 ~~~
 The following properties are available on the acknowledgement section
 | Property | Values | Default | Description |
@@ -25,20 +25,20 @@ authConfig is used to control access to a form.
 ### Access form with Government Gateway
 The following is the standard authConfig for a gForm and only allows access with a Government Gateway login.
 ~~~ json
-  "authConfig": {
-    "authModule": "hmrc",
-  }
+"authConfig": {
+  "authModule": "hmrc",
+}
 ~~~
 ### Access form with Government Gateway with Identity Verification
 The following authConfig can be used where an individual needs to have a certain level of IV. Where the individual doesn't have the sufficient level they are redirected to the Identity Verification journey prior to being allowed into the form.
 ~~~ json
-  "authConfig": {
-    "authModule": "hmrcVerified",
-    "ivFailure": "# You are unable to use this service because we have not been able to confirm your identity",
-    "minimumCL": "250",
-    "allowOrganisations": false,
-    "allowSAIndividuals": false
-  },
+"authConfig": {
+  "authModule": "hmrcVerified",
+  "ivFailure": "# You are unable to use this service because we have not been able to confirm your identity",
+  "minimumCL": "250",
+  "allowOrganisations": false,
+  "allowSAIndividuals": false
+}
 ~~~
 The following properties are available on the authority configuration section for hmrcVerified.
 | Property | Values | Default | Description |
@@ -49,26 +49,26 @@ The following properties are available on the authority configuration section fo
 ### Access form with Government Gateway or email
 The following authConfig can be used where we want to allow users also be allowed to access the form with a verified email address. This should only be used if there is a strong reason that the users may not be able to sign up for a Government Gateway account. For example, where users are individuals based overseas and may not have a national insurance number or other documents required to set up a Government Gateway account. Government Gateway should always be an option to sign in as there will always be users that can access a form in this way.
 ~~~ json
-  "authConfig": {
-    "authModule": "composite",
-    "configs": [
-      {
-        "authModule": "hmrc"
-      },
-      {
-        "authModule": "email",
-        "emailCodeTemplate": "dynamicEmail_code"
-      }
-    ]
-  }
+"authConfig": {
+  "authModule": "composite",
+  "configs": [
+    {
+      "authModule": "hmrc"
+    },
+    {
+      "authModule": "email",
+      "emailCodeTemplate": "dynamicEmail_code"
+    }
+  ]
+}
 ~~~
 
 ### Access form with no sign in required
 The following can be used for testing to avoid having to sign in to a form. This form should never be used in a live form unless access to the form is restricted to users coming from another form where they have already signed in.
 ~~~ json
-  "authConfig": {
-    "authModule": "anonymous"
-  }
+"authConfig": {
+  "authModule": "anonymous"
+}
 ~~~
 ### Properties that can be used in authConfig
 The following properties are available on the authority configuration section.
@@ -79,7 +79,95 @@ The following properties are available on the authority configuration section.
 | emailConfirmation | Text or expression or mixture of both | n/a | For email auth a message can be added so that the user sees an interstitial page with the title 'Email address confirmed' once they have successfully verified their email address |
 
 ## Declaration page
+The following can be used to add a declaration section to a form. Further info fields can be added as required.
+~~~ json
+"declarationSection": {
+  "title": "Declaration",
+  "fields": [
+    {
+      "id": "decInfo",
+      "type": "info",
+      "label": "",
+      "infoText": "I confirm that the information I have provided is true and complete.",
+      "infoType": "noformat"
+    }
+  ]
+}
+~~~
+The following properties are available on the declaration section.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| continueLabel | Text or expression or mixture of both | Save and continue | Can be set to override the default text on the green continue button |
+| includeIf | Expression | True | Can be set to an expression that will conditionally show the declaration section |
+
 ## Destination section
+The following destinations can be added to a form as required. Multiple destinations can be defined for a form but only 1 destination that changes the status of the form can be used (DMS & Information Archive both change the status of the form to 'Submitted'). 
+
+###Status change
+This destination is useful for testing forms and when the form is not being sent to DMS or Info Archive.
+~~~ json
+"destinations": [
+  {
+    "id": "transitionToSubmitted",
+    "type": "stateTransition",
+    "requiredState": "Submitted"
+  }
+]
+
+###Submit to Digital Mail Service (DMS)
+This destination is used when a form is to be sent to DMS
+~~~ json
+"destinations": [
+  {
+    "id": "dmsDestination",
+    "type": "hmrcDms",
+    "dmsFormId": "formId",
+    "customerId": "${removeSpaces(nino)}",
+    "classificationType": "QUEUE NAME PROVIDED BY OE",
+    "businessArea": "QUEUE NAME PROVIDED BY OE"
+  }
+]
+~~~
+
+The following properties are available for the DMS destination.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| convertSingleQuotes | Boolean | False | Set this when form is using handlebars and single quotes need to be converted to double quotes |
+| dataOutputFormat| Text (xml or hbs) | n/a | Set this when an xml file is required by robotics. When set to hbs the xml output can be configured using a handlebars template |
+| failOnError | Boolean | False | Set this to stop processing further destinations when the destination fails with an error |
+| includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the file to DMS destination |
+| instructionPdfFields | Text (ordered or all) | n/a | Set this to produce a different PDF for the operations team to receive. Can be set to 'ordered' where only the section and fields defined with "instruction" property are included, or 'all' where all fields plus the section and fields defined with "instruction" property are included |
+
+###Submit to Information Archive
+This destination is used when a form is to be sent to Information Archive. This can be used when the submitted PDF is required for audit purposes and does not need to be processed by an operator like DMS. Each Information Archive destination needs configuring with the Information Archive team.
+~~~ json
+"destinations": [
+  {
+    "id": "infoArchiveVATC2C",
+    "type": "hmrcInfoArchive",
+    "formId": "VATC2C",
+    "paymentReference": "${paymentReference}",
+    "nino": "${if auth.itmpName !='' then auth.payenino else ''}",
+    "utr": "${if auth.sautr != '' then auth.sautr else auth.ctutr}",
+    "postalCode": "${postalCode}"
+  }
+]
+~~~
+
+The following properties are available for the Information Archive destination.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the file to Information Archive destination |
+
+
+
+
+
+
+
+
+
+
 ## Email
 ## Expressions and Boolean expressions
 ## Form definition
@@ -98,7 +186,7 @@ The following properties are required for each form.
 The following properties can be added to the form
 | Property | Values | Description |
 | ----------- | ----------- | ----------- |
-| languages| Array | This details the languages that are supported in the form. Currently english and Welsh.  |
+| languages| Array | This details the languages that are supported in the form. Currently English and Welsh.  |
 | userResearchUrl | Text |  |
 | developmentPhase | Text |  |
 | emailTemplateId | |  |
