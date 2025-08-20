@@ -113,7 +113,7 @@ This destination is useful for testing forms and when the form is not being sent
     "requiredState": "Submitted"
   }
 ]
-
+~~~
 ###Submit to Digital Mail Service (DMS)
 This destination is used when a form is to be sent to DMS
 ~~~ json
