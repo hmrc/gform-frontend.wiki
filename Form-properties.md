@@ -103,7 +103,7 @@ The following properties are available on the declaration section.
 ## Destination section
 The following destinations can be added to a form as required. Multiple destinations can be defined for a form but only 1 destination that changes the status of the form can be used (DMS & Information Archive both change the status of the form to 'Submitted'). 
 
-###Status change
+### Status change
 This destination is useful for testing forms and when the form is not being sent to DMS or Info Archive.
 ~~~ json
 "destinations": [
@@ -114,7 +114,7 @@ This destination is useful for testing forms and when the form is not being sent
   }
 ]
 ~~~
-###Submit to Digital Mail Service (DMS)
+### Submit to Digital Mail Service (DMS)
 This destination is used when a form is to be sent to DMS
 ~~~ json
 "destinations": [
@@ -138,7 +138,7 @@ The following properties are available for the DMS destination.
 | includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the file to DMS destination |
 | instructionPdfFields | Text (ordered or all) | n/a | Set this to produce a different PDF for the operations team to receive. Can be set to 'ordered' where only the section and fields defined with "instruction" property are included, or 'all' where all fields plus the section and fields defined with "instruction" property are included |
 
-###Submit to Information Archive
+### Submit to Information Archive
 This destination is used when a form is to be sent to Information Archive. This can be used when the submitted PDF is required for audit purposes and does not need to be processed by an operator like DMS. Each Information Archive destination needs configuring with the Information Archive team.
 ~~~ json
 "destinations": [
