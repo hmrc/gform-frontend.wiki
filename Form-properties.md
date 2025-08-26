@@ -159,6 +159,53 @@ The following properties are available for the Information Archive destination.
 | ----------- | ----------- | ----------- | ----------- |
 | includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the file to Information Archive destination |
 
+### Submit to Data Store
+This destination is used when a form is to be sent to Data Store. This can be used when HMRC Core systems need the data from the form and not just a PDF with the user's answers, and an API is not available or suitable to send the data required.
+~~~ json
+"destinations": [
+  {
+    "id": "dataStore",
+    "type": "hmrcIlluminate",
+    "routing": "DataStore",
+    "formId": "form-template-id",
+    "version": "1",
+    "taxpayerId": "${nino}",
+    "regime": "CT",
+    "includeSessionInfo": true,
+    "formDataPayload": false,
+    "handlebarPayload": true,
+    "validateHandlebarPayload": true
+  }
+]
+~~~
+
+The following properties are available for the Information Archive destination.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| convertSingleQuotes | Boolean | False | Set this when form is using handlebars and single quotes need to be converted to double quotes |
+| failOnError | Boolean | False | Set this to stop processing further destinations when the destination fails with an error |
+| includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the file to Data Store destination |
+
+### Submit to API
+This destination is used when a form is to be sent to an API. This can be used when HMRC Core systems need the data from the form and not just a PDF with the user's answers.
+~~~ json
+"destinations": [
+  {
+    "id": "eeittRegistrationApi",
+    "type": "handlebarsHttpApi",
+    "profile": "des",
+    "uri": "cross-regime/subscription/APD",
+    "method": "POST"
+  }
+]
+~~~
+
+The following properties are available for the Information Archive destination.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| convertSingleQuotes | Boolean | False | Set this when form is using handlebars and single quotes need to be converted to double quotes |
+| failOnError | Boolean | False | Set this to stop processing further destinations when the destination fails with an error |
+| includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the file to the API |
 
 
 
