@@ -310,21 +310,20 @@ The following properties can be added to the form
 | developmentPhase | Text | By default all our forms are <strong>beta</strong>. This can be changed to <strong>alpha</strong>, <strong>research</strong> or <strong>live</strong> |
 | emailTemplateId | Text | Template to use when sending confirmation email. See [email](https://github.com/hmrc/gform-frontend/wiki/Form-properties/#email) section for details |
 | emailParameters | Object | Use this to provide parameters to the email template when parameters are required. See [email](https://github.com/hmrc/gform-frontend/wiki/Form-properties/#email) section for details |
-| downloadPreviousSubmissionPdf | Boolean | By default this is true but can be set to false to stop users being offered the opportunity to download PDF for previous submission |
-| expressions | |  |
-| expressionsOutput | |  |
-| displayHMRCLogo | |  |
-| showContinueOrDeletePage | |  |
-| save4LaterInfoText | |  |
-| booleanExpressions | |  |
-| formCategory | |  |
-| draftRetrievalMethod | |  |
-| legacyFormIds | |  |
-| dataRetrieve | |  |
-| exitPages | |  |
-| displayWidth | |  |
-
-
+| downloadPreviousSubmissionPdf | Boolean | By default this is true but can be set to false to stop users being offered the opportunity to download PDF for a previous submission |
+| expressions | Object | Use this to define reusable expressions in the form. See [expressions](https://github.com/hmrc/gform-frontend/wiki/Form-properties/#expressions) section for details |
+| expressionsOutput | Array | expressions that should be included in handlebar data for inclusion in data sent to API, Data Store or robotics destinations |
+| displayHMRCLogo | Boolean | The HMRC logo is not displayed by default. Set to true to display HMRC logo |
+| showContinueOrDeletePage | Boolean | When a user returns to a saved form they are given the opportunity to continue the saved form, or delete and start again. This can be turned off where this question is not required such as where the form is called from another service and asking this would create a non seamless journey |
+| save4LaterInfoText | Text | Use this to add additional content on the page that is displayed when a user clicks the 'Save and come back later' button  |
+| booleanExpressions | Object | Use this to define reusable Boolean expressions in the form. See [Boolean expressions](https://github.com/hmrc/gform-frontend/wiki/Form-properties/#boolean-expressions) section for details |
+| formCategory | Text | By default a form is a form but this be changed to a Return (hmrcReturnForm) or Claim (hmrcClaimForm) and the wording on certain pages will change accordingly (e.g the green banner on the acknowledgement page) |
+| draftRetrievalMethod | Text | By default users can save data in a form, and agents can have multiple draft forms in flight. Set this to 'notPermitted' to stop users from being able to save data. Useful for short forms or forms where a seamless journey from a service is required.  |
+| draftRetrieval | Object | Use this to control how draft forms are saved for different user types (agent, organisation and individual). Options are 'notPermitted' and 'accessCode'. accessCode allows multiple draft forms for the user.  |
+| legacyFormIds | Array | When a form is versioned the existing form can be kept in place to allow users to complete the previous version of the form |
+| dataRetrieve | Array | Can be used to retrieve data where the data being retrieved does not require user input. A good example is retrieving details about the signed in Agent where the Agent's enrolment is used. |
+| exitPages | Array | Use this to stop a user accessing a task list form if they do not have the correct enrolment. This is a better approach than the user have to complete a task tot be told they cannot use the account that they are signed in to.  |
+| displayWidth | Text | This only applies to task list forms. By default the task list landing page is displayed over 2/3 width (m). It can be changed to 3/4 (l) or full width (xl) |
 
 ## Summary page (CYA)
 ## Task list
