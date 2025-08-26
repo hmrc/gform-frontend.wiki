@@ -260,7 +260,7 @@ The following values are available for the **emailTemplateVariable** property in
 ## Expressions and Boolean expressions
 Data is entered into a form by a user and this data can be used in expressions and smart strings within a form. For example a field **customerName** can be played back as **${customerName}** in a smart string, or a user's selected radio button on a field **userChoice** can be used in an expression to display a page like **"includeIf": "${userChoice contains 0}"**. If more complex logic is required, or a lot of reuse of the same expression is required then **expressions** and **booleanExpressions** can be defined at form level for reuse in the form.
 
-###Expressions
+### Expressions
 Expressions can be added using the following property. The result must resolve to a number, text, date or address.
 ~~~ json
 "expressions": {
@@ -280,7 +280,7 @@ When an expression has been defined with a value then the following properties c
 | fractionalDigits | Number | 2 | Can be specified when the type is number to change from default of 2 |
 | rounding | Text | no rounding | Up, Down, HalfUp or HalfDown Can be specified when the type is number, sterling or wholeSterling. |
 
-###Boolean expressions
+### Boolean expressions
 Boolean expressions can be added using the following property. The result must resolve to a Boolean (i.e true or false).
 ~~~ json
 "booleanExpressions": {
