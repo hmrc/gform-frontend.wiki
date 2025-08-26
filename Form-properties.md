@@ -258,6 +258,37 @@ The following values are available for the **emailTemplateVariable** property in
 | para[3..15] | Text | n/a | Up to 15 paragraphs can be included in the email. Paragraphs appear below the heading they correspond to e.g. para7 appears below heading7 |
 
 ## Expressions and Boolean expressions
+Data is entered into a form by a user and this data can be used in expressions and smart strings within a form. For example a field **customerName** can be played back as **${customerName}** in a smart string, or a user's selected radio button on a field **userChoice** can be used in an expression to display a page like **"includeIf": "${userChoice contains 0}"**. If more complex logic is required, or a lot of reuse of the same expression is required then **expressions** and **booleanExpressions** can be defined at form level for reuse in the form.
+
+###Expressions
+Expressions can be added using the following property. The result must resolve to a number, text, date or address.
+~~~ json
+"expressions": {
+  "email": "emailAddress orElse emailAlt orElse auth.email",
+  "smartText": "if choiceField contains 1 || choiceField2 contains 1 then 'Text 1' else 'Text 2'",
+  "smartText2": {
+    "value": "if choiceField contains 1 || choiceField2 contains 1 then 'Text 1' else 'Text 2'",
+    "type": "text"
+  }
+}
+~~~
+
+When an expression has been defined with a value then the following properties can be added to the expression.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| type | Text | will default based on value of expression | Can be explicitly set to number, sterling, wholeSterling or text |
+| fractionalDigits | Number | 2 | Can be specified when the type is number to change from default of 2 |
+| rounding | Text | no rounding | Up, Down, HalfUp or HalfDown Can be specified when the type is number, sterling or wholeSterling. |
+
+###Boolean expressions
+Boolean expressions can be added using the following property. The result must resolve to a Boolean (i.e true or false).
+~~~ json
+"booleanExpressions": {
+  "hasHmrcEmail": "auth.email !=''",
+  "answeredNo": "choiceField contains 1 || choiceField2 contains 1"
+}
+~~~
+
 ## Form definition
 The following properties are required for each form.
 | Property | Values | Description |
