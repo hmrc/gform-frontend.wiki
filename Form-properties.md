@@ -306,11 +306,11 @@ The following properties can be added to the form
 | Property | Values | Description |
 | ----------- | ----------- | ----------- |
 | languages| Array | This details the languages that are supported in the form. Currently English and Welsh.  |
-| userResearchUrl | Text |  |
-| developmentPhase | Text |  |
-| emailTemplateId | |  |
-| emailParameters | |  |
-| downloadPreviousSubmissionPdf | |  |
+| userResearchUrl | Text | Us this to add a banner inviting users to participate in improving the service |
+| developmentPhase | Text | By default all our forms are <strong>beta</strong>. This can be changed to <strong>alpha</strong>, <strong>research</strong> or <strong>live</strong> |
+| emailTemplateId | Text | Template to use when sending confirmation email. See [email](https://github.com/hmrc/gform-frontend/wiki/Form-properties/#email) section for details |
+| emailParameters | Object | Use this to provide parameters to the email template when parameters are required. See [email](https://github.com/hmrc/gform-frontend/wiki/Form-properties/#email) section for details |
+| downloadPreviousSubmissionPdf | Boolean | By default this is true but can be set to false to stop users being offered the opportunity to download PDF for previous submission |
 | expressions | |  |
 | expressionsOutput | |  |
 | displayHMRCLogo | |  |
