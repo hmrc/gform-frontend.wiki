@@ -207,15 +207,56 @@ The following properties are available for the Information Archive destination.
 | failOnError | Boolean | False | Set this to stop processing further destinations when the destination fails with an error |
 | includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the file to the API |
 
-
-
-
-
-
-
-
-
 ## Email
+
+A confirmation email can be sent for each submission. These are sent by Digital Contact using one of the EEITT templates defined [here](https://www.qa.tax.service.gov.uk/hmrc-email-renderer/test-only/preview/EEITT). There is a standard email template, bespoke email templates for specific forms, or a generic email with parameters to allow customisation.
+
+A field or expression with the id **email** needs to exist in the form template as this is where the email will be sent to.
+
+### Standard email confirmation template
+This email template will send this [standard email](https://www.qa.tax.service.gov.uk/hmrc-email-renderer/test-only/preview/html/eeitt_submission_confirmation?=) to the user when they submit, using the email address in the **email** field/expression.
+~~~ json
+"emailTemplateId": "eeitt_submission_confirmation"
+~~~
+
+### Configured email confirmation template
+This email template will send this [configured email](https://www.qa.tax.service.gov.uk/hmrc-email-renderer/test-only/preview/html/dynamicEmail_confirmation?emailSubjectConfirmation={{emailSubjectConfirmation}}&heading1={{heading1}}&para1={{para1}}&customerName={{customerName}}&submissionReference={{submissionReference}}&para2={{para2}}&emailTeam={{emailTeam}}) to the user when they submit, using the email address in the **email** field/expression.
+~~~ json
+"emailTemplateId": "dynamicEmail_confirmation"
+"emailParameters": [
+  {
+    "emailTemplateVariable": "emailSubjectConfirmation",
+    "value": "${'HMRC has received your application to ...'}"
+  },
+  {
+    "emailTemplateVariable": "heading1",
+    "value": "${'HMRC has received your application to ...'}"
+  },
+  {
+    "emailTemplateVariable": "para1",
+    "value": "${'We have received your application to ...'}"
+  },
+  {
+    "emailTemplateVariable": "submissionReference",
+    "value": "${form.submissionReference}"
+  },
+  {
+    "emailTemplateVariable": "para2",
+    "value": "${'For security reasons, we have not included the details you submitted.'}"
+  },
+  {
+    "emailTemplateVariable": "emailTeam",
+    "value": "${'From HMRC'}"
+  }
+],
+~~~
+
+The following values are available for the **emailTemplateVariable** property in **emailParameters**.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| heading[2..15] | Text | n/a | Up to 15 headings can be included in the email. Headings appear above the paragraph they correspond to e.g. heading4 appears above para4 |
+| para[3..15] | Text | n/a | Up to 15 paragraphs can be included in the email. Paragraphs appear below the heading they correspond to e.g. para7 appears below heading7 |
+
 ## Expressions and Boolean expressions
 ## Form definition
 The following properties are required for each form.
