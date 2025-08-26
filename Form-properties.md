@@ -20,6 +20,8 @@ The following properties are available on the acknowledgement section
 | showReference | Boolean | True | Set to False to stop the submission reference being displayed on the form submitted green banner  |
 | pdf | Object | n/a | Use this to define a header and footer to appear in the PDF that the user can download and is sent to DMS |
 
+***
+
 ## Authority configuration
 authConfig is used to control access to a form.
 ### Access form with Government Gateway
@@ -78,6 +80,8 @@ The following properties are available on the authority configuration section.
 | emailUseInfo | Text or expression or mixture of both | n/a | For email auth information on how the email address will be used by HMRC can be added here. |
 | emailConfirmation | Text or expression or mixture of both | n/a | For email auth a message can be added so that the user sees an interstitial page with the title 'Email address confirmed' once they have successfully verified their email address |
 
+***
+
 ## Declaration page
 The following can be used to add a declaration section to a form. Further info fields can be added as required.
 ~~~ json
@@ -99,6 +103,8 @@ The following properties are available on the declaration section.
 | ----------- | ----------- | ----------- | ----------- |
 | continueLabel | Text or expression or mixture of both | Save and continue | Can be set to override the default text on the green continue button |
 | includeIf | Expression | True | Can be set to an expression that will conditionally show the declaration section |
+
+***
 
 ## Destination section
 The following destinations can be added to a form as required. Multiple destinations can be defined for a form but only 1 destination that changes the status of the form can be used (DMS & Information Archive both change the status of the form to 'Submitted'). 
@@ -207,6 +213,8 @@ The following properties are available for the Information Archive destination.
 | failOnError | Boolean | False | Set this to stop processing further destinations when the destination fails with an error |
 | includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the file to the API |
 
+***
+
 ## Email
 
 A confirmation email can be sent for each submission. These are sent by Digital Contact using one of the EEITT templates defined [here](https://www.qa.tax.service.gov.uk/hmrc-email-renderer/test-only/preview/EEITT). There is a standard email template, bespoke email templates for specific forms, or a generic email with parameters to allow customisation.
@@ -289,6 +297,8 @@ Boolean expressions can be added using the following property. The result must r
 }
 ~~~
 
+***
+
 ## Form definition
 The following properties are required for each form.
 | Property | Values | Description |
@@ -325,6 +335,31 @@ The following properties can be added to the form
 | showContinueOrDeletePage | Boolean | When a user returns to a saved form they are given the opportunity to continue the saved form, or delete and start again. This can be turned off where this question is not required such as where the form is called from another service and asking this would create a non seamless journey |
 | userResearchUrl | Text | Us this to add a banner inviting users to participate in improving the service |
 
+***
 
 ## Summary page (CYA)
+The following property can be added to an add to list component to render a check your answers summary page after each item is added.
+~~~ json
+"summarySection": {
+  "title": "Check your answers",
+  "header": "Text to appear at top of summary page",
+  "footer": "Text to appear at bottom of summary page"
+}
+~~~
+
+The following properties are also available for the summarySection
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| continueLabel | Text or expression or mixture of both | Save and continue | Alter the text that is displayed on the green continue button |
+| displayWidth | Text | m | Use this to change the default page width (m) to 3/4 width (l) or full width (xl) |
+| fields | Array | n/a | Add info fields and table / miniSummaryList components to the summary page |
+| hideDefaultRows | Boolean | false | Set to true to hide kay value pairings of the form data and build a bespoke summary list using miniSummaryList component |
+| pdf | Object | n/a | Use this to add a header and/or footer to the summary pdf that the user can download |
+
+***
+
 ## Task list
+
+
+
+***
