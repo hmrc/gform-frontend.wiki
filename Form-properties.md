@@ -278,7 +278,7 @@ When an expression has been defined with a value then the following properties c
 | ----------- | ----------- | ----------- | ----------- |
 | type | Text | will default based on value of expression | Can be explicitly set to number, sterling, wholeSterling or text |
 | fractionalDigits | Number | 2 | Can be specified when the type is number to change from default of 2 |
-| rounding | Text | no rounding | Up, Down, HalfUp or HalfDown Can be specified when the type is number, sterling or wholeSterling. |
+| rounding | Text | no rounding | Up - Round up (usually used when HMRC owes taxpayer)<br> Down - Round down (usually used when taxpayer owes HMRC)<br>, HalfUp - Round up when more than half to next number <br>HalfDown - Round down when less than half to next number  <br>Can be specified when the type is number, sterling or wholeSterling. |
 
 ### Boolean expressions
 Boolean expressions can be added using the following property. The result must resolve to a Boolean (i.e true or false).
