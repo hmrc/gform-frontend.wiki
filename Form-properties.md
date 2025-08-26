@@ -411,6 +411,7 @@ The following properties are available for a task in a task list form
 | includeIf | Expression | True | Can be set to an expression that will conditionally show the task. This should only be used for static data that cannot be changed in the form (e.g. a task that is only included for an agent) |
 | notRequiredIf | Expression | Derived based on data in earlier tasks | Can be set to an expression that will mark a task as not required when the expression resolves to true |
 | startIf | Expression | Derived based on data used as smart strings from earlier tasks | Can be set to an expression that will stop a user starting a task until the expression resolves to true |
-
+| summarySection | Object | n/a | A summary section (CYA) page can be added to a task to display a user's answers when the task is complete |
+| declarationSection | Object | n/a | A declaration section page can be added to a task that has a summary section to allow a calculation to be displayed or for the user to confirm they agree to what they are submitting for the task completed |
 
 ***
