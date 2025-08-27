@@ -15,14 +15,14 @@ A section or page can be added with the following JSON
 The following properties can be used on a section or page in a form
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
-| id | Text | n/a | |
-| caption | Text or expression or mixture of both | n/a | |
-| shortName | Text or expression or mixture of both | Page title is used when shortName is not defined | |
-| includeIf | Expression | n/a | |
-| continueIf | Boolean | true | |
-| presentationHint | Text | n/a | |
-| noPIITitle | Text or expression or mixture of both | n/a | |
-| displayWidth | Expression | n/a | |
-| continueLabel | Expression | n/a | |
-| hideSaveAndComeBackButton | Expression | n/a | |
-| removeItemIf | Expression | n/a | |
+| id | Text | n/a | An id can be added to the section or page when a link back is required from another section or page |
+| caption | Text or expression or mixture of both | n/a | Use this to add a caption above the section or page label |
+| shortName | Text or expression or mixture of both | Section or page title is used when shortName is not defined | Use this to add alternate headings on the summary / CYA pages |
+| includeIf | Expression | True | Can be set to an expression that will conditionally show the section or page |
+| continueIf | Boolean | true | Can be set to false to stop the user being able to continue beyond this section or page. This is achieved by the green continue button not being present |
+| presentationHint | Text | n/a | This can be set to 'invisiblePageTitles' to hide section and page headings in the summary / CYA pages |
+| noPIITitle | Text or expression or mixture of both | n/a | This must be added when the section or page label contains PII and using an alternate title without PII is required |
+| displayWidth | Text| m | This can be used to change the default section or page width of 2/3 (m) to 3/4 (l) or full page (xl) |
+| continueLabel | Expression or Text | Save and continue | Use this to change the default text on the green continue button |
+| hideSaveAndComeBackButton | Boolean | false | Set this to true to hide the grey save and come back button |
+| removeItemIf | Expression | n/a | This can be used on pages (in add to list) only. If the expression evaluates to true when the user clicks continue then the add to list item will be removed. |
