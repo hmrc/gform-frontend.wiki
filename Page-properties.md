@@ -11,8 +11,13 @@ A section or page can be added with the following JSON
   ]
 }
 ~~~
+The following properties are required for a section or page title
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| title | Text or expression or mixture of both | n/a | H1 to be displayed on the section or page, title to be displayed for browser window or tab |
+| fields | Array | n/a | The fields that are to be displayed on the section or page |
 
-The following properties can be used on a section or page in a form
+The following properties can also be used on a section or page in a form
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
 | id | Text | n/a | An id can be added to the section or page when a link back is required from another section or page |
