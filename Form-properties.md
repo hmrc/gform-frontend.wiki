@@ -335,9 +335,11 @@ The following properties can be added to the form
 | exitPages | Array | Use this to stop a user accessing a task list form if they do not have the correct enrolment. This is a better approach than the user have to complete a task tot be told they cannot use the account that they are signed in to.  |
 | expressions | Object | Use this to define reusable expressions in the form. See [expressions](https://github.com/hmrc/gform-frontend/wiki/Form-properties/#expressions) section for details |
 | expressionsOutput | Array | expressions that should be included in handlebar data for inclusion in data sent to API, Data Store or robotics destinations |
+| fileSizeLimit | Number | Specify the file size limit to apply to all file uploads in the form. Useful when there are a lot of files and the default of 10MB may result in the user breaching the 150MB limit for a form |
 | formCategory | Text | By default a form is a form but this be changed to a Return (hmrcReturnForm) or Claim (hmrcClaimForm) and the wording on certain pages will change accordingly (e.g the green banner on the acknowledgement page) |
 | languages | Array | This details the languages that are supported in the form. Currently English and Welsh.  |
 | legacyFormIds | Array | When a form is versioned the existing form can be kept in place to allow users to complete the previous version of the form |
+| referrerConfig | Object | Blocks a user from accessing the form unless that accessed it from a specific URL. Useful to block users accessing a form directly when access is from a service or a user needs to read guidance first |
 | save4LaterInfoText | Text | Use this to add additional content on the page that is displayed when a user clicks the 'Save and come back later' button  |
 | showContinueOrDeletePage | Boolean | When a user returns to a saved form they are given the opportunity to continue the saved form, or delete and start again. This can be turned off where this question is not required such as where the form is called from another service and asking this would create a non seamless journey |
 | userResearchUrl | Text | Us this to add a banner inviting users to participate in improving the service |
