@@ -201,6 +201,7 @@ In addition to the above properties for a choice component, the following proper
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
 | helpText| Text or expression or mixture of both | n/a | Add help text for the user. For a lot of formats (e.g UTRs and NINOs) there is standard help text and this property does not need to be provided unless you want to override the standard help text. |
+| hideChoicesSelected | Boolean | false | Add this to a choice in add to list so that a choice can only be selected once and is no longer available when adding the next item in the list |
 | hint | Text or expression or mixture of both | n/a | This can be added against each choice to further describe what the choice is |
 | label | Text or expression or mixture of both | n/a | A label is required for the choice if there are multiple fields on the page |
 | labelSize | m, l or xl | m | Bolds the label on the field against the choice if there is a specific field label |
