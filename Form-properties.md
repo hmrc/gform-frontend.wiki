@@ -42,11 +42,18 @@ The following authConfig can be used where an individual needs to have a certain
   "allowSAIndividuals": false
 }
 ~~~
-The following properties are available on the authority configuration section for hmrcVerified.
+The following properties are required for an hmrcVerified authority configuration.
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
+| ivFailure | Text | n/a | The message that will be displayed to a user when they fail to complete Identity Verification checks |
+| minimumCL| Text | n/a | The confidence check level required for the individual's NINO. This can be set to 200 or 250. It only applies to the NINO in the individuals account and does not apply to any other users or the individuals Self Assessment UTR. |
 | allowOrganisations | Boolean | Organisations not allowed by default | This can be set to true to allow organisations to access the form where a check can be made on an enrolment, for example a Corporation Tax UTR |
 | allowSAIndividuals | Boolean | Individuals with Self Assessment enrolment are not allowed in by default | This can be set to true to allow individuals to access the form where they have an enrolment to Self Assessment service |
+
+The following properties are also available for an hmrcVerified authority configuration.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| agentAccess | Text | allowAnyAgentAffinityUser | denyAnyAgentAffinityUser - Use this to block agent access to the form<br>denyAnyAgentAffinityUser - Use this to block agent access to the form<br>requireMTDAgentEnrolment - Use this to only allow agents with an Agent Services Account to access the form. If an agent accesses the form without one they will be redirected to set up an Agent Services Account. |
 
 ### Access form with Government Gateway or email
 The following authConfig can be used where we want to allow users also be allowed to access the form with a verified email address. This should only be used if there is a strong reason that the users may not be able to sign up for a Government Gateway account. For example, where users are individuals based overseas and may not have a national insurance number or other documents required to set up a Government Gateway account. Government Gateway should always be an option to sign in as there will always be users that can access a form in this way.
