@@ -211,9 +211,43 @@ In addition to the above properties for a choice component, the following proper
 
 ## Dates
 ### Date
-### Calendar date
-### Tax period date
+The following field can be used to add a date field where a user enters a day, month and year.
+~~~ json
+{
+  "id": "dateField",
+  "type": "date"
+}
+~~~
 
+### Calendar date
+The following field can be used to add a calendar date field where a user enters a day and month without a year.
+~~~ json
+{
+  "id": "dateField",
+  "type": "calendarDate"
+}
+~~~
+
+### Tax period date
+The following field can be used to add a tax period date field where a user enters a month and a year without a day.
+~~~ json
+{
+  "id": "dateField",
+  "type": "taxPeriodDate"
+}
+~~~
+
+The following properties are available for the date components
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| errorShortName | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
+| errorShortNameStart | Text or expression or mixture of both | n/a | Add if the standard error messages need enhancing |
+| format | Text | n/a | Add validation of the date<br>before [date] - validates that the date entered is before a date or other date field<br>after [date] - validates that the date entered is after a date or other date field<br><br> days can be added or subtracted to/form the date and multiple formats can be added (e.g. "before today +1, after ${anotherDate}") |
+| helpText| Text or expression or mixture of both | n/a | Add help text for the user |
+| label | Text or expression or mixture of both | n/a | Set a label if the date field needs a different label to the page title |
+| labelSize | m, l or xl | m | Bolds the label on the field against the choice if there is a specific field label |
+| notPII| true or false| false | Set to true to allow fields that are not PII to be used in smart strings within page titles and error messages |
+| shortName | Text or expression or mixture of both | n/a | Set a shortName if the date field needs a different label to display on the summary (CYA) page |
 ***
 
 ## File
