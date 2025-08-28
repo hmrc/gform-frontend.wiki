@@ -151,6 +151,7 @@ The following field can be used to add vertical 'Yes' & 'No' radios. The radios 
   "errorMessage": "Select yes to confirm"
 }
 ~~~
+
 ### Checkboxes
 The following field can be used to add checkboxes. The checkboxes can be changed or additional checkboxes can be added.
 ~~~ json
@@ -164,6 +165,8 @@ The following field can be used to add checkboxes. The checkboxes can be changed
   ],
   "errorMessage": "Select how many you had"
 }
+~~~
+
 ### Revealing choice
 The following field can be used to add revealing fields for radios or checkboxes. The choices can be changed or additional choices can be added.
 ~~~ json
@@ -187,6 +190,7 @@ The following field can be used to add revealing fields for radios or checkboxes
     []
   ]
 }
+~~~
 
 The following properties are required for a choice component.
 | Property | Values | Default | Description |
