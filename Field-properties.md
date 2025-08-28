@@ -127,10 +127,81 @@ The following properties are available for the address component
 ***
 
 ## Choices
+A choice component can be added to a page to present radio buttons or checkboxes.
 ### Radios
-### Checkboxes
-### Revealing choice
+The following field can be used to add horizontal 'Yes' & 'No' radios.
+~~~ json
+{
+  "id": "radioChoice",
+  "type": "choice",
+  "format": "yesno",
+  "errorMessage": "Select yes to confirm"
+}
+~~~
 
+The following field can be used to add vertical 'Yes' & 'No' radios. The radios can be changed or additional radios can be added.
+~~~ json
+{
+  "id": "radioChoice",
+  "type": "choice",
+  "choice": [
+    "Yes",
+    "No"
+  ],
+  "errorMessage": "Select yes to confirm"
+}
+~~~
+### Checkboxes
+The following field can be used to add checkboxes. The checkboxes can be changed or additional checkboxes can be added.
+~~~ json
+{
+  "id": "checkboxChoice",
+  "type": "choice",
+  "multivalue": true,
+  "choice": [
+    "One",
+    "Two"
+  ],
+  "errorMessage": "Select how many you had"
+}
+### Revealing choice
+The following field can be used to add revealing fields for radios or checkboxes. The choices can be changed or additional choices can be added.
+~~~ json
+{
+  "id": "radioChoice",
+  "type": "revealingChoice",
+  "choices": [
+    "Yes",
+    "No"
+  ],
+  "errorMessage": "Select how many you had",
+  "revealingFields": [
+    [
+      {
+        "id": "revealedField",
+        "type": "text",
+        "format": "text",
+        "label": "Revealed field"
+      }
+    ],
+    []
+  ]
+}
+
+The following properties are required for a choice component.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| errorMessage | Text or expression or mixture of both | n/a | Standard gForm errors do not work for choices so an errorMessage must always be added for  he error when a user does not select a choice when continuing |
+
+In addition to the above properties for a choice component, the following properties are available.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| helpText| Text or expression or mixture of both | n/a | Add help text for the user. For a lot of formats (e.g UTRs and NINOs) there is standard help text and this property does not need to be provided unless you want to override the standard help text. |
+| hint | Text or expression or mixture of both | n/a | This can be added against each choice to further describe what the choice is |
+| label | Text or expression or mixture of both | n/a | A label is required for the choice if there are multiple fields on the page |
+| labelSize | m, l or xl | m | Bolds the label on the field against the choice if there is a specific field label |
+| summaryValue | Text or expression or mixture of both | n/a | Add this to display a different value in the summary / CYA page than the value of the actual choice (e.g. "${auth.email}" rather than "To ${auth.email}" |
+| value | Text or expression or mixture of both | index | This can be added against each choice when the index may not reflect the actual choice selected. For example when the choices can change (e.g. choices have includeIfs) the the indexes are not static so a value should be added so that the correct choice remains selected if choices change |
 ***
 
 ## Dates
@@ -215,6 +286,7 @@ In addition to the properties for a text component, the following properties are
 | rows | Number of rows to display | 5 | Number of rows to display for the textarea if the default of 5 is too few lines or too many lines |
 | displayCharCount | true or false | true | Set to false if the character count should not be displayed to the user e.g for an address entry |
 | dataThreshold | 0-100 | 0 | Set a percentage when the character count should be displayed to the user e.g 25 will display character count when user has typed 250 characters in a textarea that allows 1000 characters |
+
 ### Amount
 The sterling format can be used to capture amounts with a £ prefix in the field.
 
