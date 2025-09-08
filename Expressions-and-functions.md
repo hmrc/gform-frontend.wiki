@@ -123,6 +123,8 @@
 | capitalize | | |
 | capitalizeAll | | |
 | choice | | |
+| choicesAvailable | | |
+| choicesCount | | |
 | choicesSelected | | |
 | concat | | |
 | count | | |
@@ -142,6 +144,7 @@
 | substring | | |
 | taxYear | | |
 | taskStatus | | |
+| totalChoicesSelected | | |
 | year | | |
 | yearToDate | | |
 
