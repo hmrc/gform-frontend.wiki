@@ -36,7 +36,7 @@
 | form.id | This is a legacy expression and should not be used in forms. It can be used as part of a url to generate a link | /submissions/sign-out/${form.id}. The expression ${link.signOut} should be used in new forms |
 | form.lang | Returns the language the user is completing the form in and could be used to ask specific questions to Welsh users | "includeIf": "${form.lang = 'cy'}" |
 | form.phase.is.instructionPDF | This is a special expression used on sections/pages to have a hidden page (from user completing form) that will be used to generate a bespoke section in an instruction pdf that will only be seen by operators | "includeIf": "${form.phase.is.instructionPDF}" |
-| form.startDate |  | |
+| form.startDate | This will return the date that the user started a form. Useful to know if the user started a form in a previous tax year and therefore the user needs to select which tax year their form relates to. | "includeIf": "taxYear(form.startDate) != taxYear(TODAY)" |
 | form.submissionReference | Allows for replaying of the submission reference to the user in places other than the green banner on the acknowledgement page | Payment reference - ${form.submissionReference} |
 | link.download | Allows for a link to download a template that is being hosted by gForms. The template must be added by engineering team for this to work | \[download an Excel (XLSX) spreadsheet template](${link.download.CIS304-partnership-template.xlsx}) |
 | link.newSession | Allows for a link to be created for a user to be taken to the start of a form and sign in again. Useful where a user may be signed into the incorrect account. | "redirectUrl": "${link.newSession}" |
@@ -111,18 +111,18 @@
 | auth.sautr | This can be used to play back the Self Assessment UTR for a user that is enrolled for Self Assessment in the account that they are signed into | ${auth.sautr} |
 | auth.vrn | This can be used to play back the VAT registration number for a user that is enrolled for MTD VAT in the account that they are signed into | ${auth.vrn} |
 | param | This can be used to retrieve a parameter that was passed to the form on the URL like the following <br><br>https://<area>www.tax.service.gov.uk/submissions/new-form/form-id<strong>?amount=123.45</strong>. <br><br>We should never allow a parameter to be passed that contains PII. | ${param.amount}  |
-| user.affinityGroup | | |
-| user.credentialRole | | |
-| user.enrolments.{service}.{identifier} | | |
+| user.affinityGroup | This can be used to determine if the user is an individual, organisation or agent | "includeIf": "${user.affinityGroup = 'agent'}" |
+| user.credentialRole | This can be used to determine if an organisation or agent user is the user (Admin) or an assistant. For individual accounts there can be no assistant | "includeIf": "${user.credentialRole = 'assistant'}" |
+| user.enrolments.{service}.{identifier} | This can be user to check a service enrolment in a user's account | "agentReferenceNumber": "${user.enrolments.HMRC-AS-AGENT.AgentReferenceNumber}" |
 ***
 
 ## Functions
 | Fucation | Details | Example |
 | ----------- | ----------- | ----------- |
-| bulletedList | | |
-| capitalize | | |
-| capitalizeAll | | |
-| choice | | |
+| bulletedList | This can be used to replay checkboxes selected from a choice component, or data from a field within add to list component as a bulleted list | ${bulletedList(choiceFieldId)}<br>${bulletedList(addToListFieldId)} |
+| capitalize | This can be used to capitalise the first character in a field or expression. Useful when converting names from an HMRC account from uppercase to mixed case | ${capitalize(lowercase(auth.itmpName.givenName))} |
+| capitalizeAll | This can be used to capitalise the first character of all words in a field or expression. Useful when converting names from an HMRC account from uppercase to mixed case | ${capitalize(lowercase(auth.itmpName))} |
+| choice | This will replay the radio that was selected by a user on radio buttons choice. It replays the choice visible to the user and not the hidden value of that chaoice | ${choice(fieldId)} |
 | choicesAvailable | | |
 | choicesCount | | |
 | choicesSelected | | |
@@ -145,6 +145,8 @@
 | taxYear | | |
 | taskStatus | | |
 | totalChoicesSelected | | |
+| uppercase | | |
+| weeksBetween | | |
 | year | | |
 | yearToDate | | |
 
