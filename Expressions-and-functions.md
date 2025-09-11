@@ -124,9 +124,9 @@
 | capitalize | This can be used to capitalise the first character in a field or expression. Useful when converting names from an HMRC account from uppercase to mixed case | ${capitalize(lowercase(auth.itmpName.givenName))} |
 | capitalizeAll | This can be used to capitalise the first character of all words in a field or expression. Useful when converting names from an HMRC account from uppercase to mixed case | ${capitalize(lowercase(auth.itmpName))} |
 | choice | This will replay the radio that was selected by a user on radio buttons choice. It replays the choice visible to the user and not the hidden value of that chaoice | ${choice(fieldId)} |
-| choicesAvailable | | |
-| choicesCount | | |
-| choicesSelected | | |
+| choicesAvailable | This can be used by the designer to check how many choices were available to the user to select | ${choicesAvailable(choiceField)} |
+| choicesCount | This can be used by the designer to check how many choices were visible to the user before the user added anything in an add to list when the add to list has the property "hideChoicesSelected": true. It excludes choices hidden with an inlcudeIf expression. | ${choicesCount(choiceField)} |
+| choicesSelected | This can be used by the designer to check how many choices were selected by the user when a choice is checkboxes | ${choicesSelected(choiceField)}<br>${choicesSelected(refundDutyType) > 1 } |
 | concat | | |
 | count | | |
 | day| | |
