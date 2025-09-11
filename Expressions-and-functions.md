@@ -136,7 +136,7 @@
 | getSicDescription | Gets the SIC description for a SIC code, useful to get the SIC description for display when only the SIC code has been returned from Companies House dataRetrieve | ${getSicDescription(dataRetrieve.company.sicCode1)} |
 | hideZeroDecimals | This can be used to hide zero decimals in smart strings so that a number appears as 1,234 rather than 1,234.00 | ${hideZeroDecimals(amount)} |
 | lowercase | This can be used to convert text into lowercase. Useful to convert text from HMRC systems (stored in uppercase) to lowercase before using the function capitalizeAll to capitalise he first letter of each part of the name. | ${lowercase(auth.itmpName)} |
-| month | This can be used to extract the month from a date | month(TODAY)<br>month(dateField) |
+| month | This can be used to extract the month from a date | ${month(TODAY)}<br>${month(dateField)} |
 | noMoreChoices | This can be used when a choice within add to list has the property "hideChoicesSelected": true, and can be used to prevent the form presenting a choice with no choices | "repeatsUntil": "${noMoreChoices (choiceField)}" |
 | numberedList | This can be used to replay checkboxes selected from a choice component, or data from a field within add to list component as a numbered list | ${numberedList(choiceFieldId)}<br>${numberedList(addToListFieldId)} |
 | numberedListChoicesSelected | This can be used to replay all choices selected by a user in radios/checkboxes across multiple items in add to list. Useful when hiding choices already selected in add to list choice component. | ${numberedChoicesSelected(choiceFieldId)} |
