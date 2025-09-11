@@ -141,7 +141,6 @@
 | noMoreChoices |  |  |
 | numberedList | This can be used to replay checkboxes selected from a choice component, or data from a field within add to list component as a numbered list | ${numberedList(choiceFieldId)}<br>${numberedList(addToListFieldId)} |
 | numberedListChoicesSelected | This can be used to replay all choices selected by a user in radios/checkboxes across multiple items in add to list. Useful when hiding choices already selected in add to list choice component. | ${numberedChoicesSelected(choiceFieldId)} |
-| orderedList | | |
 | period | This function can be used to determine the number of years, months and days between 2 dates. These all work together so January 1st 2024 to February 15 2024 will return 1 year, 1 month and 14 days. The total months can be returned using totalMonths<br><br><strong>Note - </strong>When the function is used outside of add to list on dates inside add to list it will sum the difference between all the dates entered in the fields| ${period(startDate,endDate).years}<br><br>${period(startDate,endDate).months}<br><br>${period(startDate,endDate).days}<br><br>${period(startDate,endDate).totalMonths} |
 | removeSpaces | | |
 | substring | | |
