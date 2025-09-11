@@ -142,14 +142,14 @@
 | numberedList | This can be used to replay checkboxes selected from a choice component, or data from a field within add to list component as a numbered list | ${numberedList(choiceFieldId)}<br>${numberedList(addToListFieldId)} |
 | numberedListChoicesSelected | This can be used to replay all choices selected by a user in radios/checkboxes across multiple items in add to list. Useful when hiding choices already selected in add to list choice component. | ${numberedChoicesSelected(choiceFieldId)} |
 | period | This function can be used to determine the number of years, months and days between 2 dates. These all work together so January 1st 2024 to February 15 2024 will return 1 year, 1 month and 14 days. The total months can be returned using totalMonths<br><br><strong>Note - </strong>When the function is used outside of add to list on dates inside add to list it will sum the difference between all the dates entered in the fields| ${period(startDate,endDate).years}<br><br>${period(startDate,endDate).months}<br><br>${period(startDate,endDate).days}<br><br>${period(startDate,endDate).totalMonths} |
-| removeSpaces | | |
-| substring | | |
-| taxYear | | |
-| taskStatus | | |
-| totalChoicesSelected | | |
-| uppercase | | |
-| weeksBetween | | |
-| year | | |
-| yearToDate | | |
+| removeSpaces | This can be used to remove spaces from text. Useful to remove spaces from a NINO when other systems (e.g. DMS/robotics) need the NINO without spaces | ${removeSpaces(nino)} |
+| substring | This can be used to extract text for part of string, or extract from a position to the end of the string. | ${substring(address.postcode,0,2)}<br>${substring(address.postcode,2)} |
+| taxYear | This can be used to get a tax year for a date. It returns the tax year end so for 2025 to 2026 it returns 2026. | ${taxYear(TODAY)}<br>${taxYear(dateField)} |
+| taskStatus | This can be used to check the status of a task. Useful to block a task from being started until an earlier task is complete. A task that has dependencies (smart strings or expressions) on an earlier task will be implicitly blocked anyway, but this allows designers to stop a task explicitly. | "startIf": "${taskStatus(taskId) = 'Completed'} |
+| totalChoicesSelected | This can be used to return the number of choices a user has selected for a choice in add to list | ${totalChoicesSelected(choiceField)} |
+| uppercase | This can be used to convert text into all uppercase | ${uppercase(address.postcode)} |
+| weeksBetween | This can be used to determine the number of weeks between 2 dates, and when used in add to list the number of weeks can be summed | weeksBetween(startDate,endDate)<br>weeksBetween(startDate,endDate).sum |
+| year | This can be used to extract the year from a date | year(TODAY)<br>year(TODAY)+1 |
+| yearToDate | This can be used to convert a year into a date. Useful for setting tax year start and end dates for a given year | ${yearToDate('0504',taxYearChoice)} |
 
 ***
