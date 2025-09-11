@@ -127,11 +127,11 @@
 | choicesAvailable | This can be used by the designer to check how many choices were available to the user to select | ${choicesAvailable(choiceField)} |
 | choicesCount | This can be used by the designer to check how many choices were visible to the user before the user added anything in an add to list when the add to list has the property "hideChoicesSelected": true. It excludes choices hidden with an inlcudeIf expression. | ${choicesCount(choiceField)} |
 | choicesSelected | This can be used by the designer to check how many choices were selected by the user when a choice is checkboxes | ${choicesSelected(choiceField)}<br>${choicesSelected(refundDutyType) > 1 } |
-| concat | | |
-| count | | |
-| day| | |
-| duplicateExists | | |
-| duplicateNotExists | | |
+| concat | This can be used to concatenate text and fields together within another expression | ${if agent then concat('Is ',nameField,' your client?') else concat('Are you power of attorney for ',nameField)}|
+| count | This can be used to count the number of items retrieved in an array from a dataRetrieve | ${count(dataRetrieve.individualsEmployments)} |
+| day| This can be used to extract the day from a date | ${day(TODAY)}<br>${day(dateField)+1} |
+| duplicateExists | This can be used to check if a duplicate exists in an add to list. Useful to use in includeIf and removeItemIf properties on a page in add to list | "includeIf": "${duplicateExists(nameField)}"<br>"removeItemIf": "${duplicateExists(nameField,dobField)}" |
+| duplicateNotExists | This can be used to check if a duplicate does not exist in an add to list. Useful to use in validator validIf properties on a field in add to list | "validIf": "${duplicateNotExists(nameField)}"<br>"validIf": "${duplicateNotExists(nameField,dobField)}" |
 | getCountry | Gets the country name for a country code, useful to get the country for a nationality selected in a lookup. <br><br><strong>Note -</strong>Returns nothing if there is no country for the country code, for example when the user selects 'Stateless' in the nationality lookup. | ${getCountry(nationality.column.CountryCode)} |
 | getSicDescription | Gets the SIC description for a SIC code, useful to get the SIC description for display when only the SIC code has been returned from Companies House dataRetrieve | ${getSicDescription(dataRetrieve.company.sicCode1)} |
 | hideZeroDecimals | This can be used to hide zero decimals in smart strings so that a number appears as 1,234 rather than 1,234.00 | ${hideZeroDecimals(amount)} |
