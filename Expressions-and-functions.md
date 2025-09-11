@@ -134,11 +134,10 @@
 | duplicateNotExists | | |
 | getCountry | Gets the country name for a country code, useful to get the country for a nationality selected in a lookup. <br><br><strong>Note -</strong>Returns nothing if there is no country for the country code, for example when the user selects 'Stateless' in the nationality lookup. | ${getCountry(nationality.column.CountryCode)} |
 | getSicDescription | Gets the SIC description for a SIC code, useful to get the SIC description for display when only the SIC code has been returned from Companies House dataRetrieve | ${getSicDescription(dataRetrieve.company.sicCode1)} |
-| hideZeroDecimals | | |
-| list | | |
-| lowercase | | |
-| month | | |
-| noMoreChoices |  |  |
+| hideZeroDecimals | This can be used to hide zero decimals in smart strings so that a number appears as 1,234 rather than 1,234.00 | ${hideZeroDecimals(amount)} |
+| lowercase | This can be used to convert text into lowercase. Useful to convert text from HMRC systems (stored in uppercase) to lowercase before using the function capitalizeAll to capitalise he first letter of each part of the name. | ${lowercase(auth.itmpName)} |
+| month | This can be used to extract the month from a date | month(TODAY)<br>month(dateField) |
+| noMoreChoices | This can be used when a choice within add to list has the property "hideChoicesSelected": true, and can be used to prevent the form presenting a choice with no choices | "repeatsUntil": "${noMoreChoices (choiceField)}" |
 | numberedList | This can be used to replay checkboxes selected from a choice component, or data from a field within add to list component as a numbered list | ${numberedList(choiceFieldId)}<br>${numberedList(addToListFieldId)} |
 | numberedListChoicesSelected | This can be used to replay all choices selected by a user in radios/checkboxes across multiple items in add to list. Useful when hiding choices already selected in add to list choice component. | ${numberedChoicesSelected(choiceFieldId)} |
 | period | This function can be used to determine the number of years, months and days between 2 dates. These all work together so January 1st 2024 to February 15 2024 will return 1 year, 1 month and 14 days. The total months can be returned using totalMonths<br><br><strong>Note - </strong>When the function is used outside of add to list on dates inside add to list it will sum the difference between all the dates entered in the fields| ${period(startDate,endDate).years}<br><br>${period(startDate,endDate).months}<br><br>${period(startDate,endDate).days}<br><br>${period(startDate,endDate).totalMonths} |
@@ -149,7 +148,7 @@
 | totalChoicesSelected | This can be used to return the number of choices a user has selected for a choice in add to list | ${totalChoicesSelected(choiceField)} |
 | uppercase | This can be used to convert text into all uppercase | ${uppercase(address.postcode)} |
 | weeksBetween | This can be used to determine the number of weeks between 2 dates, and when used in add to list the number of weeks can be summed | weeksBetween(startDate,endDate)<br>weeksBetween(startDate,endDate).sum |
-| year | This can be used to extract the year from a date | year(TODAY)<br>year(TODAY)+1 |
+| year | This can be used to extract the year from a date | ${year(TODAY)}<br>${year(TODAY)+1} |
 | yearToDate | This can be used to convert a year into a date. Useful for setting tax year start and end dates for a given year | ${yearToDate('0504',taxYearChoice)} |
 
 ***
