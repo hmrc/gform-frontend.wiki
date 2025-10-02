@@ -251,9 +251,23 @@ The following properties are available for the date components
 ***
 
 ## File
+A file component can be added to a form for users to be able to upload file attachments.
 ### Single file
+The following field can be used to add a single file upload.
+~~~ json
+{
+  "id": "uploadFile",
+  "type": "file"
+}
+~~~
 ### Multiple file
-
+The following field can be used to add a multiple file upload.
+~~~ json
+{
+  "id": "uploadFile",
+  "type": "multiFile"
+}
+~~~
 ***
 
 ## Information
