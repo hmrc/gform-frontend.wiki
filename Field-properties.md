@@ -271,10 +271,51 @@ The following field can be used to add a multiple file upload.
 ***
 
 ## Information
+The information component can be used to put content on pages for user guidance.
+### Paragraph
+The following field can be used to add information as a standard paragraph
+~~~ json
+{
+  "id": "paragraphInfo",
+  "type": "info",
+  "label": "",
+  "infoText": "Enter the details of your request",
+  "infoType": "noformat"
+}
+~~~
 ### Details
+The following field can be used to add information as a standard paragraph
+~~~ json
+{
+  "id": "detailsInfo",
+  "type": "info",
+  "label": "Help with nationality",
+  "infoText": "We need to know your nationality so we can work out which elections you’re entitled to vote in.",
+  "infoType": "long"
+}
+~~~
 ### Inset text
+The following field can be used to add information as an inset
+~~~ json
+{
+  "id": "standardInfo",
+  "type": "info",
+  "label": "",
+  "infoText": "We need to know your nationality so we can work out which elections you’re entitled to vote in.",
+  "infoType": "standard"
+}
+~~~
 ### Warning text
-
+The following field can be used to add information as a warning text
+~~~ json
+{
+  "id": "standardInfo",
+  "type": "info",
+  "label": "",
+  "infoText": "You can be fined up to £5,000 if you do not register.",
+  "infoType": "important"
+}
+~~~
 ***
 
 ## Mini summary list
