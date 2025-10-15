@@ -316,6 +316,18 @@ The following field can be used to add information as a warning text
   "infoType": "important"
 }
 ~~~
+### Print acknowledgement PDF link
+The following field can be used to add a print acknowledgement PDF link
+~~~ json
+{
+  "id": "pdfDownload",
+  "type": "info",
+  "label": "Print or save your State Aid Notification and answers (opens in new tab)",
+  "labelSize": "m",
+  "infoText": "<p><abbr title='Portable Document Format'>PDF</abbr>, under 100KB</p><p>This file includes your State Aid notification, and your submitted answers.</p>",
+  "infoType": "pdflink"
+}
+~~~
 ***
 
 ## Mini summary list
