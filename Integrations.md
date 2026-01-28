@@ -42,7 +42,7 @@ Example:
   "type": "hmrcIlluminate",
   "routing": "HmrcIlluminate",
   "filePrefix": "CAVR-",
-  "formId": "VAPE4",
+  "formId": "CAVR1",
   "version": "1",
   "taxpayerId": "${customerIdExp}",
   "regime": "VD",
