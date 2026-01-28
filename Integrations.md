@@ -22,7 +22,9 @@
 ### Illuminate
 ### DataStore
 ### PEGA Caseflow
-Example destination config:
+This is similar to DMS destination, but the routing must be set to `PegaCaseflow` and also there must exist expressions for `caseId` and `postalCode`.
+
+Example:
 ~~~ json
 {
   "id": "pegaDestinationId",
