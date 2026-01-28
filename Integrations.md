@@ -41,7 +41,7 @@ Example:
   "id": "dataStoreIlluminate",
   "type": "hmrcIlluminate",
   "routing": "HmrcIlluminate",
-  "filePrefix": "ILLUM-",
+  "filePrefix": "CAVR-",
   "formId": "VAPE4",
   "version": "1",
   "taxpayerId": "${customerIdExp}",
