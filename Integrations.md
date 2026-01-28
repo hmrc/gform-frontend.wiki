@@ -25,7 +25,7 @@
 Example destination config:
 ~~~ json
 {
-  "id": "unattendedQueueDestination",
+  "id": "pegaDestinationId",
   "type": "hmrcDms",
   "routing": "PegaCaseflow",
   "failOnError": true,
