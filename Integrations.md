@@ -33,6 +33,18 @@ Example:
 ~~~
 
 ### ETMP for EEITT Tax regimes
+Example:
+~~~ json
+{
+  "id": "eeittReturnApi",
+  "type": "handlebarsHttpApi",
+  "includeIf": "{{#if aggregatesLevyReg}}true{{else}}false{{/if}}",
+  "failOnError": false,
+  "profile": "des",
+  "uri": "cross-regime/return/AGL/eeits/{{aggregatesLevyReg}}",
+  "method": "POST"
+}
+~~~
 ### EACD - Create tax enrolment (ETMP)
 ### Illuminate
 Example:
