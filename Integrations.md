@@ -17,6 +17,20 @@
 
 ## Systems where data can be sent to from a form
 ### Digital Mail Service (DMS) - Either as a pdf for operator or using robotics
+Example:
+~~~ json
+{
+  "id": "unattendedQueueDestination",
+  "type": "hmrcDms",
+  "failOnError": true,
+  "convertSingleQuotes": true,
+  "dmsFormId": "FORM123",
+  "customerId": "${customerIdExp}",
+  "classificationType": "TEST Queue",
+  "businessArea": "TEST Bus Area"
+}
+~~~
+
 ### ETMP for EEITT Tax regimes
 ### EACD - Create tax enrolment (ETMP)
 ### Illuminate
