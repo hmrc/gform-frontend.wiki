@@ -49,6 +49,16 @@ Example:
 Example:
 ~~~ json
 {
+  "id": "eeittRegistrationApi",
+  "type": "handlebarsHttpApi",
+  "includeIf": "{{and (isNull prevBusinessName) (not (exists weighbridgeChoice '1')) (not (exists weighbridgeChoice '1,'))}}",
+  "failOnError": false,
+  "profile": "des",
+  "convertSingleQuotes": true,
+  "uri": "cross-regime/subscription/AGL/utr/{{businessUtr}}",
+  "method": "POST"
+},
+{
   "id": "taxEnrollment",
   "type": "handlebarsHttpApi",
   "includeIf": "{{isSuccessCode eeittRegistrationApi.status}}",
