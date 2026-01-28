@@ -16,9 +16,25 @@
 * [NINO API (nino-gateway)](https://confluence.tools.tax.service.gov.uk/display/SDC/Customer+Insight+Platform+%28CIP%29+-+Attribute+Validation+APIs)
 
 ## Systems where data can be sent to from a form
-* Digital Mail Service (DMS) - Either as a pdf for operator or using robotics
-* ETMP for EEITT Tax regimes
-* EACD - Create tax enrolment (ETMP)
-* Illuminate
-* DataStore
-* PEGA Caseflow
+### Digital Mail Service (DMS) - Either as a pdf for operator or using robotics
+### ETMP for EEITT Tax regimes
+### EACD - Create tax enrolment (ETMP)
+### Illuminate
+### DataStore
+### PEGA Caseflow
+Example destination config:
+~~~ json
+{
+  "id": "unattendedQueueDestination",
+  "type": "hmrcDms",
+  "routing": "PegaCaseflow",
+  "failOnError": true,
+  "convertSingleQuotes": true,
+  "dmsFormId": "PEGA123",
+  "customerId": "${customerIdExp}",
+  "classificationType": "TEST Queue",
+  "businessArea": "TEST Bus Area",
+  "caseId": "${caseflowId}",
+  "postalCode": "${postalCode}"
+}
+~~~
