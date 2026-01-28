@@ -34,7 +34,44 @@ Example:
 ### ETMP for EEITT Tax regimes
 ### EACD - Create tax enrolment (ETMP)
 ### Illuminate
+Example:
+~~~ json
+{
+  "id": "dataStoreIlluminate",
+  "type": "hmrcIlluminate",
+  "routing": "HmrcIlluminate",
+  "filePrefix": "ILLUM-",
+  "formId": "VAPE4",
+  "version": "1",
+  "taxpayerId": "${customerIdExp}",
+  "regime": "VD",
+  "failOnError": true,
+  "convertSingleQuotes": true,
+  "includeSessionInfo": true,
+  "formDataPayload": true,
+  "handlebarPayload": false,
+  "validateHandlebarPayload": false
+}
+~~~
 ### DataStore
+Example:
+~~~ json
+{
+  "id": "dataStoreStandard",
+  "type": "hmrcIlluminate",
+  "routing": "DataStore",
+  "formId": "VAPE5",
+  "version": "1",
+  "taxpayerId": "${customerIdExp}",
+  "regime": "VD",
+  "failOnError": true,
+  "convertSingleQuotes": true,
+  "includeSessionInfo": true,
+  "formDataPayload": true,
+  "handlebarPayload": false,
+  "validateHandlebarPayload": false
+}
+~~~
 ### PEGA Caseflow
 This is similar to DMS destination, but the routing must be set to `PegaCaseflow` and also there must exist expressions for `caseId` and `postalCode`.
 
