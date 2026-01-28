@@ -46,6 +46,19 @@ Example:
 }
 ~~~
 ### EACD - Create tax enrolment (ETMP)
+Example:
+~~~ json
+{
+  "id": "taxEnrollment",
+  "type": "handlebarsHttpApi",
+  "includeIf": "{{isSuccessCode eeittRegistrationApi.status}}",
+  "failOnError": true,
+  "profile": "mdtp.tax-enrolments",
+  "convertSingleQuotes": true,
+  "uri": "tax-enrolments/subscriptions/{{eeittRegistrationApi.json.formBundleNumber}}/subscriber",
+  "method": "PUT"
+}
+~~~
 ### Illuminate
 Example:
 ~~~ json
