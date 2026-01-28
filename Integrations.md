@@ -1,7 +1,8 @@
 ## Data that can be retrieved in a form from other systems
 ### These are the APIs that gForms can currently call via EIS
 * [Retrieve Individual’s Designatory Details](https://admin.tax.service.gov.uk/integration-hub/apis/details/eacc1b91-b14c-4a94-bce7-3924a9b3b697)
-* [API#1371 - Retrieve Employment Summary](https://admin.tax.service.gov.uk/integration-hub/apis/details/aa3543cc-7c76-4d1d-a5b2-6ee2b3f6c349)
+* ~[API#1371 - Retrieve Employment Summary](https://admin.tax.service.gov.uk/integration-hub/apis/details/aa3543cc-7c76-4d1d-a5b2-6ee2b3f6c349)~
+* [API#5115 - Employment Details and Payrolled Benefits](https://admin.tax.service.gov.uk/integration-hub/apis/details/17eeaf42-11ba-44a9-92bb-8ceaf68d260d)
 * API 4 - Registration - ROSM check (ETMP)
 * [API#1170 - Get Agent Record](https://admin.tax.service.gov.uk/integration-hub/apis/details/35ba945a-a636-4cd6-8681-967f2212a569)
 * [Companies House Public Data API reference](https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference)
