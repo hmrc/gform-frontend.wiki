@@ -153,7 +153,7 @@ Example:
 }
 ~~~
 ### PEGA Caseflow
-This is similar to DMS destination, but the routing must be set to `PegaCaseflow` and also there must exist expressions for `caseId` and `postalCode`.
+This is similar to DMS destination, but the routing must be set to `PegaCaseflow`. There must also exist expressions for `caseId` and `postalCode`, as these attributes are required in the additional metadata for caseflow ingestion.
 
 Example:
 ~~~ json
