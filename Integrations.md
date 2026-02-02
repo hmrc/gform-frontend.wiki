@@ -38,7 +38,7 @@ Example:
 * `"roboticsAsAttachment": true` - this simply tells GForms to not add the `-robotic` suffix to the robotics filename. This way it will be treated as an attachment rather than instructions for robotics.
 * `"includeAttachmentNames": true` - if this is specified then any attachments (file uploads) will be explicitly named within the metadata XML file. If omitted they will not be listed in the metadata.
 #### Multiple DMS destinations
-It's now possible to send different data payloads to multiple DMS destinations from within the same form. In order to do this, the form author must define multiple destinations, each with a different `submissionPrefix` attribute. This prefix gets prepended to the envelope ID (so there is still only one envelope ID per form) and each zip file sent to DMS will contain metadata/robotic data associated with each destination definition.
+It's now possible to send different data payloads (see `"dataOutputFormat"` attribute above) to multiple DMS destinations from within the same form. In order to do this, the form author must define multiple destinations, each with a different `submissionPrefix` attribute. This prefix gets prepended to the envelope ID (so there is still only one envelope ID per form) and each zip file sent to DMS will contain metadata/robotic data associated with each destination definition.
 Example:
 ~~~ json
 {
