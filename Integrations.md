@@ -31,8 +31,11 @@ Example:
   "businessArea": "TEST Bus Area"
 }
 ~~~
+#### Miscellaneous attributes
+* `"formdataXml": true` - if this attribute is specified the zip file will always get an additional file added to it that contains all form data. Its name will be the submission reference without hyphens plus `-formdata.xml`. Eg `GW9VH37YNHPG-formdata.xml`.
+* `"instructionPdfFields": "all"` - if this attribute is specified (value can also be `"ordered"`) then an additional PDF will be generated named submission reference without hyphens plus `-customerSummary.pdf` - which is the same PDF that the customer can download. The `-iform.pdf` will then contain the same as the customer summary, but with additional instruction values for case workers. If this attribute is not specified the `-iform.pdf` is the same as the PDF the customer is able to download.
 #### Multiple DMS destinations
-It's now possible to send different data payloads to multiple DMS destinations from within the same form. In order to do this, the form author must define multiple destinations, each with a different `submissionPrefix`. This prefix gets prepended to the envelope ID (so there is still only one envelope per form) and each zip files sent to DMS will contain metadata/robotic data associated with each destination definition.
+It's now possible to send different data payloads to multiple DMS destinations from within the same form. In order to do this, the form author must define multiple destinations, each with a different `submissionPrefix` attribute. This prefix gets prepended to the envelope ID (so there is still only one envelope per form) and each zip file sent to DMS will contain metadata/robotic data associated with each destination definition.
 Example:
 ~~~ json
 {
@@ -58,7 +61,7 @@ Example:
   "convertSingleQuotes": true,
   "dmsFormId": "VAPE2",
   "customerId": "${customerIdExp}",
-  "classificationType": "VD Wharehouse",
+  "classificationType": "VD Warehouse",
   "businessArea": "VAPE DUTY",
   "formdataXml": true,
   "dataOutputFormat": "hbs",
