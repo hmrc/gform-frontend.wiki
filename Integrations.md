@@ -31,7 +31,42 @@ Example:
   "businessArea": "TEST Bus Area"
 }
 ~~~
-
+#### Multiple DMS destinations
+It's now possible to send different data payloads to multiple DMS destinations from within the same form. In order to do this, the form author must define multiple destinations, each with a different `submissionPrefix`. This prefix gets prepended to the envelope ID (so there is still only one envelope per form) and each zip files sent to DMS will contain metadata/robotic data associated with each destination definition.
+Example:
+~~~ json
+{
+  "id": "dmsUkManufacturers",
+  "includeIf": "${refNoChoice0 contains 0}",
+  "type": "hmrcDms",
+  "failOnError": true,
+  "convertSingleQuotes": true,
+  "dmsFormId": "VAPE1",
+  "customerId": "${customerIdExp}",
+  "classificationType": "VD UK Manufacturers",
+  "businessArea": "VAPE DUTY",
+  "formdataXml": true,
+  "dataOutputFormat": "hbs",
+  "instructionPdfFields": "all",
+  "submissionPrefix": "UK"
+},
+{
+  "id": "dmsWarehouseKeepers",
+  "includeIf": "${refNoChoice0 contains 1}",
+  "type": "hmrcDms",
+  "failOnError": true,
+  "convertSingleQuotes": true,
+  "dmsFormId": "VAPE2",
+  "customerId": "${customerIdExp}",
+  "classificationType": "VD Wharehouse",
+  "businessArea": "VAPE DUTY",
+  "formdataXml": true,
+  "dataOutputFormat": "hbs",
+  "instructionPdfFields": "all",
+  "submissionPrefix": "WK",
+  "roboticsAsAttachment": true
+}
+~~~
 ### ETMP for EEITT Tax regimes
 Example:
 ~~~ json
