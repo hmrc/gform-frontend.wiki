@@ -42,6 +42,8 @@ Example:
 #### Multiple DMS destinations
 It's now possible to send different data payloads (see `"dataOutputFormat"` attribute above) to multiple DMS destinations from within the same form. In order to do this, the form author must define multiple destinations, each with a different `submissionPrefix` attribute. This prefix gets prepended to the envelope ID (so there is still only one envelope ID per form) and each zip file sent to DMS will contain metadata/robotic data associated with each destination definition.
 
+So in conjunction with `"dataOutputFormat"` and multiple different handlebars templates created from the same underlying form dataset, the form author can send one or more payloads to different DMS queues for the same form. These are handled as a single form submission from the customer's perspective, but behind the scenes each separate SDES submission to DMS can be re-notified or re-sent individually from `eeitt-admin-frontend`.
+
 Example:
 ~~~ json
 {
