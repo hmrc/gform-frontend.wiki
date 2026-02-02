@@ -16,7 +16,9 @@
 * [Bank Account Insights API (bank-account-insights)](https://confluence.tools.tax.service.gov.uk/display/SDC/Customer+Insight+Platform+%28CIP%29+-+Attribute+Validation+APIs)
 * [NINO API (nino-gateway)](https://confluence.tools.tax.service.gov.uk/display/SDC/Customer+Insight+Platform+%28CIP%29+-+Attribute+Validation+APIs)
 
-## Systems where data can be sent to from a form
+## Destinations
+Destinations are systems where data can be sent to from a form when it is submitted to HMRC by the customer.
+
 ### Digital Mail Service (DMS) - Either as a pdf for operator or using robotics
 Example:
 ~~~ json
