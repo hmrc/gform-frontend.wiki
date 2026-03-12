@@ -23,8 +23,8 @@ The URLs for getting and submitting handlebars payload are (these are the QA URL
 | Verb | Description | URL |
 | --- | ----------- | ------------ |
 | GET | Gets all handlebars payloads available | https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/ |
-| GET | Get specific handlebars payload | https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/gforms3800-dmsUkManufacturers |
-| POST | Submit a handlebars payload | https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/gforms3800-dmsUkManufacturers |
+| GET | Get specific handlebars payload (named `gforms3800-dmsUkManufacturers` in this example)  | https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/gforms3800-dmsUkManufacturers |
+| POST | Submit a handlebars payload (named `gforms3800-dmsUkManufacturers` in this example) | https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/gforms3800-dmsUkManufacturers |
 
 ## Handlebars naming convention
 Handlebars payloads are defined by a name consisting of 2 parts, as described here
@@ -34,4 +34,8 @@ Handlebars payloads are defined by a name consisting of 2 parts, as described he
 So if you're defining a payload for a form with a template id of `register-business-for-net-payment-status` and it has a DMS destination with an id of `roboticDmsQueueDestination`, then the name for your handlebars template must be:
 ~~~
 register-business-for-net-payment-status-roboticDmsQueueDestination
+~~~
+And the handlebars template would be stored in a file of the same name with the suffix `.hbs` in the `handlebars` folder of the GForms templates repository, as follows:
+~~~
+/handlebars/register-business-for-net-payment-status-roboticDmsQueueDestination.hbs
 ~~~
