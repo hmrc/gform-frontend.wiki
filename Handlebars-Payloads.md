@@ -1,4 +1,4 @@
-## Defining Handlebars Payloads
+## What are Handlebars Payloads?
 Handlebars payloads allow a form author to specify the shape of a data packet to be sent to a destination or API. The format of a handlebars payload can be either XML or JSON.
 
 Example of a very simple XML handlebars payload:
