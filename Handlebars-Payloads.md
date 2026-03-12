@@ -1,17 +1,37 @@
-## What are Handlebars Payloads?
+## What are handlebars payloads?
 Handlebars payloads allow a form author to specify the shape of a data packet to be sent to a destination or API. The format of a handlebars payload can be either XML or JSON.
 
 Example of a very simple XML handlebars payload:
 ~~~ xml
-<dataStorePayload>
+<customPayload>
     <name>{{name}}</name>
     <dateStarted>{{toDesDate dateStarted}}</dateStarted>
-</dataStorePayload>
+</customPayload>
 ~~~
 The above handlebars definition will generate the following output:
 ~~~ xml
-<dataStorePayload>
+<customPayload>
     <name>John Doe</name>
     <dateStarted>2020-07-23</dateStarted>
-</dataStorePayload>
+</customPayload>
+~~~
+
+## How to create a handlebars payload
+Handlebars payloads must be posted to the target environment before the form that uses it can be posted.
+
+The URLs for getting and submitting handlebars payload are (these are the QA URLs, adjust accordingly for different environments):
+| Verb | Description | URL |
+| --- | ----------- | ------------ |
+| GET | Gets all handlebars payloads available | https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/ |
+| GET | Get specific handlebars payload | https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/gforms3800-dmsUkManufacturers |
+| POST | Submit a handlebars payload | https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/gforms3800-dmsUkManufacturers |
+
+## Handlebars naming convention
+Handlebars payloads are defined by a name consisting of 2 parts, as described here
+~~~
+<formTemplateId>-<destinationId>
+~~~
+So if you're defining a payload for a form with a template id of `register-business-for-net-payment-status` and it has a DMS destination with an id of `roboticDmsQueueDestination`, then the name for your handlebars template must be:
+~~~
+register-business-for-net-payment-status-roboticDmsQueueDestination
 ~~~
