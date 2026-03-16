@@ -44,10 +44,10 @@ To post this handlebars payload, the body (handlebars template) would be posted 
 https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/register-business-for-net-payment-status-roboticDmsQueueDestination
 ~~~
 
-## Constructing a payload
-There are a number of handlebars constructs that can be employed when constructing a payload. For a full list of inbuilt constructs, please see the [handlebars documentation](https://handlebarsjs.com/guide/).
+## Data dictionary
+The data dictionary defines what data is available to be used in the handlebars template.
 
-All form fields are automatically available within handlebars for use in the payload. So if you have two fields defined within the GForm as `firstName` and `lastName`, then you can reference these directly from handlebars like this:
+All form fields are automatically available within handlebars templates by default. So if you have two fields defined within the GForm as `firstName` and `lastName`, then you can reference these directly from handlebars like this:
 ~~~ xml
 <clientName>{{firstName}} {{lastName}}</clientName>
 ~~~
@@ -70,7 +70,7 @@ which would produce this output:
 
 For a full data dictionary of every field available for us within a handlebars template, fill out the form in any test environment, then go to: Toolbox -> Development tools -> View handlebar json model.
 
-This will display a JSON file containing all fields available, and will look something like this:
+This will display a JSON file containing all available fields, and will look something like this:
 
 ~~~ json
 {
@@ -104,7 +104,7 @@ This will display a JSON file containing all fields available, and will look som
   "formId": "CM123456-gforms3800"
 }
 ~~~
-If we wanted to produce XML from the above for the address, we would use a handlebars template like this:
+If we wanted to produce XML from the above for the address, we could use a handlebars template like this:
 ~~~ xml
 <address>
   <line1>{{itmpAddressUk.street1}}</line1>
@@ -122,7 +122,7 @@ If we wanted to produce XML from the above for the address, we would use a handl
   {{/itmpAddressUk.postcode}}
 </address>
 ~~~
-In this example the `{{#itmpAddressUk.street2}}` means only put this in the output if `itmpAddressUk.street2` is defined. Notice also the helper called `stripSpaces`. This does what it says on the tin and strips spaces from the defined element. The above handlebars template will produce:
+In this example the # sign in front of `{{#itmpAddressUk.street2}}` means only put this in the output if `itmpAddressUk.street2` is defined. Notice also the helper called `stripSpaces`. This does what it says on the tin and strips spaces from the defined element. The above handlebars template will produce:
 ~~~ xml
 <address>
   <line1>1 Oxford Road</line1>
@@ -132,6 +132,29 @@ In this example the `{{#itmpAddressUk.street2}}` means only put this in the outp
   <postcode>NW23CD</postcode>
 </address>
 ~~~
+
+If you have some expressions within the GForm that you would also like to reference from the handlebars template, then you must declare these in the expressionsOutput array on the GForm definition. The following example will make the expressions `customerIdExp` & `postalCode` available to be used from handlebars templates. In this example `caseflowId` will not be available for use.
+~~~ json
+  "expressions": {
+    "customerIdExp": "if auth.sautr != '' then auth.sautr else if auth.payenino != '' then auth.payenino else name",
+    "postalCode": "itmpAddressUk.postcode orElse dataRetrieve.agencyInfo.postal_code",
+    "caseflowId": "complianceEnquiryRefNumber"
+  },
+  "expressionsOutput": [
+    "customerIdExp",
+    "postalCode"
+  ]
+~~~
+
+## Common handlebars constructs
+There are a number of handlebars constructs that can be employed when constructing a payload. For a full list of inbuilt constructs, please see the [handlebars documentation](https://handlebarsjs.com/guide/).
+
+Here is a run down of some of the more common constructs:
+
+TODO: 
+if else
+each
+
 
 ## Handlebars helpers
 There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. These are:
@@ -160,6 +183,7 @@ There are many handlebars helpers that have been built into the GForms product. 
 |booleanToYesNo|`{{booleanToYesNo (greaterThan fileTest 5)}}` | 3 | No |
 | | | 7 | Yes |
 |capitaliseFirst|`{{capitaliseFirst name}}`| john | John |
+|toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
 
 
 
