@@ -19,7 +19,7 @@ The above handlebars definition will generate the following output:
 # How to create a handlebars payload
 Handlebars payloads must be posted to the target environment before the form that uses it can be posted.
 
-The URLs for getting and submitting handlebars payload are (these are the QA URLs, adjust accordingly for different environments):
+The URLs for getting and submitting handlebars payloads are (these are the QA URLs, adjust accordingly for different environments):
 | Verb | Description | URL |
 | --- | ----------- | ------------ |
 | GET | Gets all handlebars payloads available | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/` |
@@ -185,6 +185,7 @@ There are many handlebars helpers that have been built into the GForms product. 
 | | | 7 | Yes |
 |capitaliseFirst|`{{capitaliseFirst name}}`| john | John |
 |toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
+
 
 
 
