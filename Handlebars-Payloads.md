@@ -157,6 +157,11 @@ There are many handlebars helpers that have been built into the GForms product. 
 |yesNoNull|`{{yesNoNull refNoChoice}}` Yes/No choices| 0 | Yes |
 | | | 1 | No |
 | | | - | null |
+|booleanToYesNo|`{{booleanToYesNo (greaterThan fileTest 5)}}` | 3 | No |
+| | | 7 | Yes |
+|capitaliseFirst|`{{capitaliseFirst name}}`| john | John |
+
+
 
 
 
