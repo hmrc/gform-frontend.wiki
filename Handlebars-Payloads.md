@@ -126,11 +126,16 @@ In this example the `{{#itmpAddressUk.street2}}` means only put this in the outp
 
 ## Handlebars helpers
 There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. These are:
-| Helper | Syntax | Value(s) | Output | Description |
-|--------|--------|--------|--------|-------------|
-|toEtmpDate| `{{toEtmpDate dateStarted}}` | 23/7/2023 | 20230723 | Date formatter |
-|toDesDate| `{{toDesDate dateStarted}}` | 23/7/2023 | 2023-07-23 | Date formatter |
-|toISO8601Date| `{{toISO8601Date dateStarted}}` | 23/7/2023 | 2023-07-23 | Date formatter |
-|toISO8601DateTime| `{{toISO8601DateTime dateStarted}}` | 23/7/2023 | 2023-07-23T00:00:00 | Date formatter |
-|either| `{{either maybeValue1 maybeValue2 0}}` | -, 200 | 200 | Takes from 2 to 20 values and will select the first one that is defined. In this example if maybeValue1 and maybeValue2 are not defined, it effectively falls back to 0. |
+| Helper | Syntax | Value(s) | Output |
+|--------|--------|--------|--------|
+|toEtmpDate| `{{toEtmpDate dateStarted}}` | 23/7/2023 | 20230723 |
+|toDesDate| `{{toDesDate dateStarted}}` | 23/7/2023 | 2023-07-23 |
+|toISO8601Date| `{{toISO8601Date dateStarted}}` | 23/7/2023 | 2023-07-23 |
+|toISO8601DateTime| `{{toISO8601DateTime dateStarted}}` | 23/7/2023 | 2023-07-23T00:00:00 |
+|either| `{{either maybeValue1 maybeValue2 0}}` (up to 20 values) | -, 200, 0 | 200 |
+| | | -, -, 0 | 0 |
+| | | 300, 100, 0 | 300 |
+|desCurrentDate| `{{desCurrentDate}}` | - | 2026-03-16 |
+|currentDate | `{{currentDate}}` | - | 20260316 |
+|currentTimestamp | `{{currentTimestamp}}` | - | 2026-03-16T15:14:58.850Z |
 
