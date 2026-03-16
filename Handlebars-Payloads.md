@@ -1,4 +1,4 @@
-## What are handlebars payloads?
+# What are handlebars payloads?
 Handlebars payloads allow a form author to specify the shape of a data packet to be sent to a destination or API. The format of a handlebars payload can be either XML or JSON.
 
 Example of a very simple XML handlebars payload:
@@ -16,7 +16,7 @@ The above handlebars definition will generate the following output:
 </customPayload>
 ~~~
 
-## How to create a handlebars payload
+# How to create a handlebars payload
 Handlebars payloads must be posted to the target environment before the form that uses it can be posted.
 
 The URLs for getting and submitting handlebars payload are (these are the QA URLs, adjust accordingly for different environments):
@@ -26,7 +26,7 @@ The URLs for getting and submitting handlebars payload are (these are the QA URL
 | GET | Get specific handlebars payload | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<templateId>-<destinationId>` |
 | POST | Submit a handlebars payload | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<templateId>-<destinationId>` |
 
-## Handlebars naming convention
+# Handlebars naming convention
 Handlebars payloads are defined by a name consisting of 2 parts, as described here
 ~~~
 <formTemplateId>-<destinationId>
@@ -44,7 +44,7 @@ To post this handlebars payload, the body (handlebars template) would be posted 
 https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/register-business-for-net-payment-status-roboticDmsQueueDestination
 ~~~
 
-## Data dictionary
+# Data dictionary
 The data dictionary defines what data is available to be used in the handlebars template.
 
 All form fields are automatically available within handlebars templates by default. So if you have two fields defined within the GForm as `firstName` and `lastName`, then you can reference these directly from handlebars like this:
@@ -146,17 +146,18 @@ If you have some expressions within the GForm that you would also like to refere
   ]
 ~~~
 
-## Common handlebars constructs
+# Common handlebars constructs
 There are a number of handlebars constructs that can be employed when constructing a payload. For a full list of inbuilt constructs, please see the [handlebars documentation](https://handlebarsjs.com/guide/).
 
 Here is a run down of some of the more common constructs:
 
 TODO: 
-if else
-each
+### if else
+
+### each
 
 
-## Handlebars helpers
+# Handlebars helpers
 There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. These are:
 | Helper | Syntax | Value(s) | Output |
 |--------|--------|--------|--------|
