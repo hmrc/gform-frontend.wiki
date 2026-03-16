@@ -39,3 +39,7 @@ And the handlebars template would be stored in a file of the same name with the 
 ~~~
 /handlebars/register-business-for-net-payment-status-roboticDmsQueueDestination.hbs
 ~~~
+To post this handlebars payload, the body (handlebars template) would be posted to the following URL (if for QA environent):
+~~~
+https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/register-business-for-net-payment-status-roboticDmsQueueDestination
+~~~
