@@ -43,3 +43,6 @@ To post this handlebars payload, the body (handlebars template) would be posted 
 ~~~
 https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/register-business-for-net-payment-status-roboticDmsQueueDestination
 ~~~
+
+## Constructing a payload
+There are a number of handlebars constructs that can be employed when constructing a payload. For a full list of inbuilt constructs, please see the [handlebars documentation](https://handlebarsjs.com/guide/).
