@@ -23,8 +23,8 @@ The URLs for getting and submitting handlebars payload are (these are the QA URL
 | Verb | Description | URL |
 | --- | ----------- | ------------ |
 | GET | Gets all handlebars payloads available | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/` |
-| GET | Get specific handlebars payload (named `gforms3800-dmsUkManufacturers` in this example)  | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<templateId>-<destinationId>` |
-| POST | Submit a handlebars payload (named `gforms3800-dmsUkManufacturers` in this example) | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<templateId>-<destinationId>` |
+| GET | Get specific handlebars payload | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<templateId>-<destinationId>` |
+| POST | Submit a handlebars payload | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<templateId>-<destinationId>` |
 
 ## Handlebars naming convention
 Handlebars payloads are defined by a name consisting of 2 parts, as described here
