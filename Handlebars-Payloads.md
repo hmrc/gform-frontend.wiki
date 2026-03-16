@@ -46,3 +46,24 @@ https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/han
 
 ## Constructing a payload
 There are a number of handlebars constructs that can be employed when constructing a payload. For a full list of inbuilt constructs, please see the [handlebars documentation](https://handlebarsjs.com/guide/).
+
+All form fields are automatically available within handlebars for use in the payload. So if you have two fields defined within the GForm as `firstName` and `lastName`, then you can reference these directly from handlebars like this:
+~~~ xml
+<clientName>{{firstName}} {{lastName}}</clientName>
+~~~
+This would render (if `firstName` is John and `lastName` is Doe)...
+~~~ xml
+<clientName>John Doe</clientName>
+~~~
+If the output format required is to be JSON, the handlebars template would look something like this:
+~~~ json
+{
+  "clientName": "{{firstName}} {{lastName}}"
+}
+~~~
+which would produce this output:
+~~~ json
+{
+  "clientName": "John Doe"
+}
+~~~
