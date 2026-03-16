@@ -67,3 +67,70 @@ which would produce this output:
   "clientName": "John Doe"
 }
 ~~~
+
+For a full data dictionary of every field available for us within a handlebars template, fill out the form in any test environment, then go to: Toolbox -> Development tools -> View handlebar json model.
+
+This will display a JSON file containing all fields available, and will look something like this:
+
+~~~ json
+{
+  "formStatus": "Summary",
+  "refNoChoice0": "0",
+  "summaryHtml": "htmlForPDF",
+  "fileTest": "1",
+  "complianceEnquiryRefNumber": "CFS-12345678",
+  "itmpAddressUk": {
+    "uk": "true",
+    "postcode": "NW2 3CD",
+    "street1": "1 Oxford Road",
+    "country": "",
+    "street2": "Town Centre",
+    "street3": "London",
+    "street4": "London England"
+  },
+  "dateStarted": {
+    "day": "23",
+    "month": "7",
+    "year": "2023"
+  },
+  "user": {
+    "enrolledIdentifier": "",
+    "customerId": "AB123456C"
+  },
+  "name": "John Doe",
+  "customerIdExp": "AB123456C",
+  "submissionReference": "9KRN-F5A3-ZG6N",
+  "referenceNumber": "987654321",
+  "formId": "CM123456-gforms3800"
+}
+~~~
+If we wanted to produce XML from the above for the address, we would use a handlebars template like this:
+~~~ xml
+<address>
+  <line1>{{itmpAddressUk.street1}}</line1>
+  {{#itmpAddressUk.street2}}
+      <line2>{{itmpAddressUk.street2}}</line2>
+  {{/itmpAddressUk.street2}}
+  {{#itmpAddressUk.street3}}
+      <line3>{{itmpAddressUk.street3}}</line3>
+  {{/itmpAddressUk.street3}}
+  {{#itmpAddressUk.street4}}
+      <line4>{{itmpAddressUk.street4}}</line4>
+  {{/itmpAddressUk.street4}}
+  {{#itmpAddressUk.postcode}}
+    <postcode>{{stripSpaces itmpAddressUk.postcode}}</postcode>
+  {{/itmpAddressUk.postcode}}
+</address>
+~~~
+In this example the `{{#itmpAddressUk.street2}}` means only put this in the output if `itmpAddressUk.street2` is defined. Notice also the helper called `stripSpaces`. This does what it says on the tin and strips spaces from the defined element.
+
+## Handlebars helpers
+There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. These are:
+| Helper | Syntax | Value(s) | Output | Description |
+|--------|--------|--------|--------|-------------|
+|toEtmpDate| `{{toEtmpDate dateStarted}}` | 23/7/2023 | 20230723 | Date formatter |
+|toDesDate| `{{toDesDate dateStarted}}` | 23/7/2023 | 2023-07-23 | Date formatter |
+|toISO8601Date| `{{toISO8601Date dateStarted}}` | 23/7/2023 | 2023-07-23 | Date formatter |
+|toISO8601DateTime| `{{toISO8601DateTime dateStarted}}` | 23/7/2023 | 2023-07-23T00:00:00 | Date formatter |
+|either| `{{either maybeValue1 maybeValue2 0}}` | -, 200 | 200 | Takes from 2 to 20 values and will select the first one that is defined. In this example if maybeValue1 and maybeValue2 are not defined, it effectively falls back to 0. |
+
