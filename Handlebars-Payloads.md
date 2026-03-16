@@ -75,7 +75,7 @@ This will display a JSON file containing all fields available, and will look som
 ~~~ json
 {
   "formStatus": "Summary",
-  "refNoChoice0": "0",
+  "refNoChoice": "0",
   "summaryHtml": "htmlForPDF",
   "fileTest": "1",
   "complianceEnquiryRefNumber": "CFS-12345678",
@@ -122,7 +122,16 @@ If we wanted to produce XML from the above for the address, we would use a handl
   {{/itmpAddressUk.postcode}}
 </address>
 ~~~
-In this example the `{{#itmpAddressUk.street2}}` means only put this in the output if `itmpAddressUk.street2` is defined. Notice also the helper called `stripSpaces`. This does what it says on the tin and strips spaces from the defined element.
+In this example the `{{#itmpAddressUk.street2}}` means only put this in the output if `itmpAddressUk.street2` is defined. Notice also the helper called `stripSpaces`. This does what it says on the tin and strips spaces from the defined element. The above handlebars template will produce:
+~~~ xml
+<address>
+  <line1>1 Oxford Road</line1>
+  <line2>Town Centre</line2>
+  <line3>London</line3>
+  <line4>London England</line4>
+  <postcode>NW23CD</postcode>
+</address>
+~~~
 
 ## Handlebars helpers
 There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. These are:
@@ -138,4 +147,19 @@ There are many handlebars helpers that have been built into the GForms product. 
 |desCurrentDate| `{{desCurrentDate}}` | - | 2026-03-16 |
 |currentDate | `{{currentDate}}` | - | 20260316 |
 |currentTimestamp | `{{currentTimestamp}}` | - | 2026-03-16T15:14:58.850Z |
+|currentMonth | `{{currentMonth}}` | - | 3 |
+|greaterThan | `{{greaterThan fileCount 5}}` | 3 | false |
+| |  | 7 | true |
+|lessThan | `{{lessThan fileCount 5}}` | 3 | true |
+| |  | 7 | false |
+|equal | `{{equal fileCount 5}}` | 3 | false |
+| |  | 5 | true |
+|yesNoNull|`{{yesNoNull refNoChoice}}` Yes/No choices| 0 | Yes |
+| | | 1 | No |
+| | | - | null |
+
+
+
+
+
 
