@@ -295,6 +295,7 @@ _**IMPORTANT:** If using a helper like this you **MUST** declare convert single 
 ~~~ json
 "convertSingleQuotes": true
 ~~~
+We are unable to upload normal double quotes when defining these helpers within a JSON file (because they would break the JSON), so the `convertSingleQuotes` option converts them to double quotes when it loads the template into each destination at runtime.
 
 ## removeEmptyAndGet
 Remove empty and get takes a minimum of 3 arguments, the default value, a zero-based index and then 1 or more values/expressions.
