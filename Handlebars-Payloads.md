@@ -122,7 +122,7 @@ If we wanted to produce XML from the above for the address, we could use a handl
   {{/itmpAddressUk.postcode}}
 </address>
 ~~~
-In this example the `#` sign in front of `{{#itmpAddressUk.street2}}` means only put this in the output if `itmpAddressUk.street2` is defined. Notice also the helper called `stripSpaces`. This does what it says on the tin and strips spaces from the defined element (see . The above handlebars template will produce:
+In this example the `#` sign in front of `{{#itmpAddressUk.street2}}` means only put this in the output if `itmpAddressUk.street2` is defined. Notice also the helper called `stripSpaces`. This does what it says on the tin and strips spaces from the defined element (see [handlebars helpers](#handlebars-helpers) below for more details). The above handlebars template will produce:
 ~~~ xml
 <address>
   <line1>1 Oxford Road</line1>
