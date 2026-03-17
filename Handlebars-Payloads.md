@@ -199,6 +199,10 @@ There are many handlebars helpers that have been built into the GForms product. 
 | toEtmpParamSequence | `{{toEtmpParamSequence @index}}` | 0 | 01 |
 | | | 5 | 06 |
 | | | 23 | 24 |
+| isNull | `{{isNull referenceNumber}}` | 1234 | false |
+| | | - | true |
+| isNotNull | `{{isNotNull referenceNumber}}` | 1234 | true |
+| | | - | false |
 
 ### match
 The `match` helper allows us to perform a lookup based on a value. This is most useful when we have a choice component within a form and we need to convert the value (or values) that have been selected into human meaningful values.
