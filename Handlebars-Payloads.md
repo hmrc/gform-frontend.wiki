@@ -260,4 +260,22 @@ Examples:
 |`{{removeEmptyAndGet 'Default' 1 'Zero' '' 'Two'}}` | Two |
 |`{{removeEmptyAndGet 'Default' 2 'Zero' '' 'Two'}}` | Default |
 
+### elementAt
+The `elementAt` helper gets an element from an array of values.
+~~~ json
+"name": "{{elementAt arrayName @index}}"
+~~~
+If we have the following data available:
+~~~ json
+"premises": [
+  "Trading name 1",
+  "Trading 2",
+  "Third Premises"
+]
+~~~
+The following results can be obtained:
+|Expression|Result|
+|----------|------|
+|`{{elementAt premises 0}}`|Trading name 1|
+|`{{elementAt premises 2}}`|Third Premises|
 
