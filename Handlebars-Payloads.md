@@ -185,7 +185,7 @@ There are many handlebars helpers that have been built into the GForms product. 
 | | | 7 | Yes |
 |capitaliseFirst|`{{capitaliseFirst name}}`| john | John |
 |toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
-| match |  | | see match section below |
+| match |  | | see [match section](#match) below |
 | stripCommas | `{{stripCommas valueWithCommas}}` | uk, us, fr | uk us fr |
 | stripSpaces | `{{stripSpaces postcode}}` | NW2 3CD | NW23CD |
 
