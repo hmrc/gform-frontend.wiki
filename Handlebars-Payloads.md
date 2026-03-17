@@ -1,3 +1,8 @@
+STILL TODO:
+* destination definition validateHandlebarPayload
+* define and post schema
+* how to view/test handlebars
+
 # What are handlebars payloads?
 Handlebars payloads allow a form author to specify the shape of a data packet to be sent to a destination or API. It's effectively a transformation tool from our default GForms data shape to whatever shape any given endpoint requires. The output format of a handlebars payload in GForms can be either XML or JSON.
 
