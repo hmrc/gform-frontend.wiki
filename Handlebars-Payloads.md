@@ -195,6 +195,7 @@ There are many handlebars helpers that have been built into the GForms product. 
 | stripCommas | `{{stripCommas valueWithCommas}}` | uk, us, fr | uk us fr |
 | stripSpaces | `{{stripSpaces postcode}}` | NW2 3CD | NW23CD |
 | base64Encode | `{{base64Encode name}}` | John Doe | Sm9obiBEb2U= |
+| toEtmpTelephoneNumber | `{{toEtmpTelephoneNumber userPhone}}` | +44 121 737 3737 | 0044 121 737 3737 |
 
 ### match
 The `match` helper allows us to perform a lookup based on a value. This is most useful when we have a choice component within a form and we need to convert the value (or values) that have been selected into human meaningful values.
