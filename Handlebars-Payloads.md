@@ -158,7 +158,7 @@ TODO:
 
 
 # Handlebars helpers
-There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. These are:
+There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. This table outlines the simple helpers. The more complicated helpers each have their own section below.
 | Helper | Syntax | Value(s) | Output |
 |--------|--------|--------|--------|
 |toEtmpDate| `{{toEtmpDate dateStarted}}` | 23/7/2023 | 20230723 |
@@ -185,9 +185,48 @@ There are many handlebars helpers that have been built into the GForms product. 
 | | | 7 | Yes |
 |capitaliseFirst|`{{capitaliseFirst name}}`| john | John |
 |toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
+| match |  | | see match section below |
 
+### match
+The `match` helper allows us to perform a lookup based on a value. This is most useful when we have a choice component within a form and we need to convert the value (or values) that have been selected into human meaningful values.
 
-
+Let take this choice component as an example:
+~~~ json
+{
+  "type": "choice",
+  "id": "typeOfTobacco",
+  "label": "Select one type. You will be able to select more later.",
+  "shortName": "Type of tobacco",
+  "choices": [
+    "Cigarettes, tax code 611",
+    "Cigars, tax code 615",
+    "Hand-rolling tobacco, tax code 619",
+    "Other smoking tobacco, tax code 623",
+    "Chewing tobacco, tax code 627",
+    "Tobacco for heating, tax code 633"
+  ]
+}
+~~~
+In our output data we will get a value like this:
+~~~ json
+"typeOfTobacco": "4"
+~~~
+So if we simply used handlebars to get the type, like this
+~~~ json
+"type": "{{typeOfTobacco}}"
+~~~
+it would produce
+~~~ json
+"type": "4"
+~~~
+In order to produce a meaningful value we can use the `match` helper to create a lookup. It looks like this:
+~~~ json
+"type": "{{match ^('0') => 'Cigarettes'; ('1') => 'Cigars'; ('2') => 'Hand-rolling tobacco'; ('3') => 'Other smoking tobacco'; ('4') => 'Chewing tobacco'; ('5') => 'Tobacco for heating'^ (stripCommas typeOfTobacco)}}"
+~~~
+which will now produce
+~~~ json
+"type": "Chewing tobacco"
+~~~
 
 
 
