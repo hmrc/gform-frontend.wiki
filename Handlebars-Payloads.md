@@ -250,7 +250,7 @@ There are many handlebars helpers that have been built into the GForms product. 
 | | | 23 | 24 |
 | plus | `{{plus 1 @index}}` | 5 | 6 |
 
-### match
+## match
 The `match` helper allows us to perform a lookup based on a value. This is most useful when we have a choice component within a form and we need to convert the value (or values) that have been selected into human meaningful values.
 
 Let take this choice component as an example:
@@ -291,7 +291,12 @@ which will now produce
 "type": "Chewing tobacco"
 ~~~
 
-### removeEmptyAndGet
+_**IMPORTANT:** If using a helper like this you **MUST** declare convert single quotes as true on the destination, otherwise the handlebars processor will fail when it tries to process the template._
+~~~ json
+"convertSingleQuotes": true
+~~~
+
+## removeEmptyAndGet
 Remove empty and get takes a minimum of 3 arguments, the default value, a zero-based index and then 1 or more values/expressions.
 ~~~ json
 "removeEmptyAndGet": "{{removeEmptyAndGet default index expr1 expr2 expr3 ...}}"
@@ -305,7 +310,7 @@ Examples:
 |`{{removeEmptyAndGet 'Default' 1 'Zero' '' 'Two'}}` | Two |
 |`{{removeEmptyAndGet 'Default' 2 'Zero' '' 'Two'}}` | Default |
 
-### elementAt
+## elementAt
 The `elementAt` helper gets an element from an array of values.
 ~~~ json
 "name": "{{elementAt arrayName @index}}"
