@@ -149,13 +149,54 @@ If you have some expressions within the GForm that you would also like to refere
 # Common handlebars constructs
 There are a number of handlebars constructs that can be employed when constructing a payload. For a full list of inbuilt constructs, please see the [handlebars documentation](https://handlebarsjs.com/guide/).
 
-Here is a run down of some of the more common constructs:
+Here is a quick overview of the most commonly used built in constructs:
 
-TODO: 
 ### if else
+This provides a simple if then else control flow structure to decide whether to render some content.
+
+Example:
+~~~ json
+{{#if agentContactName}}
+  "contactName": "{{agentContactName}}",
+{{else}}
+  "contactName": "{{fullNameFilling}}",
+{{/if}}
+~~~
+This example will print out `agentContactName` if it is defined, otherwise `fullNameFilling`.
 
 ### each
+Each provides a way to iterate over an array of elements. So for example if we have an `addToList` called `addAnotherTobacco`, we could iterate over this like:
+~~~ json
+"tobaccos": [
+  {{#each addAnotherTobacco}}
+    {
+      "typeOfTobacco": "{{match ^('0') => 'Cigarettes'; ('1') => 'Cigars'; ('2') => 'Hand-rolling tobacco'; ('3') => 'Other smoking tobacco'; ('4') => 'Chewing tobacco'; ('5') => 'Tobacco for heating'^ (stripCommas typeOfTobacco)}}",
+      "additionalTobaccoDuty": "{{additionalTobaccoDuty}}",
+    },
+  {{/each}}      
+]
+~~~
+_**Note**: see [match section](#match) below for more information on the `match`._
 
+And this would produce something similar to this:
+~~~ json
+"tobaccos": [
+  {
+    "typeOfTobacco": "Cigars",
+    "additionalTobaccoDuty": "1300"
+  },
+  {
+    "typeOfTobacco": "Other smoking tobacco",
+    "additionalTobaccoDuty": "5490"
+  },
+  {
+    "typeOfTobacco": "Tobacco for heating",
+    "additionalTobaccoDuty": "3278"
+  }
+]
+~~~
+
+For full documentation on all built in helpers please see the [reference pages](https://handlebarsjs.com/guide/builtin-helpers.html).
 
 # Handlebars helpers
 There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. This table outlines the simple helpers. The more complicated helpers each have their own section below.
