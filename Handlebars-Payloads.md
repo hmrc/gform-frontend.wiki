@@ -178,6 +178,12 @@ There are many handlebars helpers that have been built into the GForms product. 
 | |  | 7 | false |
 |equal | `{{equal fileCount 5}}` | 3 | false |
 | |  | 5 | true |
+|not| `{{not (equal fileCount 5)}}` | 3 | true |
+| |  | 5 | false |
+|and| `{{and expr1 expr2 expr3}}` | true, true, true | true |
+| |  | true, true, false | false |
+|or| `{{or expr1 expr2 expr3}}` | false, true, false | true |
+| |  | false, false, false | false |
 |yesNoNull|`{{yesNoNull refNoChoice}}` Yes/No choices| 0 | Yes |
 | | | 1 | No |
 | | | - | null |
