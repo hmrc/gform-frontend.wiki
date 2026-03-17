@@ -48,6 +48,8 @@ To post this handlebars payload, the body (handlebars template) would be posted 
 https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/register-business-for-net-payment-status-roboticDmsQueueDestination
 ~~~
 
+See all existing handlebars templates [here](https://github.com/hmrc/gform-templates/tree/main/handlebars).
+
 # Data dictionary
 The data dictionary defines what data is available to be used in the handlebars template.
 
