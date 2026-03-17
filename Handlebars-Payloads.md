@@ -186,6 +186,8 @@ There are many handlebars helpers that have been built into the GForms product. 
 |capitaliseFirst|`{{capitaliseFirst name}}`| john | John |
 |toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
 | match |  | | see match section below |
+| stripCommas | `{{stripCommas valueWithCommas}}` | uk, us, fr | uk us fr |
+| stripSpaces | `{{stripSpaces postcode}}` | NW2 3CD | NW23CD |
 
 ### match
 The `match` helper allows us to perform a lookup based on a value. This is most useful when we have a choice component within a form and we need to convert the value (or values) that have been selected into human meaningful values.
