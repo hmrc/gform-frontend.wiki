@@ -203,6 +203,7 @@ There are many handlebars helpers that have been built into the GForms product. 
 | toEtmpParamSequence | `{{toEtmpParamSequence @index}}` | 0 | 01 |
 | | | 5 | 06 |
 | | | 23 | 24 |
+| plus | `{{plus 1 @index}}` | 5 | 6 |
 
 ### match
 The `match` helper allows us to perform a lookup based on a value. This is most useful when we have a choice component within a form and we need to convert the value (or values) that have been selected into human meaningful values.
@@ -245,8 +246,18 @@ which will now produce
 "type": "Chewing tobacco"
 ~~~
 
+### removeEmptyAndGet
+Remove empty and get takes a minimum of 3 arguments, the default value, a zero-based index and then 1 or more values/expressions.
+~~~ json
+"removeEmptyAndGet": "{{removeEmptyAndGet default index expr1 expr2 expr3 ...}}"
+~~~
+This helper first removes any values from the expressions that are empty, then it will get the nth element (defined by index, which is zero-based) from the remaining non-empty values _**if it can**_. ie. if the remaining list has enough items to get the nth one from it. If it cannot get the nth item it returns the default value.
 
-
-
+Examples:
+| Expression | Result |
+|------------|--------|
+|`{{removeEmptyAndGet 'Default' 1 'Zero' 'One' 'Two'}}` | One |
+|`{{removeEmptyAndGet 'Default' 1 'Zero' '' 'Two'}}` | Two |
+|`{{removeEmptyAndGet 'Default' 2 'Zero' '' 'Two'}}` | Default |
 
 
