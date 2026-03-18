@@ -1,7 +1,3 @@
-STILL TODO:
-* destination definition validateHandlebarPayload
-* define and post schema
-
 # What are handlebars payloads?
 Handlebars payloads allow a form author to specify the shape of a data packet to be sent to a destination or API. It's effectively a transformation tool from our default GForms data shape to whatever shape any given endpoint requires. The output format of a handlebars payload in GForms can be either XML or JSON.
 
@@ -31,8 +27,8 @@ The URLs for getting and submitting handlebars payloads are (these are the QA UR
 | Verb | Description | URL |
 | --- | ----------- | ------------ |
 | GET | Gets all handlebars payloads available | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/` |
-| GET | Get specific handlebars payload | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<templateId>-<destinationId>` |
-| POST | Submit a handlebars payload | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<templateId>-<destinationId>` |
+| GET | Get specific handlebars payload | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<formTemplateId>-<destinationId>` |
+| POST | Submit a handlebars payload | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebarstemplates/<formTemplateId>-<destinationId>` |
 
 # Handlebars naming convention
 Handlebars payloads are defined by a name consisting of 2 parts, as described here
@@ -345,3 +341,17 @@ The following results can be obtained:
 |`{{elementAt premises 0}}`|Trading name 1|
 |`{{elementAt premises 2}}`|Third Premises|
 
+# Schema validation
+If you want your JSON handlebars payload to be validated by a JSON schema, then we must define one and post it in to the correct environment. Currently it is only possible to define one schema per form and we can only validate JSON.
+
+The URLs for getting and submitting handlebars schemas are (these are the QA URLs, adjust accordingly for different environments):
+| Verb | Description | URL |
+| --- | ----------- | ------------ |
+| GET | Gets all handlebars schemas available | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebars-schemas/` |
+| GET | Get specific handlebars schema | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebars-schemas/<formTemplateId>` |
+| POST | Submit a handlebars schema | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebars-schemas/<formTemplateId>` |
+
+Note that the name of the schema must match the form template id.
+
+Then to ensure the handlebars generated payload gets validated by the schema we must enable schema validation on the destination with:
+~~~ json
