@@ -355,3 +355,6 @@ Note that the name of the schema must match the form template id.
 
 Then to ensure the handlebars generated payload gets validated by the schema we must enable schema validation on the destination with:
 ~~~ json
+"validateHandlebarPayload": true
+~~~
+
