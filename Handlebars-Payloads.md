@@ -358,3 +358,25 @@ Then to ensure the handlebars generated payload gets validated by the schema we 
 "validateHandlebarPayload": true
 ~~~
 
+Here is an example of the simplest schema you can post:
+~~~ json
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "gforms3927 json schema",
+  "description": "version 1",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "object",
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "metaData",
+    "userSession",
+    "data"
+  ]
+}
+~~~
+
+This schema will be used for validating the handlebars output every time it's generated. So it will also work while testing the handlebars template using the Toolbox. This is a good method to ensure your handlebars template output meets the target data shape.
