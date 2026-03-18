@@ -370,7 +370,7 @@ Here is an example of one of the simplest schemas you can post:
   "properties": {
     "data": {
       "type": "object",
-      "additionalProperties": false
+      "additionalProperties": true
     }
   },
   "required": [
