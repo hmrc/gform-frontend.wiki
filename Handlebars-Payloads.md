@@ -353,6 +353,8 @@ The URLs for getting and submitting handlebars schemas are (these are the QA URL
 
 Note that the name of the schema must match the form template id.
 
+All handlebars JSON schemas are stored in the `jsonSchemas` directory of the `gform-templates` repo. See all existing JSON schemas [here](https://github.com/hmrc/gform-templates/tree/main/jsonSchemas).
+
 Then to ensure the handlebars generated payload gets validated by the schema we must enable schema validation on the destination with:
 ~~~ json
 "validateHandlebarPayload": true
