@@ -1,7 +1,6 @@
 STILL TODO:
 * destination definition validateHandlebarPayload
 * define and post schema
-* how to view/test handlebars
 
 # What are handlebars payloads?
 Handlebars payloads allow a form author to specify the shape of a data packet to be sent to a destination or API. It's effectively a transformation tool from our default GForms data shape to whatever shape any given endpoint requires. The output format of a handlebars payload in GForms can be either XML or JSON.
@@ -164,7 +163,7 @@ Then fill out the form and take a copy of the handlebars json model as your refe
 
 Now on the Development Tools page of the Toolbox, you should see a list titled "Destinations with handlebar payload".
 
-If you click on the name of the destination it will attempt to transform your handlebars template and show you the output. You can now stay on this page, make changes to the handlebars template, post them, then refresh that page. Rinse and repeat.
+If you click on the name of the destination it will attempt to transform your handlebars template and show you the output. You can now stay on this page, make changes to the handlebars template, post them, then refresh that page. Rinse and repeat as necessary.
 
 # Common handlebars constructs
 There are a number of handlebars constructs that can be employed when constructing a payload. For a full list of inbuilt constructs, please see the [handlebars documentation](https://handlebarsjs.com/guide/builtin-helpers.html).
