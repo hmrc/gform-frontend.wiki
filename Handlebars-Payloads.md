@@ -211,49 +211,51 @@ And this would produce something similar to this:
 There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. This table outlines the simple helpers. The more complicated helpers each have their own section below.
 | Helper | Syntax | Value(s) | Output |
 |--------|--------|--------|--------|
-|toEtmpDate| `{{toEtmpDate dateStarted}}` | 23/7/2023 | 20230723 |
-|toDesDate| `{{toDesDate dateStarted}}` | 23/7/2023 | 2023-07-23 |
-|toISO8601Date| `{{toISO8601Date dateStarted}}` | 23/7/2023 | 2023-07-23 |
-|toISO8601DateTime| `{{toISO8601DateTime dateStarted}}` | 23/7/2023 | 2023-07-23T00:00:00 |
-|either| `{{either maybeValue1 maybeValue2 0}}` (up to 20 values) | -, 200, 0 | 200 |
-| | | -, -, 0 | 0 |
-| | | 300, 100, 0 | 300 |
-|desCurrentDate| `{{desCurrentDate}}` | - | 2026-03-16 |
-|currentDate | `{{currentDate}}` | - | 20260316 |
-|currentTimestamp | `{{currentTimestamp}}` | - | 2026-03-16T15:14:58.850Z |
-|currentMonth | `{{currentMonth}}` | - | 3 |
-|greaterThan | `{{greaterThan fileCount 5}}` | 3 | false |
-| |  | 7 | true |
-|lessThan | `{{lessThan fileCount 5}}` | 3 | true |
-| |  | 7 | false |
-|equal | `{{equal fileCount 5}}` | 3 | false |
-| |  | 5 | true |
-|not| `{{not (equal fileCount 5)}}` | 3 | true |
-| |  | 5 | false |
 |and| `{{and expr1 expr2 expr3}}` | true, true, true | true |
 | |  | true, true, false | false |
-|or| `{{or expr1 expr2 expr3}}` | false, true, false | true |
-| |  | false, false, false | false |
-| isNull | `{{isNull referenceNumber}}` | 1234 | false |
-| | | - | true |
-| isNotNull | `{{isNotNull referenceNumber}}` | 1234 | true |
-| | | - | false |
-|yesNoNull|`{{yesNoNull refNoChoice}}` Yes/No choices| 0 | Yes |
-| | | 1 | No |
-| | | - | null |
+| base64Encode | `{{base64Encode name}}` | John Doe | Sm9obiBEb2U= |
 |booleanToYesNo|`{{booleanToYesNo (greaterThan fileTest 5)}}` | 3 | No |
 | | | 7 | Yes |
 |capitaliseFirst|`{{capitaliseFirst name}}`| john | John |
-|toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
-| match |  | | see [match section](#match) below |
+|currentDate | `{{currentDate}}` | - | 20260316 |
+|currentMonth | `{{currentMonth}}` | - | 3 |
+|currentTimestamp | `{{currentTimestamp}}` | - | 2026-03-16T15:14:58.850Z |
+|desCurrentDate| `{{desCurrentDate}}` | - | 2026-03-16 |
+|either| `{{either maybeValue1 maybeValue2 0}}` (up to 20 values) | -, 200, 0 | 200 |
+| | | -, -, 0 | 0 |
+| | | 300, 100, 0 | 300 |
+| elementAt | | | see [elementAt section](#elementat) below |
+|equal | `{{equal fileCount 5}}` | 3 | false |
+| |  | 5 | true |
+|greaterThan | `{{greaterThan fileCount 5}}` | 3 | false |
+| |  | 7 | true |
+|isNotNull | `{{isNotNull referenceNumber}}` | 1234 | true |
+| | | - | false |
+|isNull | `{{isNull referenceNumber}}` | 1234 | false |
+| | | - | true |
+|lessThan | `{{lessThan fileCount 5}}` | 3 | true |
+| |  | 7 | false |
+|match |  | | see [match section](#match) below |
+|not| `{{not (equal fileCount 5)}}` | 3 | true |
+| |  | 5 | false |
+|or| `{{or expr1 expr2 expr3}}` | false, true, false | true |
+| |  | false, false, false | false |
+| plus | `{{plus 1 @index}}` | 5 | 6 |
+| removeEmptyAndGet | | | see [removeEmptyAndGet section](#removeemptyandget) below |
 | stripCommas | `{{stripCommas valueWithCommas}}` | uk, us, fr | uk us fr |
 | stripSpaces | `{{stripSpaces postcode}}` | NW2 3CD | NW23CD |
-| base64Encode | `{{base64Encode name}}` | John Doe | Sm9obiBEb2U= |
-| toEtmpTelephoneNumber | `{{toEtmpTelephoneNumber userPhone}}` | +44 121 737 3737 | 0044 121 737 3737 |
-| toEtmpParamSequence | `{{toEtmpParamSequence @index}}` | 0 | 01 |
+|toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
+|toDesDate| `{{toDesDate dateStarted}}` | 23/7/2023 | 2023-07-23 |
+|toEtmpDate| `{{toEtmpDate dateStarted}}` | 23/7/2023 | 20230723 |
+|toEtmpParamSequence | `{{toEtmpParamSequence @index}}` | 0 | 01 |
 | | | 5 | 06 |
 | | | 23 | 24 |
-| plus | `{{plus 1 @index}}` | 5 | 6 |
+|toEtmpTelephoneNumber | `{{toEtmpTelephoneNumber userPhone}}` | +44 121 737 3737 | 0044 121 737 3737 |
+|toISO8601Date| `{{toISO8601Date dateStarted}}` | 23/7/2023 | 2023-07-23 |
+|toISO8601DateTime| `{{toISO8601DateTime dateStarted}}` | 23/7/2023 | 2023-07-23T00:00:00 |
+|yesNoNull|`{{yesNoNull refNoChoice}}` Yes/No choices| 0 | Yes |
+| | | 1 | No |
+| | | - | null |
 
 ## match
 The `match` helper allows us to perform a lookup based on a value. This is most useful when we have a choice component within a form and we need to convert the value (or values) that have been selected into human meaningful values.
