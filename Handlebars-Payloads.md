@@ -358,7 +358,7 @@ Then to ensure the handlebars generated payload gets validated by the schema we 
 "validateHandlebarPayload": true
 ~~~
 
-Here is an example of the simplest schema you can post:
+Here is an example of one of the simplest schemas you can post:
 ~~~ json
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
