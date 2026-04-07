@@ -44,6 +44,8 @@
 | link.{pageId} | Allows for a link or choice to redirect the user to a page earlier in the form. The property **id** must be added to the section or page where the link is going to direct the user to | "redirectUrl": "${link.bankDetails}" |
 | link.printAcknowledgementPdf | Allows for a link to open the PDF of a user's answers in the form after it has been submitted. Should only be used on acknowledgement page. | \[Print or save a PDF copy of your form](${link.printAcknowledgementPdf}) |
 | link.printSummaryPdf | Allows for a link to open the PDF of a user's answers in the form prior to submitting the form. Should only be used on CYA/summary page. | \[Print or save a PDF copy of your form](${link.printSummaryPdf }) |
+| link.printSectionPdf | Allows for a link to download the PDF of a given print section's configured answers. | \[Download and print your form](${link.printSectionPdf }) |
+| link.summaryPage | Allows for a link for the user to return to the summary page and change their answers. This is for usage with a print section. | \[Change your answers](${link.summaryPage }) |
 | link.signOut | Allows for a link to be created for a user to be signed out of the form. Useful where a user may not be eligible for the form and to give an option for them to sign out. | [SIgn out](${link.signOut }) |
 | link.'{url}' | Allows for a user to be redirected to a different URL. Useful if a user accesses a form that must be accessed from a digital service | You must access this form from the \[Economic Crime Levy service](${link.'https://<area>www.gov.uk/guidance/manage-economic-crime-levy'}) |
 ***
