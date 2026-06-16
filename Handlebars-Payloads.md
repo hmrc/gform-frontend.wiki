@@ -215,7 +215,7 @@ And this would produce something similar to this:
 There are many handlebars helpers that have been built into the GForms product. These provide further functionality specifically for GForms than what we can get out of the box. This table outlines the simple helpers. The more complicated helpers each have their own section below.
 | Helper | Syntax | Value(s) | Output |
 |--------|--------|--------|--------|
-|and| `{{and expr1 expr2 expr3}}` | true, true, true | true |
+|and| `{{and expr1 expr2 expr3}}` | true, true, true | "true" |
 | |  | true, true, false | false |
 | base64Encode | `{{base64Encode name}}` | John Doe | Sm9obiBEb2U= |
 |booleanToYesNo|`{{booleanToYesNo (greaterThan fileTest 5)}}` | 3 | No |
@@ -229,25 +229,28 @@ There are many handlebars helpers that have been built into the GForms product. 
 | | | -, -, 0 | 0 |
 | | | 300, 100, 0 | 300 |
 | elementAt | | | see [elementAt section](#elementat) below |
-|equal | `{{equal fileCount 5}}` | 3 | false |
-| |  | 5 | true |
-|greaterThan | `{{greaterThan fileCount 5}}` | 3 | false |
-| |  | 7 | true |
-|isNotNull | `{{isNotNull referenceNumber}}` | 1234 | true |
-| | | - | false |
-|isNull | `{{isNull referenceNumber}}` | 1234 | false |
-| | | - | true |
-|lessThan | `{{lessThan fileCount 5}}` | 3 | true |
-| |  | 7 | false |
+|equal | `{{equal fileCount 5}}` | 3 | "false" |
+| |  | 5 | "true" |
+|greaterThan | `{{greaterThan fileCount 5}}` | 3 | "false" |
+| |  | 7 | "true" |
+|isNotNull | `{{isNotNull referenceNumber}}` | 1234 | "true" |
+| | | - | "false" |
+|isNull | `{{isNull referenceNumber}}` | 1234 | "false" |
+| | | - | "true" |
+|lessThan | `{{lessThan fileCount 5}}` | 3 | "true" |
+| |  | 7 | "false" |
 |match |  | | see [match section](#match) below |
-|not| `{{not (equal fileCount 5)}}` | 3 | true |
-| |  | 5 | false |
-|or| `{{or expr1 expr2 expr3}}` | false, true, false | true |
-| |  | false, false, false | false |
+|not| `{{not (equal fileCount 5)}}` | 3 | "true" |
+| |  | 5 | "false" |
+|or| `{{or expr1 expr2 expr3}}` | false, true, false | "true" |
+| |  | false, false, false | "false" |
 | plus | `{{plus 1 @index}}` | 5 | 6 |
 | removeEmptyAndGet | | | see [removeEmptyAndGet section](#removeemptyandget) below |
+| strEqual | `{{strEqual VATConfirm 'yes'}}` | "no", "yes" | false |
+| | | "yes", "yes" | true |
 | stripCommas | `{{stripCommas valueWithCommas}}` | uk, us, fr | uk us fr |
 | stripSpaces | `{{stripSpaces postcode}}` | NW2 3CD | NW23CD |
+| toBoolean | | | see [toBoolean section](#toboolean) below |
 |toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
 |toDesDate| `{{toDesDate dateStarted}}` | 23/7/2023 | 2023-07-23 |
 |toEtmpDate| `{{toEtmpDate dateStarted}}` | 23/7/2023 | 20230723 |
@@ -340,6 +343,27 @@ The following results can be obtained:
 |----------|------|
 |`{{elementAt premises 0}}`|Trading name 1|
 |`{{elementAt premises 2}}`|Third Premises|
+
+## toBoolean
+We have a number of what look like boolean operators within our handlebars helpers. However, these only return a string representing a boolean. Therefore we can not use the result of these in an actual boolean expression, such as an `if`.
+
+For example, the following handlebars template will ALWAYS be true and result in "There are more than 5 files", because "false" is truthy, and "true" is also truthy (truthy means it has a value other than 0, empty string or null)...
+~~~ json
+{{#if (greaterThan fileCount 5)}}
+  "There are more than 5 files"
+{{else}}
+  "There are not enough files"
+{{/if}}
+~~~
+
+So the only way to get the above expression to work correctly is to convert the string outputs to actual booleans.
+~~~ json
+{{#if (toBoolean (greaterThan fileCount 5))}}
+  "There are more than 5 files"
+{{else}}
+  "There are not enough files"
+{{/if}}
+~~~
 
 # Schema validation
 If you want your JSON handlebars payload to be validated by a JSON schema, then we must define one and post it in to the correct environment. Currently it is only possible to define one schema per form and we can only validate JSON.
