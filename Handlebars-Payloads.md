@@ -216,7 +216,7 @@ There are many handlebars helpers that have been built into the GForms product. 
 | Helper | Syntax | Value(s) | Output |
 |--------|--------|--------|--------|
 |and| `{{and expr1 expr2 expr3}}` | true, true, true | "true" |
-| |  | true, true, false | false |
+| |  | true, true, false | "false" |
 | base64Encode | `{{base64Encode name}}` | John Doe | Sm9obiBEb2U= |
 |booleanToYesNo|`{{booleanToYesNo (greaterThan fileTest 5)}}` | 3 | No |
 | | | 7 | Yes |
