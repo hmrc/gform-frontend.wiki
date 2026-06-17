@@ -139,7 +139,7 @@ In this example the `#` sign in front of `{{#itmpAddressUk.street2}}` means only
 </address>
 ~~~
 
-If you have some expressions within the GForm that you would also like to reference from the handlebars template, then you must declare these in the expressionsOutput array on the GForm definition. The following example will make the expressions `customerIdExp` & `postalCode` available to be used from handlebars templates. In this example `caseflowId` will not be available for use.
+If you have some expressions within the GForm that you would also like to reference from the handlebars template, then you must declare these in the `expressionsOutput` array on the GForm definition. The following example will make the expressions `customerIdExp` & `postalCode` available to be used from handlebars templates. In this example `caseflowId` will not be available for use.
 ~~~ json
   "expressions": {
     "customerIdExp": "if auth.sautr != '' then auth.sautr else if auth.payenino != '' then auth.payenino else name",
