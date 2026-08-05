@@ -340,7 +340,7 @@ Simple examples:
 |------------|--------|
 |`{{#truncate 6}}1234567890{{/truncate}}` | 123456 |
 |`{{#truncate 100}}1234567890{{/truncate}}` | 1234567890 |
-|`"{{#truncate 10}}{{#each addedProductionPremises}}{{premisePlanFile}},{{/each}}{{/truncate}}"` | "1_premiseP", |
+|`"{{#truncate 14}}{{#each listOfItems}}{{listItem}},{{/each}}{{/truncate}}"` | "item1,item2,it", |
 
 ## elementAt
 The `elementAt` helper gets an element from an array of values.
