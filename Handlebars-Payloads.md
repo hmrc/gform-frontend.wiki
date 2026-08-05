@@ -250,6 +250,7 @@ There are many handlebars helpers that have been built into the GForms product. 
 | | | "yes", "yes" | true |
 | stripCommas | `{{stripCommas valueWithCommas}}` | uk, us, fr | uk us fr |
 | stripSpaces | `{{stripSpaces postcode}}` | NW2 3CD | NW23CD |
+| truncate (block helper)| | | see [truncate section](#truncate) below |
 | toBoolean | | | see [toBoolean section](#toboolean) below |
 |toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
 |toDesDate| `{{toDesDate dateStarted}}` | 23/7/2023 | 2023-07-23 |
@@ -324,6 +325,21 @@ Examples:
 |`{{removeEmptyAndGet 'Default' 1 'Zero' 'One' 'Two'}}` | One |
 |`{{removeEmptyAndGet 'Default' 1 'Zero' '' 'Two'}}` | Two |
 |`{{removeEmptyAndGet 'Default' 2 'Zero' '' 'Two'}}` | Default |
+
+## truncate
+This is a block helper that will truncate any text, or resulting text from further handlebars templates to the specified number of characters. It takes 1 parameter.
+
+Because it is a block helper it must have both opening and closing handlebars tags:
+~~~
+{{#truncate 1000}}...any other content...{{/truncate}}
+~~~
+
+Simple examples:
+| Expression | Result |
+|------------|--------|
+|`{{#truncate 6}}1234567890{{/truncate}}` | 123456 |
+|`{{#truncate 100}}1234567890{{/truncate}}` | 1234567890 |
+|`"{{#truncate 10}}{{#each addedProductionPremises}}{{premisePlanFile}},{{/each}}{{/truncate}}` | "1_premiseP", |
 
 ## elementAt
 The `elementAt` helper gets an element from an array of values.
