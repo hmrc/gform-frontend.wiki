@@ -250,7 +250,6 @@ There are many handlebars helpers that have been built into the GForms product. 
 | | | "yes", "yes" | true |
 | stripCommas | `{{stripCommas valueWithCommas}}` | uk, us, fr | uk us fr |
 | stripSpaces | `{{stripSpaces postcode}}` | NW2 3CD | NW23CD |
-| truncate (block helper)| | | see [truncate section](#truncate) below |
 | toBoolean | | | see [toBoolean section](#toboolean) below |
 |toDesAddressWithoutPostcode|`{{toDesAddressWithoutPostcode itmpAddressUk}}` | see above | "addressLine1":"1 Oxford Road","addressLine2":"Town Centre","addressLine3":"London","addressLine4":"London England" |
 |toDesDate| `{{toDesDate dateStarted}}` | 23/7/2023 | 2023-07-23 |
@@ -259,8 +258,10 @@ There are many handlebars helpers that have been built into the GForms product. 
 | | | 5 | 06 |
 | | | 23 | 24 |
 |toEtmpTelephoneNumber | `{{toEtmpTelephoneNumber userPhone}}` | +44 121 737 3737 | 0044 121 737 3737 |
+|toRcmAddressWithoutPostcode |`{{toRcmAddressWithoutPostcode itmpAddressUk}}` | see above | "AddressLine1":"1 Oxford Road","AddressLine2":"Town Centre","AddressLine3":"London","AddressLine4":"London England" |
 |toISO8601Date| `{{toISO8601Date dateStarted}}` | 23/7/2023 | 2023-07-23 |
 |toISO8601DateTime| `{{toISO8601DateTime dateStarted}}` | 23/7/2023 | 2023-07-23T00:00:00 |
+|truncate (block helper)| | | see [truncate section](#truncate) below |
 |yesNoNull|`{{yesNoNull refNoChoice}}` Yes/No choices| 0 | Yes |
 | | | 1 | No |
 | | | - | null |
