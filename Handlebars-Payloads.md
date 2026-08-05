@@ -328,7 +328,7 @@ Examples:
 |`{{removeEmptyAndGet 'Default' 2 'Zero' '' 'Two'}}` | Default |
 
 ## truncate
-This is a block helper that will truncate any text, or resulting text from further handlebars templates to the specified number of characters. It takes 1 parameter.
+This is a block helper that will truncate any text, or resulting text from further handlebars expressions to the specified number of characters. It takes 1 parameter.
 
 Because it is a block helper it must have both opening and closing handlebars tags:
 ~~~
