@@ -331,7 +331,7 @@ This is a block helper that will truncate any text, or resulting text from furth
 
 Because it is a block helper it must have both opening and closing handlebars tags:
 ~~~
-{{#truncate 1000}}...any other content...{{/truncate}}
+{{#truncate 1000}} ...any other content... {{/truncate}}
 ~~~
 
 Simple examples:
@@ -339,7 +339,7 @@ Simple examples:
 |------------|--------|
 |`{{#truncate 6}}1234567890{{/truncate}}` | 123456 |
 |`{{#truncate 100}}1234567890{{/truncate}}` | 1234567890 |
-|`"{{#truncate 10}}{{#each addedProductionPremises}}{{premisePlanFile}},{{/each}}{{/truncate}}` | "1_premiseP", |
+|`"{{#truncate 10}}{{#each addedProductionPremises}}{{premisePlanFile}},{{/each}}{{/truncate}}"` | "1_premiseP", |
 
 ## elementAt
 The `elementAt` helper gets an element from an array of values.
