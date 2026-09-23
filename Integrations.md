@@ -160,21 +160,20 @@ Example:
 }
 ~~~
 ### PEGA Caseflow
-This is similar to DMS destination, but the routing must be set to `PegaCaseflow`. There must also exist expressions for `caseId` and `postalCode`, as these attributes are required in the additional metadata for caseflow ingestion.
+This is similar to DMS destination, but the routing must be set to `Caseflow`. There must also exist an expression for `caseId`, as this attribute is required in the additional metadata for caseflow ingestion.
 
 Example:
 ~~~ json
 {
   "id": "pegaDestinationId",
   "type": "hmrcDms",
-  "routing": "PegaCaseflow",
+  "routing": "Caseflow",
   "failOnError": true,
   "convertSingleQuotes": true,
   "dmsFormId": "PEGA123",
   "customerId": "${customerIdExp}",
   "classificationType": "TEST Queue",
   "businessArea": "TEST Bus Area",
-  "caseId": "${caseflowId}",
-  "postalCode": "${postalCode}"
+  "caseId": "${caseflowId}"
 }
 ~~~
