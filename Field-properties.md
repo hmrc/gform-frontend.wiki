@@ -531,6 +531,15 @@ The following format can be added to a text input to capture a whole positive nu
   "format": "positiveWholeNumber"
 }
 ~~~
+The following format can be added to a text input to capture a year. 4 numerals, no decimals.
+~~~ json
+{
+  "id": "amount",
+  "type": "text",
+  "format": "year",
+  "prefix": "6 April "
+}
+~~~
 ### PAYE Reference
 The payeReference format can be used to capture a PAYE reference (tax district and PAYE number).
 ~~~ json
