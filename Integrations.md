@@ -175,5 +175,6 @@ Example:
   "classificationType": "TEST Queue",
   "businessArea": "TEST Bus Area",
   "caseId": "${caseflowId}"
+  "submissionPrefix": "Prefix-", 
 }
 ~~~
