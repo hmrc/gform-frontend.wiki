@@ -83,12 +83,12 @@ The following properties are required for a page level validator
 | fieldIds | Array | n/a | The Ids of the fields to highlight when the validation fails
 | errorMessage | Text or expression or mixture of both | n/a | The message to be displayed on the section or page |
 
-### Validation Conditions
-* Each page validator must reference at least two fieldIds which are distinct adjacent input fields on
-* the same page. 
+### Validator Rules
+* Each page validator must reference at least two fieldIds which are distinct adjacent input fields on the same page. 
 * A fieldId can only belong to one validator on that page
 * Duplicate groups (regardless of `fieldIds` order) and partially overlapping groups are rejected.
 * Validation reports the first error, identifying the offending field ID or the
-* validator's 1-based position in that page's `validators` array. 
-* Errors message distinguish unknown fields, ineligible input fields, duplicate or shared field IDs, too few
-* fields, and non-adjacent fields.
+* Errors message distinguish unknown fields, ineligible input fields, duplicate or shared field IDs, too few fields, and non-adjacent fields.
+* Field/Component errors take precedence across the page which means page validators are only evaluated once all component checks pass. 
+* A failed page validator check blocks progression and displays one summary link, one message and one red-line wrapper around it's member fields. 
+* Pages without validators retain their existing behaviour.
