@@ -80,16 +80,15 @@ The following properties are required for a page level validator
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
 | validIf | Expression | n/a | An expression that will conditionally show the error |
-| fieldIds | Array | n/a | The Ids of the fields to highlight when there the validation fails
-window or tab |
+| fieldIds | Array | n/a | The Ids of the fields to highlight when the validation fails
 | errorMessage | Text or expression or mixture of both | n/a | The message to be displayed on the section or page |
 
-## Validation Conditions
-Each page validator must reference at least two fieldIds which are distinct adjacent input fields on
-the same page. 
-A fieldId can only belong to one validator on that page
-Duplicate groups (regardless of `fieldIds` order) and partially overlapping groups are rejected.
-Validation reports the first error, identifying the offending field ID or the
-validator's 1-based position in that page's `validators` array. 
-Errors message distinguish unknown fields, ineligible input fields, duplicate or shared field IDs, too few
-fields, and non-adjacent fields.
+### Validation Conditions
+* Each page validator must reference at least two fieldIds which are distinct adjacent input fields on
+* the same page. 
+* A fieldId can only belong to one validator on that page
+* Duplicate groups (regardless of `fieldIds` order) and partially overlapping groups are rejected.
+* Validation reports the first error, identifying the offending field ID or the
+* validator's 1-based position in that page's `validators` array. 
+* Errors message distinguish unknown fields, ineligible input fields, duplicate or shared field IDs, too few
+* fields, and non-adjacent fields.
