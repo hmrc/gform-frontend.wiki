@@ -31,3 +31,65 @@ The following properties can also be used on a section or page in a form
 | continueLabel | Expression or Text | Save and continue | Use this to change the default text on the green continue button |
 | hideSaveAndComeBackButton | Boolean | false | Set this to true to hide the grey save and come back button |
 | removeItemIf | Expression | n/a | This can be used on pages (in add to list) only. If the expression evaluates to true when the user clicks continue then the add to list item will be removed. |
+
+### Page level validators
+
+Page level validators can be added to a section/page with the following JSON
+~~~ json
+{
+      "title": {
+        "en": "Check shared validation",
+        "cy": "Gwirio dilysiad"
+      },
+      "fields": [
+        {
+          "id": "first",
+          "type": "text",
+          "label": {
+            "en": "Reference",
+            "cy": "Cyfeirnod"
+          },
+          "format": "text"
+        },
+        {
+          "id": "second",
+          "type": "text",
+          "label": {
+            "en": "Confirm reference",
+            "cy": "Cadarnhau cyfeirnod"
+          },
+          "format": "text"
+        }
+      ],
+      "validators": [
+        {
+          "validIf": "${first = second}",
+          "fieldIds": [
+            "first",
+            "second"
+          ],
+          "errorMessage": {
+            "en": "first and second must match",
+            "cy": "Rhaid cyfateb"
+          }
+        }
+      ]
+    }
+~~~
+The following properties are required for a page level validator
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| validIf | Expression | n/a | An expression that will conditionally show the error |
+| fieldIds | Array | n/a | The Ids of the fields to highlight when there the validation fails
+window or tab |
+| errorMessage | Text or expression or mixture of both | n/a | The message to be displayed on the section or page |
+
+## Validation Conditions
+Each page validator must reference at least two fieldIds which are distinct adjacent input fields on
+the same page. 
+A fieldId can only belong to one validator on that page
+Duplicate groups (regardless of `fieldIds` order) and partially overlapping groups are rejected.
+Validation reports the first error, identifying the offending field ID or the
+validator's 1-based position in that page's `validators` array. 
+Errors message distinguish unknown fields, ineligible input fields, duplicate or shared field IDs, too few
+fields, and non-adjacent fields.
