@@ -14,11 +14,27 @@ The following can be used as the acknowledgement section for a form. Further inf
 }
 ~~~
 The following properties are available on the acknowledgement section
-| Property | Values | Default | Description |
-| ----------- | ----------- | ----------- | ----------- |
-| title | Text | Will display based on formCategory | Can be defined to override the default text on the form submitted green banner |
-| showReference | Boolean | True | Set to False to stop the submission reference being displayed on the form submitted green banner  |
-| pdf | Object | n/a | Use this to define a header and footer to appear in the PDF that the user can download and is sent to DMS |
+| Property      | Values  | Default                            | Description                                                                                               |
+|---------------|---------|------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| title         | Text    | Will display based on formCategory | Can be defined to override the default text on the form submitted green banner                            |
+| showReference | Boolean | True                               | Set to False to stop the submission reference being displayed on the form submitted green banner          |
+| pdf           | Object  | n/a                                | Use this to define a header and footer to appear in the PDF that the user can download and is sent to DMS |
+
+### Show user answers with a HTML version that a user can save as PDF
+
+Include `${link.printAcknowledgementHtml}` on the acknowledgement section to open the users answers in html rather than a PDF.
+
+Full example:
+
+~~~ json
+{
+  "id": "htmlAnswers",
+  "type": "info",
+  "label": "",
+  "infoText": "[Print this page (opens in new tab)](${link.printAcknowledgementHtml})",
+  "infoType": "noformat"
+}
+~~~
 
 ***
 
@@ -114,7 +130,7 @@ The following properties are available on the declaration section.
 ***
 
 ## Destination section
-The following destinations can be added to a form as required. Multiple destinations can be defined for a form but only 1 destination that changes the status of the form can be used (DMS & Information Archive both change the status of the form to 'Submitted'). 
+The following destinations can be added to a form as required. Multiple destinations can be defined for a form but only 1 destination that changes the status of the form can be used (DMS & Information Archive both change the status of the form to 'Submitted').
 
 ### Status change
 This destination is useful for testing forms and when the form is not being sent to DMS or Info Archive.
@@ -357,13 +373,14 @@ The following property can be added to an add to list component to render a chec
 ~~~
 
 The following properties are also available for the summarySection
-| Property | Values | Default | Description |
-| ----------- | ----------- | ----------- | ----------- |
-| continueLabel | Text or expression or mixture of both | Save and continue | Alter the text that is displayed on the green continue button |
-| displayWidth | Text | m | Use this to change the default page width (m) to 3/4 width (l) or full width (xl) |
-| fields | Array | n/a | Add info fields and table / miniSummaryList components to the summary page |
-| hideDefaultRows | Boolean | false | Set to true to hide kay value pairings of the form data and build a bespoke summary list using miniSummaryList component |
-| pdf | Object | n/a | Use this to add a header and/or footer to the summary pdf that the user can download |
+| Property               | Values                                | Default           | Description                                                                                                              |
+|------------------------|---------------------------------------|-------------------|--------------------------------------------------------------------------------------------------------------------------|
+| continueLabel          | Text or expression or mixture of both | Save and continue | Alter the text that is displayed on the green continue button                                                            |
+| displayWidth           | Text                                  | m                 | Use this to change the default page width (m) to 3/4 width (l) or full width (xl)                                        |
+| fields                 | Array                                 | n/a               | Add info fields and table / miniSummaryList components to the summary page                                               |
+| hideDefaultRows        | Boolean                               | false             | Set to true to hide kay value pairings of the form data and build a bespoke summary list using miniSummaryList component |
+| pdf                    | Object                                | n/a               | Use this to add a header and/or footer to the summary pdf that the user can download                                     |
+| includePrintPageButton | Boolean                               | false             | Shows "Print this page" button                                                                                           |
 
 ***
 
