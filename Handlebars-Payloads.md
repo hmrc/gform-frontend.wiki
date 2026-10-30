@@ -383,23 +383,55 @@ So the only way to get the above expression to work correctly is to convert the 
 ~~~
 
 # Schema validation
-If you want your JSON handlebars payload to be validated by a JSON schema, then we must define one and post it in to the correct environment. Currently it is only possible to define one schema per form and we can only validate JSON.
+JSON Handlebars payloads can be validated against a JSON schema uploaded to the same environment. A form can use different schemas for different destinations, or share a schema between destinations.
 
-The URLs for getting and submitting handlebars schemas are (these are the QA URLs, adjust accordingly for different environments):
+Schema validation is supported for `handlebarsHttpApi`, `asyncHandlebarsHttpApi` and `hmrcIlluminate` destinations. Only JSON payloads can be validated. This feature does not add schema validation to `hmrcDms` destinations.
+
+The URLs for getting and submitting schemas are shown below. These are QA URLs; adjust them for other environments.
+
 | Verb | Description | URL |
 | --- | ----------- | ------------ |
-| GET | Gets all handlebars schemas available | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebars-schemas/` |
-| GET | Get specific handlebars schema | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebars-schemas/<formTemplateId>` |
-| POST | Submit a handlebars schema | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebars-schemas/<formTemplateId>` |
+| GET | Get all schemas | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebars-schemas/` |
+| GET | Get a specific schema | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebars-schemas/<schemaName>` |
+| POST | Submit a schema | `https://www.qa.tax.service.gov.uk/submissions/test-only/proxy-to-gform/gform/handlebars-schemas/<schemaName>` |
 
-Note that the name of the schema must match the form template id.
+All Handlebars JSON schemas are stored in the `jsonSchemas` directory of the `gform-templates` repo. See all existing JSON schemas [here](https://github.com/hmrc/gform-templates/tree/main/jsonSchemas).
 
-All handlebars JSON schemas are stored in the `jsonSchemas` directory of the `gform-templates` repo. See all existing JSON schemas [here](https://github.com/hmrc/gform-templates/tree/main/jsonSchemas).
+## Using the default schema
 
-Then to ensure the handlebars generated payload gets validated by the schema we must enable schema validation on the destination with:
+Set `validateHandlebarPayload` to `true` on the destination to enable validation. You do not need to specify `jsonSchemaName`: if omitted, empty or whitespace-only, it defaults to the form template ID.
+
+For example, if the form template ID is `register-business`, this configuration uses the schema uploaded as `register-business`:
+
 ~~~ json
 "validateHandlebarPayload": true
 ~~~
+
+An empty schema name uses the same default:
+
+~~~ json
+"validateHandlebarPayload": true,
+"jsonSchemaName": ""
+~~~
+
+## Selecting a different schema
+
+To use a schema with a different name, set `jsonSchemaName` on the destination:
+
+~~~ json
+"validateHandlebarPayload": true,
+"jsonSchemaName": "registration-api-schema"
+~~~
+
+This configuration uses the schema uploaded as `registration-api-schema`. Each destination can use the default schema or select a different one.
+
+The selected schema must already exist in the environment before the form template is uploaded. Defaulting the schema name does not create a schema automatically.
+
+Validation requires a non-empty Handlebars payload. API destinations must use `payloadType: "json"`, which is their default payload type. An `hmrcIlluminate` destination must also set `handlebarPayload: true`.
+
+The Handlebars payload naming convention remains `<formTemplateId>-<destinationId>`. The `jsonSchemaName` property selects the schema, not the Handlebars template.
+
+## Example schema
 
 Here is an example of one of the simplest schemas you can post:
 ~~~ json
