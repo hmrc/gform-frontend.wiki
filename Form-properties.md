@@ -229,12 +229,44 @@ This destination is used when a form is to be sent to an API. This can be used w
 ]
 ~~~
 
-The following properties are available for the Information Archive destination.
+The following properties are available for API destinations.
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
 | convertSingleQuotes | Boolean | False | Set this when form is using handlebars and single quotes need to be converted to double quotes |
-| failOnError | Boolean | False | Set this to stop processing further destinations when the destination fails with an error |
-| includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the file to the API |
+| failOnError | Boolean | True | Set this to stop processing further destinations when the destination fails with an error |
+| includeIf | Expression (including handlebars) | True | Can be set to an expression that will conditionally send the payload to the API |
+| credential | Text | Not set | Selects a named credential from the selected profile's configured authorization-token-map. The name must exist in that profile. |
+| http-headers | Object containing header names and expressions | Empty object | Adds request headers whose values are evaluated from form expressions. |
+| validateHandlebarPayload | Boolean | False | Set to true to validate the generated JSON payload against an uploaded JSON schema. |
+| jsonSchemaName | Text | Form template ID | Selects the uploaded schema to use when validateHandlebarPayload is true. |
+
+#### Credentials and request headers
+
+For example, the following properties can be added to an API destination:
+
+~~~ json
+"credential": "createCase",
+"http-headers": {
+  "x-originator": "${'gForm'}",
+  "x-submission-reference": "${form.submissionReference}"
+}
+~~~
+
+The selected profile must be configured by engineering, including any named credentials. Do not put authentication tokens in form templates.
+
+Destination profiles also support `authorization-scheme`, which controls the prefix used before the configured authorization token. It defaults to `Bearer` when omitted or blank. This is a service configuration option, not a form-template property.
+
+These capabilities support integrations such as HIP to Pega Create Case. This is separate from the Caseflow routing described on the Integrations page.
+
+#### Asynchronous API destinations
+
+Use `"type": "asyncHandlebarsHttpApi"` to queue an API request for background processing instead of making the request synchronously during submission.
+
+Both `handlebarsHttpApi` and `asyncHandlebarsHttpApi` support the credential, request-header and schema-validation properties above.
+
+Successfully queueing an asynchronous request does not mean that the downstream system has completed processing it.
+
+For schema upload instructions and naming conventions, see [Schema validation](https://github.com/hmrc/gform-frontend/wiki/Handlebars-Payloads#schema-validation).
 
 ***
 
