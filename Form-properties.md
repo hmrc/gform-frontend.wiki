@@ -130,7 +130,17 @@ The following properties are available on the declaration section.
 ***
 
 ## Destination section
-The following destinations can be added to a form as required. Multiple destinations can be defined for a form but only 1 destination that changes the status of the form can be used (DMS & Information Archive both change the status of the form to 'Submitted').
+A form can define multiple destinations. Each destination can use `includeIf` to control whether it runs for a particular submission.
+
+At least one destination that counts towards a successful submission must fire. Destinations of type `log` and `nrsOrchestrator` do not count on their own.
+
+If every qualifying destination is skipped by its `includeIf`, the submission fails. The form is not marked Submitted and the submission confirmation email is not sent. Deferred work items created during the failed submission attempt are cleaned up.
+
+Templates containing only `log` and/or `nrsOrchestrator` destinations are rejected when uploaded. A `stateTransition` destination can still be used for testing forms without sending data to an external system.
+
+When using conditional routing, ensure that every valid combination of user answers enables at least one intended submission destination.
+
+For multiple DMS destinations and their `submissionPrefix` requirements, see [Multiple DMS destinations](https://github.com/hmrc/gform-frontend/wiki/Integrations#multiple-dms-destinations).
 
 ### Status change
 This destination is useful for testing forms and when the form is not being sent to DMS or Info Archive.
