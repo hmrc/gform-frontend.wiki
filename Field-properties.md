@@ -202,11 +202,46 @@ In addition to the above properties for a choice component, the following proper
 | ----------- | ----------- | ----------- | ----------- |
 | helpText| Text or expression or mixture of both | n/a | Add help text for the user. For a lot of formats (e.g UTRs and NINOs) there is standard help text and this property does not need to be provided unless you want to override the standard help text. |
 | hideChoicesSelected | Boolean | false | Add this to a choice in add to list so that a choice can only be selected once and is no longer available when adding the next item in the list |
+| whenOnlyOneChoiceRemains | Info component object | Not set | With hideChoicesSelected set to true, displays an info component instead of the choice input when exactly one option remains. The remaining option's original value is submitted automatically through a hidden input. If omitted, the existing choice-input behaviour is unchanged. |
 | hint | Text or expression or mixture of both | n/a | This can be added against each choice to further describe what the choice is |
 | label | Text or expression or mixture of both | n/a | A label is required for the choice if there are multiple fields on the page |
 | labelSize | m, l or xl | m | Bolds the label on the field against the choice if there is a specific field label |
 | summaryValue | Text or expression or mixture of both | n/a | Add this to display a different value in the summary / CYA page than the value of the actual choice (e.g. "${auth.email}" rather than "To ${auth.email}" |
 | value | Text or expression or mixture of both | index | This can be added against each choice when the index may not reflect the actual choice selected. For example when the choices can change (e.g. choices have includeIfs) the the indexes are not static so a value should be added so that the correct choice remains selected if choices change |
+***
+
+### Showing information when one choice remains
+
+Add `whenOnlyOneChoiceRemains` to a choice component in an Add to List journey:
+
+~~~ json
+{
+  "id": "typeOfVehicle",
+  "type": "choice",
+  "label": "What type of vehicle are you bringing to the UK?",
+  "choices": [
+    "Car",
+    "Motorcycle",
+    "Van"
+  ],
+  "hideChoicesSelected": true,
+  "errorMessage": "Select a type of vehicle",
+  "whenOnlyOneChoiceRemains": {
+    "id": "remainingVehicleInfo",
+    "type": "info",
+    "label": "",
+    "infoType": "noformat",
+    "infoText": "The remaining vehicle type is ${lastOption(typeOfVehicle)}."
+  }
+}
+~~~
+
+When exactly one option remains, the page displays the configured information instead of the choice input. The remaining option's original value is still submitted automatically.
+
+`whenOnlyOneChoiceRemains` requires `hideChoicesSelected: true` and must contain an info component.
+
+Use `lastOption(fieldId)` to display the remaining option's label. Continue to use `noMoreChoices(fieldId)` to control when the Add to List journey should stop because no options remain.
+
 ***
 
 ## Dates
