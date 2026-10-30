@@ -368,6 +368,7 @@ The following properties are available for the text component
 | extraLetterSpacing | true or false | false | Set to true to style the input's text to visually separate each character  |
 | mandatory | true or false | true | Set to false to make a field optional |
 | toUpperCase | true or false | false | Set to true to convert the text entered by user to uppercase |
+| removeSpaces | true or false | false | Set to true to remove ordinary spaces from the field's entered value when it is processed. This is not specific to textareas or the text format. For example, `AB 12 34` becomes `AB1234`. Tabs and other whitespace characters are not removed. |
 | prefix | Text | n/a | Set a prefix when there’s a commonly understood symbol or abbreviation for the type of information you’re asking for |
 | suffix | Text  | n/a | Set a suffix when there’s a commonly understood symbol or abbreviation for the type of information you’re asking for |
 | notPII | true or false | false | Set to true to allow fields that are not PII to be used in smart strings within page titles and error messages |
