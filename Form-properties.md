@@ -382,7 +382,7 @@ The following properties can be added to the form
 | ----------- | ----------- | ----------- |
 | booleanExpressions | Object | Use this to define reusable Boolean expressions in the form. See [Boolean expressions](https://github.com/hmrc/gform-frontend/wiki/Form-properties/#boolean-expressions) section for details |
 | dataRetrieve | Array | Can be used to retrieve data where the data being retrieved does not require user input. A good example is retrieving details about the signed in Agent where the Agent's enrolment is used. |
-| developmentPhase | Text | By default all our forms are <strong>beta</strong>. This can be changed to <strong>alpha</strong>, <strong>discovery</strong> or <strong>live</strong> |
+| phaseBanner | Text | By default all our forms are <strong>beta</strong>. This can be changed to <strong>alpha</strong>, <strong>discovery</strong> or <strong>live</strong> |
 | displayHMRCLogo | Boolean | The HMRC logo is not displayed by default. Set to true to display HMRC logo |
 | displayWidth | Text | This only applies to task list forms. By default the task list landing page is displayed over 2/3 width (m). It can be changed to 3/4 (l) or full width (xl) |
 | downloadPreviousSubmissionPdf | Boolean | By default this is true but can be set to false to stop users being offered the opportunity to download PDF for a previous submission |
