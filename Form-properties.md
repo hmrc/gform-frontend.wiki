@@ -40,6 +40,7 @@ Full example:
 
 ## Authority configuration
 authConfig is used to control access to a form.
+
 ### Access form with Government Gateway
 The following is the standard authConfig for a gForm and only allows access with a Government Gateway login.
 ~~~ json
@@ -47,6 +48,19 @@ The following is the standard authConfig for a gForm and only allows access with
   "authModule": "hmrc",
 }
 ~~~
+
+The following properties are available for the hmrc authority configuration.
+| Property | Values | Default | Description |
+| ----------- | ----------- | ----------- | ----------- |
+| agentAccess | Text | All agents will be allowed by default | Can be defined to control how agents access the form<br>-denyAnyAgentAffinityUser - Use this to block agent access to the form<br>-allowAnyAgentAffinityUser - use this to allow all agents access to the form.<br>-requireMTDAgentEnrolment - Use this to only allow agents with an Agent Services Account to access the form. If an agent accesses the form without one they will be redirected to set up an Agent Services Account. |
+| enrolmentCheck | Text | never | checks user has an enrolment to the service with ID serviceId, potentially depending on type of user.  If they don't, they are taken to enrolmentSection (if specified). It requires serviceId to also be present.<br>- always - all users must have the given serviceId in the list of authorizedEnrolments returned by Auth.<br>- never - enrolments are not checked.<br>- forNonAgents - "Individual" and "Organisation" users must have the given serviceId in the list of authorizedEnrolments returned by Auth. "Agent" user enrolments are not checked for serviceId. |
+| enrolmentSection | Text | n/a | If provided, contains a section that must be completed in the event that the user is not enroled to the service identified by serviceId. It requires serviceId to also be present. |
+| legacyFcEnrolmentVerifier | Text | n/a | If enrolmentSection is provided and legacyFcEnrolmentVerifier is set, then an attempt will be made to enrol the user using the "FC" legacy pattern. |
+| regimeId | Text | n/a | If provided, this is a 2 to 8 character code for the regime that this form relates to. It requires serviceId to also be present. |
+| serviceId | Text | n/a | If provided, this is a service ID of the service to which the user must be enrolled. |
+
+
+
 ### Access form with Government Gateway with Identity Verification
 The following authConfig can be used where an individual needs to have a certain level of IV. Where the individual doesn't have the sufficient level they are redirected to the Identity Verification journey prior to being allowed into the form.
 ~~~ json
@@ -54,6 +68,7 @@ The following authConfig can be used where an individual needs to have a certain
   "authModule": "hmrcVerified",
   "ivFailure": "# You are unable to use this service because we have not been able to confirm your identity",
   "minimumCL": "250",
+  "agentAccess": "allowAnyAgentAffinityUser",
   "allowOrganisations": false,
   "allowSAIndividuals": false
 }
@@ -61,15 +76,26 @@ The following authConfig can be used where an individual needs to have a certain
 The following properties are required for an hmrcVerified authority configuration.
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
-| ivFailure | Text | n/a | The message that will be displayed to a user when they fail to complete Identity Verification checks |
-| minimumCL| Text | n/a | The confidence check level required for the individual's NINO. This can be set to 200 or 250. It only applies to the NINO in the individuals account and does not apply to any other users or the individuals Self Assessment UTR. |
+| agentAccess | Text | All agents will be allowed by default | Can be defined to control how agents access the form<br>-denyAnyAgentAffinityUser - Use this to block agent access to the form<br>-allowAnyAgentAffinityUser - use this to allow all agents access to the form.<br>-requireMTDAgentEnrolment - Use this to only allow agents with an Agent Services Account to access the form. If an agent accesses the form without one they will be redirected to set up an Agent Services Account. |
 | allowOrganisations | Boolean | Organisations not allowed by default | This can be set to true to allow organisations to access the form where a check can be made on an enrolment, for example a Corporation Tax UTR |
 | allowSAIndividuals | Boolean | Individuals with Self Assessment enrolment are not allowed in by default | This can be set to true to allow individuals to access the form where they have an enrolment to Self Assessment service |
+| ivFailure | Text | n/a | The message that will be displayed to a user when they fail to complete Identity Verification checks |
+| minimumCL| Text | n/a | The confidence check level required for the individual's NINO. This can be set to 200 or 250. It only applies to the NINO in the individuals account and does not apply to any other users or the individuals Self Assessment UTR. |
 
-The following properties are also available for an hmrcVerified authority configuration.
+### Access form with Email
+The following is the standard authConfig for a gForm and only allows access with a verified email address.
+~~~ json
+"authConfig": {
+  "authModule": "email",
+  "emailCodeTemplate": "dynamicEmail_code"
+}
+~~~
+The following properties are available for the email authority configuration.
 | Property | Values | Default | Description |
 | ----------- | ----------- | ----------- | ----------- |
-| agentAccess | Text | allowAnyAgentAffinityUser | denyAnyAgentAffinityUser - Use this to block agent access to the form<br>denyAnyAgentAffinityUser - Use this to block agent access to the form<br>requireMTDAgentEnrolment - Use this to only allow agents with an Agent Services Account to access the form. If an agent accesses the form without one they will be redirected to set up an Agent Services Account. |
+| agentAccess | Text | All agents will be allowed by default | Can be defined to control how agents access the form<br>-denyAnyAgentAffinityUser - Use this to block agent access to the form<br>-allowAnyAgentAffinityUser - use this to allow all agents access to the form.<br>-requireMTDAgentEnrolment - Use this to only allow agents with an Agent Services Account to access the form. If an agent accesses the form without one they will be redirected to set up an Agent Services Account.  |
+| emailUseInfo | Text or expression or mixture of both | n/a | For email auth information on how the email address will be used by HMRC can be added here. |
+| emailConfirmation | Text or expression or mixture of both | n/a | For email auth a message can be added so that the user sees an interstitial page with the title 'Email address confirmed' once they have successfully verified their email address |
 
 ### Access form with Government Gateway or email
 The following authConfig can be used where we want to allow users also be allowed to access the form with a verified email address. This should only be used if there is a strong reason that the users may not be able to sign up for a Government Gateway account. For example, where users are individuals based overseas and may not have a national insurance number or other documents required to set up a Government Gateway account. Government Gateway should always be an option to sign in as there will always be users that can access a form in this way.
@@ -89,19 +115,19 @@ The following authConfig can be used where we want to allow users also be allowe
 ~~~
 
 ### Access form with no sign in required
-The following can be used for testing to avoid having to sign in to a form. This form should never be used in a live form unless access to the form is restricted to users coming from another form where they have already signed in.
+The following can be used for testing to avoid having to sign in to a form. This form should never be used in a live form unless access to the form is restricted to users coming from another form where they have already signed in. It does not accept any other property.
 ~~~ json
 "authConfig": {
   "authModule": "anonymous"
 }
 ~~~
-### Properties that can be used in authConfig
-The following properties are available on the authority configuration section.
-| Property | Values | Default | Description |
-| ----------- | ----------- | ----------- | ----------- |
-| agentAccess | Text | All agents will be allowed by default | Can be defined to control how agents access the form<br>- denyAnyAgentAffinityUser will block all agents<br>- requireMTDAgentEnrolment will allow agents with an Agent Services Account and redirect agents without one to set up an Agent Services Account |
-| emailUseInfo | Text or expression or mixture of both | n/a | For email auth information on how the email address will be used by HMRC can be added here. |
-| emailConfirmation | Text or expression or mixture of both | n/a | For email auth a message can be added so that the user sees an interstitial page with the title 'Email address confirmed' once they have successfully verified their email address |
+### Access form with hmrcAny
+Use the HMRC Auth libraries and microservices to authenticate users. To use the hmrc auth module, gForms must be running within an HMRC MDTP environment. It does not accept any other property.
+~~~ json
+"authConfig": {
+  "authModule": "hmrcAny"
+}
+~~~
 
 ***
 
