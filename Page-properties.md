@@ -60,6 +60,9 @@ Page level validators can be added to a section/page with the following JSON
         "first",
         "second"
       ],
+      "ariaLabel": {
+        "en": "First and second details"
+      },
       "errorMessage": "first and second must match"
     }
   ]
@@ -70,6 +73,7 @@ The following properties are required for a page level validator
 |----------------|---------------------------------------|---------|--------------------------------------------------------------|
 | `validIf`      | Expression                            | n/a     | An expression that will conditionally show the error         |
 | `fieldIds`     | Array                                 | n/a     | The Ids of the fields to highlight when the validation fails |
+| `ariaLabel`    | Text or expression or mixture of both | n/a     | Arial label for accessibility                                |
 | `errorMessage` | Text or expression or mixture of both | n/a     | The message to be displayed on the section or page           |
 
 ### Validator Rules
