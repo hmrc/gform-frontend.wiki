@@ -14,11 +14,12 @@ The following can be used as the acknowledgement section for a form. Further inf
 }
 ~~~
 The following properties are available on the acknowledgement section
-| Property      | Values  | Default                            | Description                                                                                               |
-|---------------|---------|------------------------------------|-----------------------------------------------------------------------------------------------------------|
-| title         | Text    | Will display based on formCategory | Can be defined to override the default text on the form submitted green banner                            |
-| showReference | Boolean | True                               | Set to False to stop the submission reference being displayed on the form submitted green banner          |
-| pdf           | Object  | n/a                                | Use this to define a header and footer to appear in the PDF that the user can download and is sent to DMS |
+| Property          | Values                                | Default                            | Description                                                                                               |
+|-------------------|---------------------------------------|------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| title             | Text                                  | Will display based on formCategory | Can be defined to override the default text on the form submitted green banner                            |
+| showReference     | Boolean                               | True                               | Set to False to stop the submission reference being displayed on the form submitted green banner          |
+| pdf               | Object                                | n/a                                | Use this to define a header and footer to appear in the PDF that the user can download and is sent to DMS |
+| htmlReceiptHeader | Text or expression or mixture of both | n/a                                | Mandatory heading when ${link.printAcknowledgementHtml} is used                                           |
 
 ### Show user answers with a HTML version that a user can save as PDF
 
